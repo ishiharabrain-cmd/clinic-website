@@ -9,6 +9,12 @@ main ブランチに push すると、GitHub Pages で自動的に公開され�
 - `doctor/index.html` … 院長の紹介ページ（経歴・著書・掲載情報）。院長名で検索されたときに出すためのページ。院長の経歴や資格を変えたら、`index.html` の院長紹介、両ページの JSON-LD、`llms.txt` も同じ内容にそろえる。
 - `llms.txt` … AI向けの院の要約。院の基本情報を変えたら、ここも同じ内容にそろえる。
 - `robots.txt` … 検索エンジンとAIの巡回をすべて許可している。
+- `.github/workflows/note-feed.yml` と `.github/scripts/update_note_feed.py` … 院長の note（https://note.com/t_tetty）の新着10件を、`index.html` の「院長のコラム（note）」の欄に毎日6時（日本時間）に書き込む。変わったときだけ GitHub Actions がコミットして push する。
+
+## 院長のコラム（note）の欄
+
+`index.html` の `<!-- NOTE:START -->` と `<!-- NOTE:END -->` の間は自動で書き換わるので、手で直さない（次の更新で消える）。すぐに反映したいときは、GitHub の Actions の画面で「note の新着をトップページに反映」を手で動かすか、手元で `python .github/scripts/update_note_feed.py` を動かして push する。
+Actions が自動でコミットするので、手元で作業を始める前に必ず `git pull` する。
 
 ## よくある更新
 

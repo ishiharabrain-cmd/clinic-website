@@ -167,6 +167,14 @@
   .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
   .news-list li:first-child { border-top: none; }
   .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  .note-box {
+    max-height: 19rem; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line); border-radius: 10px; padding: 0.2rem 1rem; margin: 0 0 0.9rem;
+    background: var(--bg);
+  }
+  .note-box:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .note-box .news-list a { text-decoration: none; }
+  .note-box .news-list a:hover { text-decoration: underline; }
   .button {
     display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
     border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
@@ -197,6 +205,7 @@
   <div class="wrap">
     <ul>
       <li><a href="#news">お知らせ</a></li>
+      <li><a href="#column">院長のコラム</a></li>
       <li><a href="#reserve">ご予約</a></li>
       <li><a href="#about">当院について</a></li>
       <li><a href="#kakaritsuke">かかりつけ医機能</a></li>
@@ -221,6 +230,58 @@
       </li>
     </ul>
     <!-- NEWS:END -->
+  </section>
+
+  <section id="column">
+    <h2>院長のコラム（note）</h2>
+    <p>ご家族が「どうしたらいい？」と迷ったときのヒントを、note「テツ先生の読む認知症ラジオ」に書いています。新しい記事から順に並んでいます。</p>
+    <div class="note-box" tabindex="0" role="region" aria-label="院長のコラムの新着記事">
+    <!-- NOTE:START -->
+    <ul class="news-list">
+      <li>
+        <time datetime="2026-12-01">2026年12月1日</time>
+        <a href="https://note.com/t_tetty/n/n7d7603ae676c" target="_blank" rel="noopener">【冬の暮らし②】夜中にずっと足をかく親｜認知症の人の冬の肌、保湿と塗り薬</a>
+      </li>
+      <li>
+        <time datetime="2026-11-28">2026年11月28日</time>
+        <a href="https://note.com/t_tetty/n/nce99f6748110" target="_blank" rel="noopener">【冬の暮らし①】冬の低温やけど｜暖房便座・湯たんぽ・カイロで気をつけたいこと</a>
+      </li>
+      <li>
+        <time datetime="2026-11-25">2026年11月25日</time>
+        <a href="https://note.com/t_tetty/n/n72129062d0a0" target="_blank" rel="noopener">親との関係が悪いまま、介護が始まったら</a>
+      </li>
+      <li>
+        <time datetime="2026-11-23">2026年11月23日</time>
+        <a href="https://note.com/t_tetty/n/nf2238501517d" target="_blank" rel="noopener">「お母さんの体調を見てもらうために」――ひとりで抱えている家族に、私が伝えていること</a>
+      </li>
+      <li>
+        <time datetime="2026-11-18">2026年11月18日</time>
+        <a href="https://note.com/t_tetty/n/nfe97e60339da" target="_blank" rel="noopener">本が旅をしている ― 『若年性認知症とともに歩く僕の人生』出版を祝うオンライン座談会で聞き手をして</a>
+      </li>
+      <li>
+        <time datetime="2026-11-16">2026年11月16日</time>
+        <a href="https://note.com/t_tetty/n/n10485127ec4b" target="_blank" rel="noopener">【あんなに優しかったのに】親が怒鳴るのはなぜ？｜認知症で怒りっぽくなったときの返し方</a>
+      </li>
+      <li>
+        <time datetime="2026-11-14">2026年11月14日</time>
+        <a href="https://note.com/t_tetty/n/n3eda1d4fe18c" target="_blank" rel="noopener">親に「お金を盗られた」と言われたら｜認知症のもの盗られ、その場の返し方</a>
+      </li>
+      <li>
+        <time datetime="2026-11-12">2026年11月12日</time>
+        <a href="https://note.com/t_tetty/n/n073521f691f1" target="_blank" rel="noopener">「病院なんか行かない」と言われたら ― 受診を嫌がるとき、どう誘う？</a>
+      </li>
+      <li>
+        <time datetime="2026-11-10">2026年11月10日</time>
+        <a href="https://note.com/t_tetty/n/n0f0c712cd1e3" target="_blank" rel="noopener">おばあちゃんが同じことを何度も聞くとき、どう返す？ ― イライラしても、あなたのせいじゃない</a>
+      </li>
+      <li>
+        <time datetime="2026-11-08">2026年11月8日</time>
+        <a href="https://note.com/t_tetty/n/n5e51ffa72d22" target="_blank" rel="noopener">【番外編】あざ・ただれが増えたら｜デイだけで大丈夫？訪問看護の入れどき</a>
+      </li>
+    </ul>
+    <!-- NOTE:END -->
+    </div>
+    <a class="button" href="https://note.com/t_tetty" target="_blank" rel="noopener">noteで記事をもっと読む</a>
   </section>
 
   <section id="reserve">

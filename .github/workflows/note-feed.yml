@@ -1,0 +1,41 @@
+# note の新着記事を、トップページの「院長のコラム（note）」の欄に毎日書き込む。
+# 変わったときだけコミットして main に push する（GitHub Pages が自動で公開する）。
+name: note の新着をトップページに反映
+
+on:
+  schedule:
+    - cron: "0 21 * * *"   # 毎日 6:00（日本時間）
+  workflow_dispatch:        # Actions の画面から手で動かすこともできる
+
+permissions:
+  contents: write
+
+concurrency:
+  group: note-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: note の新着を書き込む
+        run: python .github/scripts/update_note_feed.py
+
+      - name: 変わっていればコミットして push
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "院長のコラム（note）の新着を更新"
+          git push
