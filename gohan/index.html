@@ -196,6 +196,8 @@ dialog::backdrop{background:rgba(40,30,20,.45)}
       <div><label>身長 cm</label><input type="number" id="sH" inputmode="decimal"></div>
       <div><label>体重 kg</label><input type="number" id="sW" inputmode="decimal" step="0.1"></div>
     </div>
+    <label>ふだんの動き（身体活動レベル）</label>
+    <select id="sPal"><option value="0">低い：家の中で座っていることが多い</option><option value="1">ふつう：買い物や家事、散歩などで歩く</option><option value="2">高い：立ち仕事や運動の習慣がある</option></select>
     <button class="btn ghost wide small" style="margin-top:12px" onclick="calcTarget()">🧮 目安を計算する</button>
     <div class="msg note" id="calcExplain"></div>
     <label>1日の目安 kcal（主治医の指示があればその数字に）</label>
@@ -228,7 +230,8 @@ dialog::backdrop{background:rgba(40,30,20,.45)}
 
   <div class="card">
     <strong>データの保存・引っ越し</strong>
-    <div class="note">記録と写真はこのスマホの中だけに保存されます（インターネットには送りません）。機種変更の前や、念のための控えに「書き出す」を使ってください。</div>
+    <div class="note">記録と写真はこのスマホの中だけに保存されます（インターネットには送りません）。アプリが新しくなっても記録はそのまま残ります。ただし、ホーム画面のアイコンを削除したり、スマホを買いかえたりすると消えるので、月に1回ほど「書き出す」で控えを残してください。</div>
+    <div class="note" id="expInfo" style="margin-top:6px;color:var(--ink)"></div>
     <div class="row" style="margin-top:8px">
       <button class="btn ghost small" onclick="exportData()">⬇️ 書き出す</button>
       <label class="btn ghost small" style="margin:0;color:var(--ink)">⬆️ 読み込む<input type="file" accept=".json,application/json" id="impIn" class="hidden"></label>
@@ -291,6 +294,7 @@ const FOODS = [
  ["のみもの","ジュース コップ1杯",90],["のみもの","スポーツドリンク 500ml",95],["のみもの","ビール 350ml",140],
  ["のみもの","日本酒 1合",190],["のみもの","お茶・水・ブラック",0]
 ];
+const APP_VER = "2026.12.04";
 const CLINIC_LINE_ID = "@755jxlsu";   // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
 const MEALS = ["朝","昼","間食","夕","夜食"];
 const ml = m => m==="間食" ? "おやつ" : m;   // 表示名
@@ -329,20 +333,34 @@ const fmt=n=>Math.round(n).toLocaleString();
   肥満症診療ガイドライン2022：肥満症は 25kcal×目標体重/日 以下、3〜6か月で現体重の3%以上減。
   目標体重：65歳未満 BMI22、65歳以上 BMI22〜25（ここでは上限の25を使い、急な減らしすぎを避ける）。
   肥満でない場合：日本人の食事摂取基準(2025年版)の推定エネルギー必要量(身体活動レベル「低い」)を目安に。 */
-const EER_LOW={f:[[18,1700],[30,1750],[50,1700],[65,1650],[75,1450]],m:[[18,2250],[30,2350],[50,2250],[65,2100],[75,1850]]};
+/* 日本人の食事摂取基準（2025年版）
+   推定エネルギー必要量（kcal/日）[低い, ふつう, 高い]（75歳以上の「高い」は設定なし）
+   目標とするBMI：18〜49歳 18.5〜24.9／50〜64歳 20.0〜24.9／65歳以上 21.5〜24.9 */
+const EER={f:[[18,[1700,1950,2250]],[30,[1750,2050,2350]],[50,[1700,1950,2250]],[65,[1650,1850,2050]],[75,[1450,1750,null]]],
+           m:[[18,[2250,2600,3000]],[30,[2350,2750,3150]],[50,[2250,2650,3000]],[65,[2100,2350,2650]],[75,[1850,2250,null]]]};
+const BMI_RANGE=age=>age>=65?[21.5,24.9]:age>=50?[20.0,24.9]:[18.5,24.9];
+const PAL_NAME=["低い","ふつう","高い"];
+function targetBasis(age,sex,hcm,w,pal){
+  const h=hcm/100,bmi=w/(h*h),[lo,hi]=BMI_RANGE(age),row=(EER[sex].filter(r=>age>=r[0]).pop()||EER[sex][0])[1];
+  let p=Math.min(pal,row[2]==null?1:2);const over=bmi>hi;if(over)p=0;
+  const kcal=row[p],wLo=lo*h*h,wHi=hi*h*h;
+  const lines=[
+   `① いまのBMI：${bmi.toFixed(1)}（体重${w}kg÷身長${hcm/100}m÷身長${hcm/100}m）`,
+   `② 目標とするBMI（${age>=65?"65歳以上":age>=50?"50〜64歳":"18〜49歳"}）：${lo}〜${hi}。この身長だと体重 ${wLo.toFixed(1)}〜${wHi.toFixed(1)}kg にあたります。`,
+   `③ 推定エネルギー必要量（${age>=75?"75歳以上":age>=65?"65〜74歳":"同じ年代"}・${sex==="m"?"男性":"女性"}）：低い ${fmt(row[0])}／ふつう ${fmt(row[1])}${row[2]?`／高い ${fmt(row[2])}`:""} kcal`,
+   over?`④ いまのBMIが目標の上限（${hi}）をこえているので、ふだんの動きにかかわらず「低い」の ${fmt(kcal)}kcal を目安にしています。`
+       :`④ ふだんの動きが「${PAL_NAME[p]}」なので、${fmt(kcal)}kcal を目安にしています。`,
+   `⑤ 食事摂取基準では、必要な量は体重の変化で確かめるのが基本です。週に1回ほど体重を測り、変化を見ながら主治医と目安を調整してください。`,
+   over?`参考：肥満症診療ガイドライン2022の「25kcal×目標体重」で計算すると、目標体重を${wHi.toFixed(1)}kg（BMI${hi}）として約${fmt(Math.round(25*wHi/10)*10)}kcalです。まずは3〜6か月で今の体重の3%（約${(w*0.03).toFixed(1)}kg）減が目安とされています。`:""
+  ].filter(Boolean);
+  return {kcal,lines};
+}
 function calcTarget(){
-  const age=+$("sAge").value,h=+$("sH").value/100,w=+$("sW").value,sex=$("sSex").value;
+  const age=+$("sAge").value,h=+$("sH").value,w=+$("sW").value,sex=$("sSex").value,pal=+$("sPal").value;
   if(!age||!h||!w){$("calcExplain").textContent="年齢・身長・体重を入れてください。";return}
-  const bmi=w/(h*h), tBmi=age>=65?25:22, tW=h*h*tBmi;
-  let kcal,why;
-  if(bmi>=25){
-    kcal=Math.max(1200,Math.round(25*tW/50)*50);
-    why=`いまのBMIは${bmi.toFixed(1)}です。目標体重を${tW.toFixed(1)}kg（BMI${tBmi}）として、25kcal×目標体重で計算すると 約${fmt(kcal)}kcal です。まずは3〜6か月で今の体重の3%（約${(w*0.03).toFixed(1)}kg）減を目安に、ゆっくり進めましょう。`;
-  }else{
-    const t=EER_LOW[sex].filter(r=>age>=r[0]).pop()||EER_LOW[sex][0];kcal=t[1];
-    why=`いまのBMIは${bmi.toFixed(1)}で、ふつうの範囲です。同じ年代の目安（あまり動かない日）として 約${fmt(kcal)}kcal にしています。`;
-  }
-  $("sTarget").value=kcal;$("calcExplain").textContent=why+"（主治医の指示があれば、その数字に書きかえてください）";
+  if(age<18){$("calcExplain").textContent="このアプリの目安は18歳以上向けです。";return}
+  const r=targetBasis(age,sex,h,w,pal);$("sTarget").value=r.kcal;
+  $("calcExplain").innerHTML=`<b>計算の根拠（日本人の食事摂取基準 2025年版ベース）</b><br>`+r.lines.map(esc).join("<br>")+`<br>※主治医の指示があれば、その数字に書きかえてください。`;
 }
 
 /* ===== やさしいメッセージ ===== */
@@ -680,13 +698,16 @@ async function renderSendCard(){
 function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast("コピーしました"),()=>prompt("コピーしてください",t))}
 
 /* ===== 設定・バックアップ ===== */
-function renderSet(){const s=state.settings;$("sName").value=s.name||"";$("sAge").value=s.age||"";$("sSex").value=s.sex||"f";
- $("sH").value=s.h||"";$("sW").value=s.w||"";$("sTarget").value=s.target||"";$("sDow").value=String(s.dow??4);$("sLine").value=s.lineId||CLINIC_LINE_ID;$("calcExplain").textContent="「目安を計算する」を押すと、根拠つきで目安が出ます。"}
-async function saveSettings(){state.settings={name:$("sName").value.trim(),age:+$("sAge").value,sex:$("sSex").value,h:+$("sH").value,w:+$("sW").value,target:+$("sTarget").value||1500,dow:+$("sDow").value,lineId:$("sLine").value.trim()};
+function renderSet(){showExpInfo();const s=state.settings;$("sName").value=s.name||"";$("sAge").value=s.age||"";$("sSex").value=s.sex||"f";
+ $("sH").value=s.h||"";$("sW").value=s.w||"";$("sTarget").value=s.target||"";$("sDow").value=String(s.dow??4);$("sPal").value=String(s.pal??0);$("sLine").value=s.lineId||CLINIC_LINE_ID;if(s.age&&s.h&&s.w)calcTargetShow();else $("calcExplain").textContent="「目安を計算する」を押すと、根拠つきで目安が出ます。"}
+async function showExpInfo(){const d=await kvGet("lastExport",null);$("expInfo").textContent=`アプリの版：${APP_VER}　最後に控えを書き出した日：${d?jpDate(d):"まだありません"}`}
+function calcTargetShow(){const v=$("sTarget").value;calcTarget();if(v)$("sTarget").value=v}
+async function saveSettings(){state.settings={name:$("sName").value.trim(),age:+$("sAge").value,sex:$("sSex").value,h:+$("sH").value,w:+$("sW").value,target:+$("sTarget").value||1500,dow:+$("sDow").value,pal:+$("sPal").value,lineId:$("sLine").value.trim()};
  await kvSet("settings",state.settings);toast("保存しました")}
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function exportData(){toast("準備しています…");
  const es=await getAll("entries");for(const e of es)if(e.photo)e.photo=await b2d(e.photo);
+ await kvSet("lastExport",today());
  const data={app:"gohan-nikki",v:1,at:new Date().toISOString(),entries:es,weights:await getAll("weights"),kv:await getAll("kv")};
  const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),name=`gohan-nikki-${today()}.json`;
  const file=new File([blob],name,{type:"application/json"});
