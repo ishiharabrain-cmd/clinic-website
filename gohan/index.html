@@ -584,7 +584,9 @@ async function buildReport(){
   const nPhotoOnly=es.filter(e=>!e.items.length).length;
   const short=n=>n.split(" ")[0];
   const meal=e=>`　${ml(e.meal)} ${e.items.length?e.items.map(i=>short(i.name)+(i.q!==1?`(${qLabel(i.q)})`:"")).join("・")+` ${fmt(e.total)}kcal`:e.photo?"写真のみ":"（内容なし）"}${e._no?` 📷${e._no}`:""}`;
-  const head=`【ごはん日記】${name}${sd(days[0])}〜${sd(days.at(-1))}\n記録できた日 ${rec.length}／${days.length}日`+
+  const st=state.settings,ws=(await getAll("weights")).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const body=`${st.age?st.age+"歳・":""}${st.sex==="m"?"男性":"女性"}・${st.h?st.h+"cm・":""}体重${ws?ws.kg+"kg("+sd(ws.date)+")":(st.w?st.w+"kg":"未入力")}・目安${fmt(target)}kcal`;
+  const head=`【ごはん日記】${name}${sd(days[0])}〜${sd(days.at(-1))}\n${body}\n記録できた日 ${rec.length}／${days.length}日`+
    (rec.length?`　平均 約${fmt(avg)}kcal（目安${fmt(target)}）\nおやつ${snacks}回・夜食${nYa}日・感想${nNote}日\n`+(nPhotoOnly?`写真のみ ${nPhotoOnly}回（カロリーは合計に入っていません）\n`:""):"\n");
   const tail=`\n（kcalは推定。📷の番号はまとめ画像の写真の番号）`;
   let lineText=head+days.map(d=>byDay[d].length?`${sd(d)} 約${fmt(tot(d))}kcal\n`+byDay[d].map(meal).join("\n")+(noteStr(d)?`\n　💬${noteStr(d).slice(0,40)}`:""):`${sd(d)} 記録なし`).join("\n")+tail;
