@@ -53,6 +53,21 @@
       header {
         padding: calc(env(safe-area-inset-top) + 14px) 18px 8px;
       }
+      header {
+        position: relative;
+      }
+      .guidelink {
+        position: absolute;
+        right: 16px;
+        top: calc(env(safe-area-inset-top) + 16px);
+        background: #efe6d4;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
       header h1 {
         margin: 0;
         font-size: 22px;
@@ -399,6 +414,7 @@
   </head>
   <body>
     <header>
+      <a href="guide.html" class="guidelink">📖 使い方</a>
       <h1>🍚 ごはん日記</h1>
       <div class="date" id="hdrDate"></div>
     </header>
@@ -834,7 +850,7 @@
         ["のみもの", "日本酒 1合", 190],
         ["のみもの", "お茶・水・ブラック", 0],
       ];
-      const APP_VER = "2026.12.04e";
+      const APP_VER = "2026.12.04f";
       const CLINIC_LINE_ID = "@755jxlsu"; // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
       const MEALS = ["朝", "昼", "間食", "夕", "夜食"];
       const ml = (m) => (m === "間食" ? "おやつ" : m); // 表示名
