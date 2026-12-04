@@ -400,7 +400,7 @@ function entryRow(e){return `
    <div class="meal" onclick="editEntry('${e.id}')">
     ${e.photo?`<img src="${imgURL(e.photo)}" alt="">`:`<div class="noimg">✏️</div>`}
     <div style="flex:1"><div class="muted">${e.time}</div>
-     <div class="note" style="color:var(--ink)">${e.items.map(i=>esc(i.name)+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"（写真のみ）"}</div>
+     <div class="note" style="color:var(--ink)">${e.items.map(i=>esc(i.name)+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"写真のみ（カロリー未入力）"}</div>
      ${e.memo?`<div class="note">📝 ${esc(e.memo)}</div>`:""}</div>
     <div style="font-weight:700;white-space:nowrap">${fmt(e.total)}<span class="muted">kcal</span></div>
    </div>`}
@@ -489,7 +489,7 @@ async function addCustom(){
  if($("cSave").checked&&!state.custom.some(c=>c.name===name)){state.custom.push({name,kcal});await kvSet("custom",state.custom)}
  customDlg.close();renderItems();renderFoods();
 }
-async function handlePhoto(file){if(!file)return;state.photo=await shrink(file);$("photoPrev").src=imgURL(state.photo);$("photoPrev").classList.remove("hidden")}
+async function handlePhoto(file){if(!file)return;state.photo=await shrink(file);$("photoPrev").src=imgURL(state.photo);$("photoPrev").classList.remove("hidden");toast("写真OK！下で何を食べたかも選んでください");setTimeout(()=>$("foodSearch").scrollIntoView({behavior:"smooth",block:"center"}),600)}
 $("camIn").onchange=e=>handlePhoto(e.target.files[0]);$("picIn").onchange=e=>handlePhoto(e.target.files[0]);
 function shrink(file,max=1280){return new Promise(res=>{const img=new Image();img.onload=()=>{
  const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
@@ -573,48 +573,57 @@ async function buildReport(){
   const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6);
   const name=state.settings.name?`（${state.settings.name}）`:"";
   let cheer=rec.length===days.length?"毎日つけられました。すばらしいです！":rec.length>=days.length/2?"半分以上の日をつけられました。いい調子です。":rec.length?"つけられた日がありました。まずはここからです。":"今回は記録がありませんでした。次は1日1枚の写真からはじめてみましょう。";
+  let pno=0;es.forEach(e=>e._no=e.photo?++pno:null);
   const text=`【ごはん日記 先生へのまとめ】${name}\n${sd(days[0])}〜${sd(days.at(-1))}（${days.length}日間）\n\n`+
    `✅ 記録できた日：${rec.length}日／${days.length}日\n　食事の記録 ${es.length}回・写真 ${es.filter(e=>e.photo).length}枚\n　${cheer}\n`+
    (rec.length?`\n平均：約${fmt(avg)}kcal/日（目安 ${fmt(target)}kcal、記録した日だけで計算）\n目安より多め(+10%超)の日：${over}日\nおやつ：${snacks}回　夜食があった日：${nYa}日\n感想を書いた日：${nNote}日\n`+
    (top.length?`よく食べたもの：${top.map(([n,c])=>`${n}(${c})`).join("、")}\n`:""):"")+
-   `\n— 日ごと —\n`+days.map(d=>(byDay[d].length?`${sd(d)} 約${fmt(tot(d))}kcal\n`+byDay[d].map(e=>`　${ml(e.meal)} ${e.items.map(i=>i.name+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"写真のみ"}${e.memo?` 📝${e.memo}`:""}`).join("\n"):`${sd(d)} 記録なし`)+
+   `\n— 日ごと —\n`+days.map(d=>(byDay[d].length?`${sd(d)} 約${fmt(tot(d))}kcal\n`+byDay[d].map(e=>`　${ml(e.meal)} ${e.items.map(i=>i.name+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"写真のみ"}${e.items.length?` ${fmt(e.total)}kcal`:""}${e._no?` 📷${e._no}`:""}${e.memo?` 📝${e.memo}`:""}`).join("\n"):`${sd(d)} 記録なし`)+
      (skips[d]["夜食"]?"\n　夜食なし":"")+(noteStr(d)?`\n　💬 ${noteStr(d)}`:"")).join("\n")+
    `\n\n※カロリーは目安です`;
-  const lineText=`【ごはん日記】${name}${sd(days[0])}〜${sd(days.at(-1))}\n記録できた日 ${rec.length}／${days.length}日`+
-   (rec.length?`　平均 約${fmt(avg)}kcal（目安${fmt(target)}）\nおやつ${snacks}回・夜食${nYa}日・感想${nNote}日\n`:"\n")+
-   days.map(d=>`${sd(d)} ${byDay[d].length?`約${fmt(tot(d))}kcal`:"記録なし"}${noteStr(d)?` 💬${noteStr(d).slice(0,30)}`:""}`).join("\n")+`\n（食事の内容は画像をご覧ください）`;
+  const nPhotoOnly=es.filter(e=>!e.items.length).length;
+  const short=n=>n.split(" ")[0];
+  const meal=e=>`　${ml(e.meal)} ${e.items.length?e.items.map(i=>short(i.name)+(i.q!==1?`(${qLabel(i.q)})`:"")).join("・")+` ${fmt(e.total)}kcal`:e.photo?"写真のみ":"（内容なし）"}${e._no?` 📷${e._no}`:""}`;
+  const head=`【ごはん日記】${name}${sd(days[0])}〜${sd(days.at(-1))}\n記録できた日 ${rec.length}／${days.length}日`+
+   (rec.length?`　平均 約${fmt(avg)}kcal（目安${fmt(target)}）\nおやつ${snacks}回・夜食${nYa}日・感想${nNote}日\n`+(nPhotoOnly?`写真のみ ${nPhotoOnly}回（カロリーは合計に入っていません）\n`:""):"\n");
+  const tail=`\n（kcalは推定。📷の番号はまとめ画像の写真の番号）`;
+  let lineText=head+days.map(d=>byDay[d].length?`${sd(d)} 約${fmt(tot(d))}kcal\n`+byDay[d].map(meal).join("\n")+(noteStr(d)?`\n　💬${noteStr(d).slice(0,40)}`:""):`${sd(d)} 記録なし`).join("\n")+tail;
+  if(lineText.length>1200)lineText=head+days.map(d=>`${sd(d)} ${byDay[d].length?`約${fmt(tot(d))}kcal ${byDay[d].map(e=>ml(e.meal)+(e.items[0]?short(e.items[0].name):"📷")).join("/")}`:"記録なし"}`).join("\n")+`\n（くわしくはまとめ画像をご覧ください）`;
   const blob=await reportImage(days,byDay,tot,target,rec.length,notes);
   return {text,lineText,blob,days};
 }
 async function loadImg(blob){try{return await createImageBitmap(blob)}catch(_){return await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(blob)})}}
 async function reportImage(days,byDay,tot,target,nrec,notes={}){
-  const W=1080,T=150,ROW=190,EMPTY=70,c=document.createElement("canvas");
-  c.width=W;c.height=T+days.reduce((s,d)=>s+(byDay[d].length?ROW:EMPTY),0)+30;
+  const W=1080,T=150,S=150,GAP=8,PER=5,EMPTY=70,c=document.createElement("canvas");
+  const rowH=d=>byDay[d].length?Math.max(190,Math.ceil(byDay[d].length/PER)*(S+GAP)+30):EMPTY;
+  c.width=W;c.height=T+days.reduce((s,d)=>s+rowH(d),0)+30;
   const g=c.getContext("2d"),F='"Hiragino Sans","Noto Sans JP",sans-serif';
   g.fillStyle="#f6f1e7";g.fillRect(0,0,W,c.height);
   g.fillStyle="#3b3226";g.font=`bold 44px ${F}`;g.fillText("ごはん日記　先生へのまとめ",40,70);
   g.font=`32px ${F}`;g.fillText(`${sd(days[0])}〜${sd(days.at(-1))}　記録できた日 ${nrec}／${days.length}日`,40,122);
   let y=T;
   for(const d of days){
-    const es=byDay[d];
-    g.fillStyle="#fffdf8";g.fillRect(20,y+6,W-40,(es.length?ROW:EMPTY)-12);
+    const es=byDay[d],H=rowH(d);
+    g.fillStyle="#fffdf8";g.fillRect(20,y+6,W-40,H-12);
     g.fillStyle="#3b3226";g.font=`bold 30px ${F}`;g.fillText(sd(d),40,y+48);
-    if(!es.length){g.fillStyle="#9a8d7c";g.font=`28px ${F}`;g.fillText("記録なし",260,y+46);y+=EMPTY;continue}
+    if(!es.length){g.fillStyle="#9a8d7c";g.font=`28px ${F}`;g.fillText("記録なし",260,y+46);y+=H;continue}
     const t=tot(d),r=t/target;g.fillStyle=r<=1.05?"#5b8c5a":r<=1.25?"#d39b2a":"#c46a5a";
     g.font=`bold 30px ${F}`;g.fillText(`約${fmt(t)}kcal`,40,y+92);
     g.fillStyle="#7a6d5c";g.font=`24px ${F}`;g.fillText(`${es.length}回`,40,y+130);
     const mo=(notes[d]?.moods||[]).map(m=>m.split(" ")[0]).join("")+(notes[d]?.text?"💬":"");
     if(mo){g.font=`28px ${F}`;g.fillText(mo,40,y+170)}
-    let x=260;const S=160;
-    for(const e of es.slice(0,5)){
-      if(e.photo){const im=await loadImg(e.photo);if(im){const s=Math.min(im.width,im.height);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,x,y+15,S,S)}}
-      else{g.fillStyle="#efe6d4";g.fillRect(x,y+15,S,S);g.fillStyle="#3b3226";g.font=`22px ${F}`;
-        const n=(e.items[0]?.name||"").slice(0,6);g.fillText(n,x+10,y+100)}
-      const lb=ml(e.meal);g.fillStyle="rgba(59,50,38,.75)";g.fillRect(x,y+15,lb.length*24+14,34);g.fillStyle="#fff";g.font=`bold 22px ${F}`;g.fillText(lb,x+6,y+41);
-      x+=S+8;
+    for(let k=0;k<es.length;k++){
+      const e=es[k],x=250+(k%PER)*(S+GAP),yy=y+15+Math.floor(k/PER)*(S+GAP);
+      if(e.photo){const im=await loadImg(e.photo);if(im){const s=Math.min(im.width,im.height);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,x,yy,S,S)}}
+      else{g.fillStyle="#efe6d4";g.fillRect(x,yy,S,S);g.fillStyle="#3b3226";g.font=`22px ${F}`;
+        const n=(e.items[0]?.name||"").split(" ")[0].slice(0,6);g.fillText(n,x+10,yy+82)}
+      const lb=ml(e.meal);g.fillStyle="rgba(59,50,38,.78)";g.fillRect(x,yy,lb.length*24+14,34);g.fillStyle="#fff";g.font=`bold 22px ${F}`;g.fillText(lb,x+6,yy+26);
+      // 推定kcal（下）と写真番号（右下）
+      if(e.items.length){g.fillStyle="rgba(255,253,248,.9)";g.fillRect(x,yy+S-32,S,32);g.fillStyle="#3b3226";g.font=`bold 20px ${F}`;g.fillText(`${fmt(e.total)}kcal`,x+6,yy+S-9)}
+      if(e._no){const lab=`📷${e._no}`;g.font=`bold 20px ${F}`;const w=g.measureText(lab).width+12;
+        g.fillStyle="#8a6a3f";g.fillRect(x+S-w,yy,w,30);g.fillStyle="#fff";g.fillText(lab,x+S-w+6,yy+22)}
     }
-    if(es.length>5){g.fillStyle="#7a6d5c";g.font=`24px ${F}`;g.fillText(`+${es.length-5}`,x,y+100)}
-    y+=ROW;
+    y+=H;
   }
   return await new Promise(r=>c.toBlob(r,"image/jpeg",0.82));
 }
