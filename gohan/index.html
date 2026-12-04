@@ -487,6 +487,10 @@
               <input type="file" accept="image/*" id="picIn" class="hidden" />
             </label>
           </div>
+          <div class="note" style="margin-top: 8px; color: var(--ink)">
+            📷 撮り方のコツ：<b>食べる前に</b>、<b>お皿全体</b>が入るように<b>斜め上から</b>。
+            <b>お箸を一緒に</b>写すと、量の目安になります。
+          </div>
           <img id="photoPrev" class="preview hidden" alt="" />
         </div>
 
@@ -511,8 +515,15 @@
             <span class="big" style="font-size: 28px" id="addSum">0</span>
             kcal
           </div>
+          <label>どれくらい食べた？</label>
+          <div class="chips" id="eatenChips">
+            <button class="chip" onclick="addMemoTag('全部食べた')">全部食べた</button>
+            <button class="chip" onclick="addMemoTag('少し残した')">少し残した</button>
+            <button class="chip" onclick="addMemoTag('半分残した')">半分残した</button>
+            <button class="chip" onclick="addMemoTag('おかわりした')">おかわりした</button>
+          </div>
           <label>メモ（気持ち・場所など）</label>
-          <textarea id="addMemo" rows="2" placeholder="例：友だちとお茶。おいしかった"></textarea>
+          <textarea id="addMemo" rows="2" placeholder="例：半分残した。友だちとお茶"></textarea>
           <button class="btn wide" style="margin-top: 12px" onclick="saveEntry()">
             💾 記録する
           </button>
@@ -823,7 +834,7 @@
         ["のみもの", "日本酒 1合", 190],
         ["のみもの", "お茶・水・ブラック", 0],
       ];
-      const APP_VER = "2026.12.04d";
+      const APP_VER = "2026.12.04e";
       const CLINIC_LINE_ID = "@755jxlsu"; // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
       const MEALS = ["朝", "昼", "間食", "夕", "夜食"];
       const ml = (m) => (m === "間食" ? "おやつ" : m); // 表示名
@@ -1088,6 +1099,14 @@
         c.innerHTML = html;
         c.classList.toggle("hidden", !html);
       }
+      // 「どれくらい食べた？」のボタン：メモの先頭に入れる（同じ種類は置きかえ）
+      const EATEN = ["全部食べた", "少し残した", "半分残した", "おかわりした"];
+      const eatenOf = (e) => EATEN.find((x) => (e.memo || "").startsWith(x)) || "";
+      function addMemoTag(t) {
+        let m = $("addMemo").value;
+        EATEN.forEach((x) => (m = m.replace(new RegExp("^" + x + "。?\\s*"), "")));
+        $("addMemo").value = t + "。" + m;
+      }
       async function renderToday() {
         freeURLs();
         const d = state.viewDate,
@@ -1168,7 +1187,7 @@
           };
           if (cur && !done(cur)) {
             html = `<div style="font-size:20px;font-weight:700">${say[cur]}</div>
-       <div style="margin:6px 0 10px">${cur === "間食" ? "おやつを食べたら、写真を1枚どうぞ。食べなかったら「なし」を押してください。" : "食べる前に写真を1枚どうぞ。撮り忘れたら、書くだけで大丈夫です。"}</div>
+       <div style="margin:6px 0 10px">${cur === "間食" ? "おやつを食べたら、写真を1枚どうぞ。食べなかったら「なし」を押してください。" : "食べる前に、お箸と一緒に写真を1枚どうぞ。撮り忘れたら、書くだけで大丈夫です。"}</div>
        <div class="row"><button class="btn" onclick="quickAdd('${cur}','cam')">📷 撮る</button>
        <button class="btn ghost" onclick="quickAdd('${cur}','write')">✏️ 書く</button>
        <button class="btn ghost" onclick="skipMeal('${cur}')">なし</button></div>`;
@@ -1630,7 +1649,7 @@
         const nPhotoOnly = es.filter((e) => !e.items.length).length;
         const short = (n) => n.split(" ")[0];
         const meal = (e) =>
-          `　${ml(e.meal)} ${e.items.length ? e.items.map((i) => short(i.name) + (i.q !== 1 ? `(${qLabel(i.q)})` : "")).join("・") + ` ${fmt(e.total)}kcal` : e.photo ? "写真のみ" : "（内容なし）"}${e._no ? ` 📷${e._no}` : ""}`;
+          `　${ml(e.meal)} ${e.items.length ? e.items.map((i) => short(i.name) + (i.q !== 1 ? `(${qLabel(i.q)})` : "")).join("・") + ` ${fmt(e.total)}kcal` : e.photo ? "写真のみ" : "（内容なし）"}${e._no ? ` 📷${e._no}` : ""}${eatenOf(e) ? `（${eatenOf(e)}）` : ""}`;
         const st = state.settings,
           ws = (await getAll("weights")).sort((a, b) => b.date.localeCompare(a.date))[0];
         const body = `${st.age ? st.age + "歳・" : ""}${st.sex === "m" ? "男性" : "女性"}・${st.h ? st.h + "cm・" : ""}体重${ws ? ws.kg + "kg(" + sd(ws.date) + ")" : st.w ? st.w + "kg" : "未入力"}・目安${fmt(target)}kcal`;
@@ -1679,11 +1698,12 @@
         }
       }
       async function reportImage(days, byDay, tot, target, nrec, notes = {}) {
-        const W = 1080,
+        // 量を見て推定できるよう、写真は1枚300px・1段3枚で並べる
+        const W = 1200,
           T = 150,
-          S = 150,
+          S = 300,
           GAP = 8,
-          PER = 5,
+          PER = 3,
           EMPTY = 70,
           c = document.createElement("canvas");
         const rowH = (d) =>
@@ -1752,7 +1772,7 @@
               g.fillStyle = "#3b3226";
               g.font = `22px ${F}`;
               const n = (e.items[0]?.name || "").split(" ")[0].slice(0, 6);
-              g.fillText(n, x + 10, yy + 82);
+              g.fillText(n, x + 12, yy + S / 2);
             }
             const lb = ml(e.meal);
             g.fillStyle = "rgba(59,50,38,.78)";
@@ -1760,13 +1780,19 @@
             g.fillStyle = "#fff";
             g.font = `bold 22px ${F}`;
             g.fillText(lb, x + 6, yy + 26);
-            // 推定kcal（下）と写真番号（右下）
+            // 下の帯：食べたもの（短く）と推定kcal。右上：写真番号
             if (e.items.length) {
-              g.fillStyle = "rgba(255,253,248,.9)";
-              g.fillRect(x, yy + S - 32, S, 32);
+              g.fillStyle = "rgba(255,253,248,.92)";
+              g.fillRect(x, yy + S - 40, S, 40);
               g.fillStyle = "#3b3226";
-              g.font = `bold 20px ${F}`;
-              g.fillText(`${fmt(e.total)}kcal`, x + 6, yy + S - 9);
+              g.font = `bold 22px ${F}`;
+              const kc = `${fmt(e.total)}kcal`,
+                kw = g.measureText(kc).width;
+              g.fillText(kc, x + S - kw - 8, yy + S - 12);
+              g.font = `20px ${F}`;
+              let nm = e.items.map((i) => i.name.split(" ")[0]).join("・");
+              while (nm.length > 1 && g.measureText(nm).width > S - kw - 24) nm = nm.slice(0, -2) + "…";
+              g.fillText(nm, x + 8, yy + S - 12);
             }
             if (e._no) {
               const lab = `📷${e._no}`;
