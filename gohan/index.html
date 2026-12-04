@@ -405,6 +405,7 @@
     <main>
       <!-- きょう -->
       <section id="v-today">
+        <div class="card hidden" id="placeWarn" style="background:#fbe9e4; border-color:#e8bfb4"></div>
         <div class="card hidden" id="sendCard" style="background: #fff4dc; border-color: #ecd39a">
           <div style="font-size: 20px; font-weight: 700">📮 先生にまとめを送る日です</div>
           <div class="note" id="sendCardNote" style="color: var(--ink)"></div>
@@ -822,7 +823,7 @@
         ["のみもの", "日本酒 1合", 190],
         ["のみもの", "お茶・水・ブラック", 0],
       ];
-      const APP_VER = "2026.12.04c";
+      const APP_VER = "2026.12.04d";
       const CLINIC_LINE_ID = "@755jxlsu"; // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
       const MEALS = ["朝", "昼", "間食", "夕", "夜食"];
       const ml = (m) => (m === "間食" ? "おやつ" : m); // 表示名
@@ -1064,6 +1065,29 @@
         while (urls.length) URL.revokeObjectURL(urls.pop());
       }
 
+
+      /* 記録の保存場所の注意
+         記録はブラウザの「開いた場所」ごとに別々に保存される。
+         ・iPhone では、Safari のタブとホーム画面のアイコンは保存場所が別
+         ・ファイルを直接開いた場合も別（しかも消えやすい）
+         そのため、ホーム画面のアイコン以外から開いたときは注意を出す。 */
+      const APP_URL = "https://ishiharabrain-cmd.github.io/clinic-website/gohan/";
+      function renderPlaceWarn() {
+        const c = $("placeWarn");
+        const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+        const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+        let html = "";
+        if (location.protocol === "file:" || !/^https?:/.test(location.protocol)) {
+          html = `<b>⚠️ この開き方だと、記録が残らないことがあります</b>
+            <div class="note" style="color:var(--ink)">ブラウザで次のアドレスを開き、ホーム画面に追加してから使ってください。<br>${APP_URL}</div>`;
+        } else if (isIOS && !standalone) {
+          html = `<b>⚠️ 先にホーム画面に追加してください</b>
+            <div class="note" style="color:var(--ink)">iPhoneでは、ここ（Safari）で入れた記録は、ホーム画面のアイコンから開いたときには見えません。下の共有ボタンから「ホーム画面に追加」を選び、アイコンから開いて記録してください。</div>
+            <div class="note" style="color:var(--ink)">すでにここで記録した分は、「せってい」の「書き出す」で控えを作り、アイコンから開いたアプリで「読み込む」と移せます。</div>`;
+        }
+        c.innerHTML = html;
+        c.classList.toggle("hidden", !html);
+      }
       async function renderToday() {
         freeURLs();
         const d = state.viewDate,
@@ -1100,6 +1124,7 @@
         }).join("");
         await renderNote(d);
         renderSendCard();
+        renderPlaceWarn();
         renderNowCard(es, skips);
       }
       function entryRow(e) {
