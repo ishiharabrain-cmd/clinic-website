@@ -473,6 +473,9 @@
             保存
           </button>
         </div>
+        <button class="btn ghost wide" style="margin-top: 4px" onclick="recommendApp()">
+          💌 このアプリを人にすすめる
+        </button>
       </section>
 
       <!-- きろく -->
@@ -850,7 +853,7 @@
         ["のみもの", "日本酒 1合", 190],
         ["のみもの", "お茶・水・ブラック", 0],
       ];
-      const APP_VER = "2026.12.04f";
+      const APP_VER = "2026.12.04g";
       const CLINIC_LINE_ID = "@755jxlsu"; // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
       const MEALS = ["朝", "昼", "間食", "夕", "夜食"];
       const ml = (m) => (m === "間食" ? "おやつ" : m); // 表示名
@@ -1122,6 +1125,18 @@
         let m = $("addMemo").value;
         EATEN.forEach((x) => (m = m.replace(new RegExp("^" + x + "。?\\s*"), "")));
         $("addMemo").value = t + "。" + m;
+      }
+      // 人にすすめる：説明ページのアドレスと紹介文を、LINEなどで送る（記録は含めない）
+      const GUIDE_URL = "https://ishiharabrain-cmd.github.io/clinic-website/gohan/guide.html";
+      async function recommendApp() {
+        const text =
+          "食事を写真とひとことで記録できる「ごはん日記」というアプリです。記録はスマホの中だけに保存されて、料金もかかりません。使い方はこちらのページにあります。";
+        try {
+          if (navigator.share) return await navigator.share({ title: "ごはん日記", text, url: GUIDE_URL });
+        } catch (e) {
+          if (e.name === "AbortError") return;
+        }
+        copyText(text + "\n" + GUIDE_URL);
       }
       async function renderToday() {
         freeURLs();
