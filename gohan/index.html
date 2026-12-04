@@ -2,6 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<!--
+  ごはん日記（脳と心の石原クリニック）
+  ・食事の記録と写真は、この端末のブラウザ内（IndexedDB）だけに保存します。サーバーには送りません。
+  ・外部への通信はしません。下の Content-Security-Policy で connect-src を data: のみに制限しています
+    （data: は、控えファイルを読み込むときに写真を元に戻すためだけに使います）。
+  ・外部のライブラリ、広告、アクセス解析は使っていません。
+  ・LINE が開くのは「当院のLINEを開いて送る」を押したときだけで、まとめの文をURLに入れて line.me を開きます。
+  ・ソース：https://github.com/ishiharabrain-cmd/clinic-website/tree/main/gohan
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -294,7 +304,7 @@ const FOODS = [
  ["のみもの","ジュース コップ1杯",90],["のみもの","スポーツドリンク 500ml",95],["のみもの","ビール 350ml",140],
  ["のみもの","日本酒 1合",190],["のみもの","お茶・水・ブラック",0]
 ];
-const APP_VER = "2026.12.04";
+const APP_VER = "2026.12.04b";
 const CLINIC_LINE_ID = "@755jxlsu";   // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
 const MEALS = ["朝","昼","間食","夕","夜食"];
 const ml = m => m==="間食" ? "おやつ" : m;   // 表示名
