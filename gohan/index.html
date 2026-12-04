@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ごはん日記">
+<meta name="theme-color" content="#f6f1e7">
+<title>ごはん日記</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#f6f1e7; --card:#fffdf8; --ink:#3b3226; --sub:#7a6d5c; --line:#e6dccb;
+  --green:#5b8c5a; --amber:#d39b2a; --rose:#c46a5a; --accent:#8a6a3f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:19px;line-height:1.6}
+header{padding:calc(env(safe-area-inset-top) + 14px) 18px 8px;}
+header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.05em}
+header .date{color:var(--sub);font-size:16px}
+main{padding:0 14px calc(110px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.big{font-size:40px;font-weight:700;line-height:1.1}
+.muted{color:var(--sub);font-size:16px}
+.bar{height:18px;border-radius:9px;background:#ece3d3;overflow:hidden;margin:10px 0 4px}
+.bar>div{height:100%;border-radius:9px;transition:width .4s}
+.msg{font-size:19px;padding:14px;border-radius:14px;background:#f1ead9;margin-top:10px}
+button,.btn{font:inherit;border:none;border-radius:14px;padding:14px 16px;background:var(--accent);color:#fff;
+  font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:#efe6d4;color:var(--ink)}
+.btn.small{padding:8px 12px;font-size:16px;border-radius:10px}
+.btn.wide{width:100%}
+.btn.danger{background:#f3dcd6;color:#8f3b2c}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+label{display:block;margin:12px 0 4px;font-size:16px;color:var(--sub)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
+  display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--sub);flex-direction:column;gap:0;padding:6px 2px;font-size:14px}
+nav button .ic{font-size:26px;line-height:1.2}
+nav button.on{color:var(--accent)}
+nav button.add .ic{background:var(--accent);color:#fff;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-top:-18px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.meal{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.meal:first-of-type{border-top:none}
+.meal img{width:84px;height:84px;object-fit:cover;border-radius:12px;flex:none;background:#eee}
+.meal .noimg{width:84px;height:84px;border-radius:12px;background:#efe6d4;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none}
+.meal .t{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:#efe6d4;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:17px;font-weight:500}
+.chip.on{background:var(--accent);color:#fff}
+.foodgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:46vh;overflow:auto;padding:2px}
+.food{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:left;color:var(--ink);font-weight:500;font-size:16px;display:block}
+.food small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+.item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.item .n{flex:1}
+.qty{display:flex;gap:4px}
+.qty button{padding:6px 8px;font-size:14px;border-radius:8px;background:#efe6d4;color:var(--ink)}
+.qty button.on{background:var(--accent);color:#fff}
+.preview{width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-top:8px}
+.week{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:10px;position:relative}
+.week .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.week .col div.b{width:100%;border-radius:6px 6px 0 0}
+.week .col span{font-size:13px;color:var(--sub);height:20px;line-height:20px}
+.week .line{position:absolute;left:0;right:0;border-top:2px dashed var(--rose);opacity:.6}
+.hidden{display:none!important}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.note{font-size:15px;color:var(--sub);line-height:1.6}
+dialog{border:none;border-radius:18px;padding:0;max-width:94vw;width:520px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(40,30,20,.45)}
+.dlg{padding:18px}
+.slot{padding:10px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:none}
+.slothead{font-size:19px;margin-bottom:4px}
+.slot .meal{border-top:none;padding:6px 0}
+.slot .row button{padding:10px 6px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#3b3226;color:#fff;padding:10px 18px;border-radius:999px;font-size:16px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍚 ごはん日記</h1>
+  <div class="date" id="hdrDate"></div>
+</header>
+<main>
+
+<!-- きょう -->
+<section id="v-today">
+  <div class="card hidden" id="sendCard" style="background:#fff4dc;border-color:#ecd39a">
+    <div style="font-size:20px;font-weight:700">📮 先生にまとめを送る日です</div>
+    <div class="note" id="sendCardNote" style="color:var(--ink)"></div>
+    <button class="btn wide" style="margin-top:10px" onclick="openReport()">まとめを見て送る</button>
+  </div>
+  <div class="card">
+    <div class="muted">きょう食べたぶん（目安）</div>
+    <div><span class="big" id="tdTotal">0</span> <span class="muted">/ <span id="tdTarget">-</span> kcal</span></div>
+    <div class="bar"><div id="tdBar"></div></div>
+    <div class="msg" id="tdMsg"></div>
+  </div>
+  <div class="card hidden" id="nowCard" style="background:#eef4e8;border-color:#cfe0c4"></div>
+  <div class="card">
+    <div class="row" style="align-items:center"><strong id="listTitle">きょうの記録</strong>
+      <div style="text-align:right"><button class="btn small ghost" onclick="shareDay(state.viewDate)">📤 送る</button></div></div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn small ghost" onclick="shiftDay(-1)">◀ 前の日</button>
+      <button class="btn small ghost" onclick="shiftDay(1)">次の日 ▶</button>
+    </div>
+    <div id="tdList"></div>
+  </div>
+  <div class="card">
+    <strong id="noteTitle">きょうのひとこと（感想）</strong>
+    <div class="note">気持ちや気づいたことを、ひとことでどうぞ。</div>
+    <div class="chips" id="moodChips"></div>
+    <textarea id="noteText" rows="3" placeholder="例：お昼は外で食べすぎたかも。夜は控えめにした"></textarea>
+    <button class="btn ghost wide small" style="margin-top:8px" onclick="saveNote(true)">保存</button>
+  </div>
+</section>
+
+<!-- きろく -->
+<section id="v-add" class="hidden">
+  <div class="card">
+    <strong id="addTitle">食べたものを記録</strong>
+    <label>いつ？</label>
+    <div class="chips" id="mealChips"></div>
+    <div class="row">
+      <div><label>日付</label><input type="date" id="addDate"></div>
+      <div><label>時間</label><input type="time" id="addTime"></div>
+    </div>
+
+    <label>写真（なくても大丈夫）</label>
+    <div class="row">
+      <label class="btn ghost" style="margin:0;color:var(--ink)">📷 撮る<input type="file" accept="image/*" capture="environment" id="camIn" class="hidden"></label>
+      <label class="btn ghost" style="margin:0;color:var(--ink)">🖼 選ぶ<input type="file" accept="image/*" id="picIn" class="hidden"></label>
+    </div>
+    <img id="photoPrev" class="preview hidden" alt="">
+  </div>
+
+  <div class="card">
+    <strong>何を食べた？</strong>
+    <div class="muted">タップすると下に入ります。量は「少なめ・ふつう・多め」で調整できます。</div>
+    <input id="foodSearch" placeholder="さがす（例：ごはん、パン）" style="margin-top:8px">
+    <div class="chips" id="catChips"></div>
+    <div class="foodgrid" id="foodGrid"></div>
+    <button class="btn ghost wide small" style="margin-top:10px" onclick="openCustom()">✏️ 一覧にないものを入れる</button>
+  </div>
+
+  <div class="card">
+    <strong>この食事の内容</strong>
+    <div id="itemList"></div>
+    <div style="text-align:right;margin-top:8px">合計 <span class="big" style="font-size:28px" id="addSum">0</span> kcal</div>
+    <label>メモ（気持ち・場所など）</label>
+    <textarea id="addMemo" rows="2" placeholder="例：友だちとお茶。おいしかった"></textarea>
+    <button class="btn wide" style="margin-top:12px" onclick="saveEntry()">💾 記録する</button>
+    <button class="btn danger wide small hidden" id="delBtn" style="margin-top:8px" onclick="deleteEntry()">この記録を消す</button>
+  </div>
+</section>
+
+<!-- ふりかえり -->
+<section id="v-hist" class="hidden">
+  <div class="card">
+    <strong>この1週間</strong>
+    <div class="muted">点線が目安（<span id="wkTarget"></span> kcal）</div>
+    <div class="week" id="weekChart"></div>
+    <div class="msg" id="wkMsg"></div>
+    <button class="btn ghost wide small" style="margin-top:10px" onclick="openReport()">📮 先生へのまとめを見る・送る</button>
+  </div>
+  <div class="card">
+    <strong>体重（週に1回くらいで十分）</strong>
+    <div class="row" style="margin-top:8px">
+      <input type="number" step="0.1" inputmode="decimal" id="wIn" placeholder="kg">
+      <button class="btn" onclick="saveWeight()">記録</button>
+    </div>
+    <div id="wList" class="note" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <strong>日ごとの記録</strong>
+    <div id="dayList"></div>
+  </div>
+</section>
+
+<!-- せってい -->
+<section id="v-set" class="hidden">
+  <div class="card">
+    <strong>からだの情報</strong>
+    <label>呼び名（表示用）</label><input id="sName" placeholder="例：はは">
+    <div class="row">
+      <div><label>年齢</label><input type="number" id="sAge" inputmode="numeric"></div>
+      <div><label>性別</label><select id="sSex"><option value="f">女性</option><option value="m">男性</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>身長 cm</label><input type="number" id="sH" inputmode="decimal"></div>
+      <div><label>体重 kg</label><input type="number" id="sW" inputmode="decimal" step="0.1"></div>
+    </div>
+    <button class="btn ghost wide small" style="margin-top:12px" onclick="calcTarget()">🧮 目安を計算する</button>
+    <div class="msg note" id="calcExplain"></div>
+    <label>1日の目安 kcal（主治医の指示があればその数字に）</label>
+    <input type="number" id="sTarget" inputmode="numeric">
+    <label>先生にまとめを送る日（この曜日の昼12時からボタンが出ます）</label>
+    <select id="sDow"><option value="1">月曜日</option><option value="2">火曜日</option><option value="3">水曜日</option><option value="4">木曜日</option><option value="5">金曜日</option><option value="6">土曜日</option><option value="0">日曜日</option></select>
+    <button class="btn wide" style="margin-top:12px" onclick="saveSettings()">保存</button>
+  </div>
+
+  <div class="card">
+    <strong>⏰ お知らせ（8時・12時・15時・18時）</strong>
+    <div class="note">スマホのカレンダーに、毎日4回のお知らせを入れます。下のボタンを押して「カレンダーに追加」を選んでください。お知らせを止めたいときは、カレンダーから消せます。</div>
+    <div class="note">8時：朝ごはん（きのうの夜食もふりかえり）／12時：お昼／15時：おやつ／18時：夕ごはんと感想</div>
+    <button class="btn wide" style="margin-top:8px" onclick="makeICS()">📅 カレンダーにお知らせを入れる</button>
+  </div>
+
+  <div class="card">
+    <strong>当院の公式LINE</strong>
+    <div class="note">まとめを送る先のLINE ID（@から始まるもの）です。</div>
+    <input id="sLine" placeholder="@xxxxxxx" style="margin-top:8px" autocapitalize="off">
+    <button class="btn ghost wide small" style="margin-top:8px" onclick="saveLine()">保存</button>
+  </div>
+
+  <div class="card">
+    <strong>AIでカロリーを調べるとき</strong>
+    <div class="note">一覧にない料理は、写真をChatGPTなどに送って、出てきた数字を「一覧にないものを入れる」に入れてください。下の文をコピーして写真と一緒に送ると便利です。</div>
+    <textarea id="aiPrompt" rows="4" readonly style="margin-top:8px;font-size:15px">この写真の食事のおおよそのカロリーを教えてください。料理ごとに「料理名：○○kcal」の形で、最後に合計を数字だけで書いてください。量は写真から推定してください。</textarea>
+    <button class="btn ghost wide small" style="margin-top:8px" onclick="copyText(document.getElementById('aiPrompt').value)">📋 コピー</button>
+  </div>
+
+  <div class="card">
+    <strong>データの保存・引っ越し</strong>
+    <div class="note">記録と写真はこのスマホの中だけに保存されます（インターネットには送りません）。機種変更の前や、念のための控えに「書き出す」を使ってください。</div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost small" onclick="exportData()">⬇️ 書き出す</button>
+      <label class="btn ghost small" style="margin:0;color:var(--ink)">⬆️ 読み込む<input type="file" accept=".json,application/json" id="impIn" class="hidden"></label>
+    </div>
+  </div>
+  <div class="note" style="padding:0 6px">カロリーは日本食品標準成分表などをもとにした「目安」です。病気の治療中の方は主治医の指示を優先してください。</div>
+</section>
+</main>
+
+<nav>
+  <button data-v="today" class="on"><span class="ic">🏠</span>きょう</button>
+  <button data-v="add" class="add"><span class="ic">＋</span>きろく</button>
+  <button data-v="hist"><span class="ic">📅</span>ふりかえり</button>
+  <button data-v="set"><span class="ic">⚙️</span>せってい</button>
+</nav>
+
+<dialog id="customDlg"><div class="dlg">
+  <strong>一覧にないものを入れる</strong>
+  <label>料理の名前</label><input id="cName" placeholder="例：天ぷらそば">
+  <label>カロリー（わからなければ空でOK）</label><input id="cKcal" type="number" inputmode="numeric" placeholder="例：480">
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="cSave" style="width:auto"> よく食べるので一覧に追加する</label>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="customDlg.close()">やめる</button><button class="btn" onclick="addCustom()">入れる</button></div>
+</div></dialog>
+
+<dialog id="reportDlg"><div class="dlg">
+  <strong>先生へのまとめ</strong>
+  <img id="repImg" class="preview" style="max-height:none" alt="">
+  <textarea id="repText" rows="10" readonly style="margin-top:8px;font-size:15px"></textarea>
+  <div class="note" style="margin-top:8px;color:var(--ink)"><b>当院のLINEに送る手順</b></div>
+  <button class="btn wide" style="margin-top:6px" onclick="saveReportImage()">① まとめの画像を保存する</button>
+  <button class="btn wide" style="margin-top:8px;background:#06c755" onclick="openLine()">② 当院のLINEを開いて送る</button>
+  <div class="note" style="margin-top:6px">LINEが開くと、まとめの文がもう入っています。そのまま送信して、①で保存した画像も「写真」から送ってください。</div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" onclick="reportDlg.close()">閉じる</button><button class="btn ghost" onclick="sendReport()">ほかの方法で送る</button></div>
+</div></dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== 食品の目安（1人前・kcal）日本食品標準成分表(八訂)・一般的な市販品をもとに丸めた値 ===== */
+const FOODS = [
+ ["主食","ごはん 茶碗1杯(150g)",234],["主食","ごはん 小さめ(100g)",156],["主食","雑穀ごはん 茶碗1杯",240],
+ ["主食","おにぎり 1個",180],["主食","食パン 6枚切1枚",150],["主食","食パン 4枚切1枚",225],
+ ["主食","バターロール 1個",95],["主食","うどん(かけ)",320],["主食","そば(かけ)",340],
+ ["主食","ラーメン(お店)",500],["主食","カップラーメン",350],["主食","カップ焼きそば",550],
+ ["主食","スパゲッティ(ミート)",600],["主食","カレーライス",700],["主食","牛丼(並)",650],
+ ["主食","チャーハン",650],["主食","親子丼",650],["主食","お寿司 1人前",550],
+ ["おかず","味噌汁",40],["おかず","豚汁",100],["おかず","焼き鮭 1切れ",130],["おかず","さば塩焼き",250],
+ ["おかず","刺身 1人前",120],["おかず","卵焼き 2切れ",90],["おかず","目玉焼き 1個",90],
+ ["おかず","納豆 1パック",90],["おかず","冷奴 1/3丁",60],["おかず","唐揚げ 3個",250],
+ ["おかず","とんかつ 1枚",450],["おかず","ハンバーグ",400],["おかず","野菜炒め",200],
+ ["おかず","煮物(小鉢)",100],["おかず","おひたし",25],["おかず","サラダ(ドレッシング)",80],
+ ["おかず","ポテトサラダ",130],["おかず","餃子 5個",250],["おかず","コロッケ 1個",200],
+ ["おかず","天ぷら盛り合わせ",350],["おかず","焼き鳥 2本",160],["おかず","漬物",15],["おかず","グラタン",450],
+ ["おやつ","せんべい 2枚",100],["おやつ","まんじゅう 1個",180],["おやつ","どら焼き 1個",230],
+ ["おやつ","大福 1個",230],["おやつ","ショートケーキ",330],["おやつ","シュークリーム",230],
+ ["おやつ","クッキー 3枚",150],["おやつ","チョコ 3かけ",80],["おやつ","アイス(カップ)",200],
+ ["おやつ","ポテトチップス 半袋",280],["おやつ","菓子パン 1個",350],["おやつ","あんパン 1個",280],
+ ["おやつ","みかん 1個",40],["おやつ","りんご 半分",80],["おやつ","バナナ 1本",85],["おやつ","ヨーグルト(加糖)",90],
+ ["のみもの","牛乳 コップ1杯",130],["のみもの","缶コーヒー(加糖)",70],["のみもの","カフェオレ",100],
+ ["のみもの","ジュース コップ1杯",90],["のみもの","スポーツドリンク 500ml",95],["のみもの","ビール 350ml",140],
+ ["のみもの","日本酒 1合",190],["のみもの","お茶・水・ブラック",0]
+];
+const CLINIC_LINE_ID = "";   // 当院の公式LINE ID（例 "@abc1234"）。ここに入れておくと設定不要になります
+const MEALS = ["朝","昼","間食","夕","夜食"];
+const ml = m => m==="間食" ? "おやつ" : m;   // 表示名
+const SLOTS = [["朝","🌅"],["昼","🕛"],["間食","🍵"],["夕","🌙"],["夜食","🌃"]];
+const MOODS = ["😋 おいしかった","😊 ちょうどよかった","😣 食べすぎた","😌 がまんできた","😕 もの足りない"];
+const QTY = [["少なめ",0.7],["ふつう",1],["多め",1.3],["2人前",2]];
+
+/* ===== 保存（IndexedDB：このスマホの中だけ） ===== */
+let db;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("gohan-nikki",1);
+ r.onupgradeneeded=e=>{const d=e.target.result;
+  if(!d.objectStoreNames.contains("entries")){const s=d.createObjectStore("entries",{keyPath:"id"});s.createIndex("date","date");}
+  if(!d.objectStoreNames.contains("weights"))d.createObjectStore("weights",{keyPath:"date"});
+  if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv",{keyPath:"k"});};
+ r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej(r.error);});}
+function tx(store,mode="readonly"){return db.transaction(store,mode).objectStore(store)}
+function p(req){return new Promise((res,rej)=>{req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)})}
+const put=(s,v)=>p(tx(s,"readwrite").put(v)), del=(s,k)=>p(tx(s,"readwrite").delete(k)),
+      getAll=s=>p(tx(s).getAll()), get=(s,k)=>p(tx(s).get(k));
+const byDate=d=>p(tx("entries").index("date").getAll(d));
+async function kvGet(k,def){const r=await get("kv",k);return r?r.v:def}
+const kvSet=(k,v)=>put("kv",{k,v});
+
+/* ===== 状態 ===== */
+const state={view:"today",viewDate:today(),meal:"朝",cat:"主食",items:[],photo:null,editId:null,settings:{},custom:[]};
+function today(d=new Date()){const z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
+function jpDate(s){const d=new Date(s+"T00:00");return `${d.getMonth()+1}月${d.getDate()}日(${"日月火水木金土"[d.getDay()]})`}
+function guessMeal(){const h=new Date().getHours();return h<4?"夜食":h<11?"朝":h<15?"昼":h<18?"間食":h<21?"夕":"夜食"}
+const SLOT_TIME={"朝":"08:00","昼":"12:00","間食":"15:00","夕":"18:00","夜食":"22:00"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)}
+const fmt=n=>Math.round(n).toLocaleString();
+
+/* ===== 目安カロリー =====
+  肥満症診療ガイドライン2022：肥満症は 25kcal×目標体重/日 以下、3〜6か月で現体重の3%以上減。
+  目標体重：65歳未満 BMI22、65歳以上 BMI22〜25（ここでは上限の25を使い、急な減らしすぎを避ける）。
+  肥満でない場合：日本人の食事摂取基準(2025年版)の推定エネルギー必要量(身体活動レベル「低い」)を目安に。 */
+const EER_LOW={f:[[18,1700],[30,1750],[50,1700],[65,1650],[75,1450]],m:[[18,2250],[30,2350],[50,2250],[65,2100],[75,1850]]};
+function calcTarget(){
+  const age=+$("sAge").value,h=+$("sH").value/100,w=+$("sW").value,sex=$("sSex").value;
+  if(!age||!h||!w){$("calcExplain").textContent="年齢・身長・体重を入れてください。";return}
+  const bmi=w/(h*h), tBmi=age>=65?25:22, tW=h*h*tBmi;
+  let kcal,why;
+  if(bmi>=25){
+    kcal=Math.max(1200,Math.round(25*tW/50)*50);
+    why=`いまのBMIは${bmi.toFixed(1)}です。目標体重を${tW.toFixed(1)}kg（BMI${tBmi}）として、25kcal×目標体重で計算すると 約${fmt(kcal)}kcal です。まずは3〜6か月で今の体重の3%（約${(w*0.03).toFixed(1)}kg）減を目安に、ゆっくり進めましょう。`;
+  }else{
+    const t=EER_LOW[sex].filter(r=>age>=r[0]).pop()||EER_LOW[sex][0];kcal=t[1];
+    why=`いまのBMIは${bmi.toFixed(1)}で、ふつうの範囲です。同じ年代の目安（あまり動かない日）として 約${fmt(kcal)}kcal にしています。`;
+  }
+  $("sTarget").value=kcal;$("calcExplain").textContent=why+"（主治医の指示があれば、その数字に書きかえてください）";
+}
+
+/* ===== やさしいメッセージ ===== */
+function dayMessage(total,target,n,snacks){
+  if(!n) return "まだ記録がありません。写真1枚からで大丈夫です 📷";
+  const r=total/target, nm=state.settings.name?state.settings.name+"さん、":"";
+  let m;
+  if(r<0.6) m=`${nm}記録できていますね。このあと食べたものも入れておきましょう。`;
+  else if(r<0.9) m=`${nm}いい感じのペースです 🌱`;
+  else if(r<=1.05) m=`${nm}きょうはちょうど目安くらい。よくできました ✨`;
+  else if(r<=1.25) m=`${nm}きょうはちょっと多めかもしれませんね。明日は少しだけ控えめにしてみましょうか。`;
+  else m=`${nm}きょうはだいぶ多めでした。でも、こうして記録できたことが大切な一歩です。明日また整えていきましょう。`;
+  if(snacks>=3) m+=" おやつが何回かあったようです。どれか1つをお茶にかえるだけでも違いますよ。";
+  return m;
+}
+const barColor=r=>r<=1.05?"var(--green)":r<=1.25?"var(--amber)":"var(--rose)";
+
+/* ===== 画面 ===== */
+function show(v){state.view=v;["today","add","hist","set"].forEach(x=>$("v-"+x).classList.toggle("hidden",x!==v));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ if(v==="today")renderToday(); if(v==="hist")renderHist(); if(v==="set")renderSet(); if(v==="add"&&!state.editId)resetAdd();
+ scrollTo(0,0);}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{state.editId=null;show(b.dataset.v)});
+
+const urls=[];function imgURL(blob){const u=URL.createObjectURL(blob);urls.push(u);return u}
+function freeURLs(){while(urls.length)URL.revokeObjectURL(urls.pop())}
+
+async function renderToday(){
+  freeURLs();
+  const d=state.viewDate, target=state.settings.target||1500;
+  $("hdrDate").textContent=jpDate(d)+(d===today()?"（きょう）":"");
+  const es=(await byDate(d)).sort((a,b)=>a.time.localeCompare(b.time));
+  const total=es.reduce((s,e)=>s+e.total,0), snacks=es.filter(e=>e.meal==="間食").length, r=total/target;
+  $("tdTotal").textContent=fmt(total);$("tdTarget").textContent=fmt(target);
+  $("tdBar").style.width=Math.min(100,r*100)+"%";$("tdBar").style.background=barColor(r);
+  $("tdMsg").textContent=dayMessage(total,target,es.length,snacks);
+  const isToday=d===today();
+  $("listTitle").textContent=isToday?"きょうの記録":jpDate(d)+"の記録";
+  $("noteTitle").textContent=isToday?"きょうのひとこと（感想）":"この日のひとこと（感想）";
+  const skips=await kvGet("skip:"+d,{});
+  $("tdList").innerHTML=SLOTS.map(([m,ic])=>{
+    const list=es.filter(e=>e.meal===m);
+    const head=`<div class="slothead">${ic} <b>${ml(m)}</b>${m==="夜食"?'<span class="muted">（寝る前など）</span>':""} ${list.length?"✅":skips[m]?`<span class="muted" onclick="unskip('${m}')">食べなかった（取り消す）</span>`:""}</div>`;
+    const btns=(!list.length&&!skips[m])?`<div class="row">
+      <button class="btn small" onclick="quickAdd('${m}','cam')">📷 撮る</button>
+      <button class="btn small ghost" onclick="quickAdd('${m}','write')">✏️ 書く</button>
+      <button class="btn small ghost" onclick="skipMeal('${m}')">なし</button></div>`
+      :list.length?`<button class="btn small ghost" style="margin-top:4px" onclick="quickAdd('${m}','write')">＋ 追加</button>`:"";
+    return `<div class="slot">${head}${list.map(entryRow).join("")}${btns}</div>`;
+  }).join("");
+  await renderNote(d);
+  renderSendCard(); renderNowCard(es,skips);
+}
+function entryRow(e){return `
+   <div class="meal" onclick="editEntry('${e.id}')">
+    ${e.photo?`<img src="${imgURL(e.photo)}" alt="">`:`<div class="noimg">✏️</div>`}
+    <div style="flex:1"><div class="muted">${e.time}</div>
+     <div class="note" style="color:var(--ink)">${e.items.map(i=>esc(i.name)+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"（写真のみ）"}</div>
+     ${e.memo?`<div class="note">📝 ${esc(e.memo)}</div>`:""}</div>
+    <div style="font-weight:700;white-space:nowrap">${fmt(e.total)}<span class="muted">kcal</span></div>
+   </div>`}
+
+/* 時間ごとの声かけ（きょうだけ） */
+async function renderNowCard(es,skips){
+  const c=$("nowCard");if(state.viewDate!==today()){c.classList.add("hidden");return}
+  const h=new Date().getHours(),done=m=>es.some(e=>e.meal===m)||skips[m];
+  const y=addDays(today(),-1),ySk=await kvGet("skip:"+y,{}),yEs=await byDate(y);
+  let html="";
+  if(h>=5&&h<12&&!ySk["夜食"]&&!yEs.some(e=>e.meal==="夜食")){
+    html=`<div style="font-size:20px;font-weight:700">🌅 おはようございます</div>
+     <div style="margin:6px 0 10px">きのうの夜、夕ごはんのあとや寝る前に、何か食べたり飲んだりしましたか？</div>
+     <div class="row"><button class="btn" onclick="skipMeal('夜食','${y}')">食べていない</button>
+     <button class="btn ghost" onclick="quickAdd('夜食','write','${y}')">食べた → 書く</button></div>`;
+  }else{
+    const cur=h>=18?"夕":h>=15?"間食":h>=12?"昼":h>=5?"朝":null;
+    const order=["朝","昼","間食","夕"],missed=cur?order.slice(0,order.indexOf(cur)).filter(m=>!done(m)):[];
+    const say={"朝":"🌅 朝ごはんの時間です","昼":"🕛 お昼ごはんの時間です","間食":"🍵 おやつの時間です","夕":"🌙 夕ごはんの時間です"};
+    if(cur&&!done(cur)){
+      html=`<div style="font-size:20px;font-weight:700">${say[cur]}</div>
+       <div style="margin:6px 0 10px">${cur==="間食"?"おやつを食べたら、写真を1枚どうぞ。食べなかったら「なし」を押してください。":"食べる前に写真を1枚どうぞ。撮り忘れたら、書くだけで大丈夫です。"}</div>
+       <div class="row"><button class="btn" onclick="quickAdd('${cur}','cam')">📷 撮る</button>
+       <button class="btn ghost" onclick="quickAdd('${cur}','write')">✏️ 書く</button>
+       <button class="btn ghost" onclick="skipMeal('${cur}')">なし</button></div>`;
+    }else if(cur==="夕"&&done("夕")){
+      const n=await kvGet("note:"+today(),null);
+      if(!n||(!n.text&&!(n.moods||[]).length))html=`<div style="font-size:20px;font-weight:700">✍️ きょうもおつかれさまでした</div><div style="margin-top:6px">下の「きょうのひとこと」に、感想をひとことどうぞ。</div>`;
+    }
+    if(missed.length)html+=`<div class="note" style="margin-top:10px;color:var(--ink)">まだの時間：${missed.map(ml).join("・")}。思い出したら下から書いておきましょう。</div>`;
+  }
+  c.innerHTML=html;c.classList.toggle("hidden",!html);
+}
+function quickAdd(m,mode,date){
+  state.editId=null;if(date)state.viewDate=date;show("add");state.meal=m;
+  if(state.viewDate!==today()||m==="夜食")$("addTime").value=SLOT_TIME[m];
+  renderAdd();
+  if(mode==="cam")$("camIn").click();else{$("foodSearch").scrollIntoView({behavior:"smooth",block:"center"})}
+}
+async function skipMeal(m,date=state.viewDate){const k="skip:"+date,s=await kvGet(k,{});s[m]=true;await kvSet(k,s);
+  toast(m==="間食"||m==="夜食"?"なし、いいですね 🌱":"記録しました");renderToday()}
+async function unskip(m){const k="skip:"+state.viewDate,s=await kvGet(k,{});delete s[m];await kvSet(k,s);renderToday()}
+
+/* 感想 */
+let noteState={moods:[],text:""};
+async function renderNote(d){noteState=await kvGet("note:"+d,{moods:[],text:""});noteState.moods=noteState.moods||[];
+  renderMoods();$("noteText").value=noteState.text||"";}
+function renderMoods(){$("moodChips").innerHTML=MOODS.map((m,i)=>`<button class="chip ${noteState.moods.includes(m)?"on":""}" onclick="toggleMood(${i})">${m}</button>`).join("")}
+async function toggleMood(i){const m=MOODS[i],a=noteState.moods;a.includes(m)?a.splice(a.indexOf(m),1):a.push(m);renderMoods();await saveNote(false)}
+async function saveNote(t){noteState.text=$("noteText").value.trim();await kvSet("note:"+state.viewDate,noteState);if(t)toast("感想を保存しました 🌱")}
+$("noteText").addEventListener("blur",()=>saveNote(false));
+function shiftDay(n){const d=new Date(state.viewDate+"T00:00");d.setDate(d.getDate()+n);if(today(d)>today())return;state.viewDate=today(d);renderToday()}
+const qLabel=q=>(QTY.find(x=>x[1]===q)||[q+"倍"])[0];
+
+/* ===== 記録 ===== */
+function resetAdd(){state.items=[];state.photo=null;state.meal=guessMeal();
+ $("addDate").value=state.viewDate;$("addTime").value=new Date().toTimeString().slice(0,5);
+ $("addMemo").value="";$("photoPrev").classList.add("hidden");$("delBtn").classList.add("hidden");
+ $("addTitle").textContent="食べたものを記録";renderAdd();}
+function renderAdd(){
+ $("mealChips").innerHTML=MEALS.map(m=>`<button class="chip ${m===state.meal?"on":""}" onclick="state.meal='${m}';renderAdd()">${ml(m)}</button>`).join("");
+ const cats=["よく使う","主食","おかず","おやつ","のみもの"];
+ $("catChips").innerHTML=cats.map(c=>`<button class="chip ${c===state.cat?"on":""}" onclick="state.cat='${c}';$('foodSearch').value='';renderFoods()">${c}</button>`).join("");
+ renderFoods();renderItems();}
+function allFoods(){return FOODS.concat(state.custom.map(c=>["よく使う",c.name,c.kcal]))}
+function renderFoods(){
+ const q=$("foodSearch").value.trim();
+ let list=allFoods().filter(f=>q?f[1].includes(q):f[0]===state.cat);
+ if(!q&&state.cat==="よく使う"&&!list.length){$("foodGrid").innerHTML=`<p class="note" style="grid-column:1/-1">「一覧にないものを入れる」で「一覧に追加」にチェックすると、ここに出ます。</p>`;return}
+ $("foodGrid").innerHTML=list.map((f,i)=>`<button class="food" data-n="${esc(f[1])}" data-k="${f[2]}">${esc(f[1])}<small>${f[2]==null?"?":fmt(f[2])} kcal</small></button>`).join("");
+ $("foodGrid").querySelectorAll(".food").forEach(b=>b.onclick=()=>{state.items.push({name:b.dataset.n,kcal:+b.dataset.k,q:1});renderItems();toast(b.dataset.n+" を入れました")});
+}
+$("foodSearch").oninput=renderFoods;
+function renderItems(){
+ $("itemList").innerHTML=state.items.length?state.items.map((it,i)=>`
+  <div class="item"><div class="n">${esc(it.name)}<div class="muted">${fmt(it.kcal*it.q)} kcal</div></div>
+   <div class="qty">${QTY.map(([l,v])=>`<button class="${it.q===v?"on":""}" onclick="state.items[${i}].q=${v};renderItems()">${l}</button>`).join("")}</div>
+   <button class="btn small danger" onclick="state.items.splice(${i},1);renderItems()">✕</button></div>`).join("")
+  :`<p class="muted">上の一覧から選んでください。写真だけの記録もできます。</p>`;
+ $("addSum").textContent=fmt(state.items.reduce((s,i)=>s+i.kcal*i.q,0));
+}
+function openCustom(){$("cName").value=$("foodSearch").value;$("cKcal").value="";$("cSave").checked=false;customDlg.showModal()}
+async function addCustom(){
+ const name=$("cName").value.trim(),kcal=+$("cKcal").value||0;if(!name)return;
+ state.items.push({name,kcal,q:1});
+ if($("cSave").checked&&!state.custom.some(c=>c.name===name)){state.custom.push({name,kcal});await kvSet("custom",state.custom)}
+ customDlg.close();renderItems();renderFoods();
+}
+async function handlePhoto(file){if(!file)return;state.photo=await shrink(file);$("photoPrev").src=imgURL(state.photo);$("photoPrev").classList.remove("hidden")}
+$("camIn").onchange=e=>handlePhoto(e.target.files[0]);$("picIn").onchange=e=>handlePhoto(e.target.files[0]);
+function shrink(file,max=1280){return new Promise(res=>{const img=new Image();img.onload=()=>{
+ const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");
+ c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+ c.toBlob(b=>{URL.revokeObjectURL(img.src);res(b||file)},"image/jpeg",0.75)};img.onerror=()=>res(file);img.src=URL.createObjectURL(file)})}
+async function saveEntry(){
+ if(!state.items.length&&!state.photo){toast("写真か食べたものを入れてください");return}
+ const e={id:state.editId||Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  date:$("addDate").value||today(),time:$("addTime").value||"12:00",meal:state.meal,items:state.items,
+  memo:$("addMemo").value.trim(),photo:state.photo,total:Math.round(state.items.reduce((s,i)=>s+i.kcal*i.q,0))};
+ await put("entries",e);state.viewDate=e.date;state.editId=null;toast("記録しました 🌱");show("today");
+}
+async function editEntry(id){const e=await get("entries",id);if(!e)return;
+ state.editId=id;state.items=e.items.map(i=>({...i}));state.photo=e.photo;state.meal=e.meal;
+ show("add");$("addDate").value=e.date;$("addTime").value=e.time;$("addMemo").value=e.memo||"";
+ $("addTitle").textContent="記録を直す";$("delBtn").classList.remove("hidden");
+ if(e.photo){$("photoPrev").src=imgURL(e.photo);$("photoPrev").classList.remove("hidden")}else $("photoPrev").classList.add("hidden");
+ renderAdd();}
+async function deleteEntry(){if(!state.editId||!confirm("この記録を消しますか？"))return;await del("entries",state.editId);state.editId=null;toast("消しました");show("today")}
+
+/* ===== ふりかえり ===== */
+async function weekTotals(){const all=await getAll("entries"),m={};all.forEach(e=>m[e.date]=(m[e.date]||0)+e.total);
+ const out=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=today(d);out.push({d:k,t:m[k]||0,has:k in m})}return {out,all,m}}
+async function renderHist(){
+ const target=state.settings.target||1500,{out,all,m}=await weekTotals();
+ const max=Math.max(target*1.4,...out.map(o=>o.t));
+ $("wkTarget").textContent=fmt(target);
+ $("weekChart").innerHTML=`<div class="line" style="bottom:${20+target/max*120}px"></div>`+out.map(o=>`
+  <div class="col"><div class="b" style="height:${o.t/max*120}px;background:${o.has?barColor(o.t/target):"transparent"}"></div><span>${new Date(o.d+"T00:00").getDate()}日</span></div>`).join("");
+ const rec=out.filter(o=>o.has),avg=rec.length?rec.reduce((s,o)=>s+o.t,0)/rec.length:0;
+ $("wkMsg").textContent=!rec.length?"記録がたまると、ここに1週間の様子が出ます。":
+  `記録できた日：${rec.length}日。平均は約${fmt(avg)}kcalでした。`+(avg>target*1.1?"目安より少し多めの日が続いているようです。まず1日1つ、何か減らせそうなものを一緒に探してみましょう。":avg<target*0.7?"少なめに見えますが、記録もれもあるかもしれません。思い出したら足しておきましょう。":"目安に近いペースです。この調子で続けていきましょう 🌱");
+ const ws=(await getAll("weights")).sort((a,b)=>b.date.localeCompare(a.date));
+ $("wList").innerHTML=ws.slice(0,8).map(w=>`${jpDate(w.date)}　<strong>${w.kg}</strong> kg`).join("<br>")||"まだ記録がありません。";
+ const days=Object.keys(m).sort().reverse().slice(0,60);
+ $("dayList").innerHTML=days.map(d=>`<div class="meal" onclick="state.viewDate='${d}';show('today')"><div style="flex:1">${jpDate(d)}</div><div style="font-weight:700;color:${barColor(m[d]/target)}">${fmt(m[d])} kcal</div></div>`).join("")||`<p class="muted">まだ記録がありません。</p>`;
+}
+async function saveWeight(){const kg=+$("wIn").value;if(!kg)return;await put("weights",{date:today(),kg});
+ state.settings.w=kg;await kvSet("settings",state.settings);$("wIn").value="";toast("体重を記録しました");renderHist()}
+
+/* ===== 送る（LINEなどで家族・主治医に） ===== */
+async function dayText(d){const es=(await byDate(d)).sort((a,b)=>a.time.localeCompare(b.time)),t=es.reduce((s,e)=>s+e.total,0);
+ return {es,text:`【ごはん日記】${jpDate(d)}\n合計 約${fmt(t)}kcal（目安 ${fmt(state.settings.target||1500)}kcal）\n`+
+  es.map(e=>`・${e.meal} ${e.time} ${e.items.map(i=>i.name+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"写真のみ"}　${fmt(e.total)}kcal${e.memo?`\n　📝${e.memo}`:""}`).join("\n")}}
+async function shareDay(d){const {es,text}=await dayText(d);
+ const files=es.filter(e=>e.photo).map((e,i)=>new File([e.photo],`${d}_${e.meal}_${i+1}.jpg`,{type:"image/jpeg"}));
+ try{ if(files.length&&navigator.canShare&&navigator.canShare({files})) return await navigator.share({text,files});
+  if(navigator.share) return await navigator.share({text}); }catch(e){if(e.name==="AbortError")return}
+ copyText(text);}
+async function shareWeek(){const {out}=await weekTotals();const t=state.settings.target||1500;
+ const text=`【ごはん日記 1週間】目安 ${fmt(t)}kcal\n`+out.map(o=>`${jpDate(o.d)}　${o.has?"約"+fmt(o.t)+"kcal":"記録なし"}`).join("\n");
+ try{if(navigator.share)return await navigator.share({text})}catch(e){if(e.name==="AbortError")return}copyText(text)}
+/* ===== 先生へのまとめ（送る曜日の昼12時から、きょう画面にボタン） ===== */
+const addDays=(s,n)=>{const d=new Date(s+"T00:00");d.setDate(d.getDate()+n);return today(d)};
+const sd=s=>{const d=new Date(s+"T00:00");return `${d.getMonth()+1}/${d.getDate()}(${"日月火水木金土"[d.getDay()]})`};
+async function isSendTime(){
+  const now=new Date(),dow=state.settings.dow??4,last=await kvGet("lastSent",null);
+  // 送る曜日の12時を過ぎた「直近のその曜日」を求め、それ以降に送っていなければ表示
+  const d=new Date(now);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()-dow+7)%7));
+  if(d>now)d.setDate(d.getDate()-7);
+  return !last||last<today(d);
+}
+async function reportRange(){
+  const last=await kvGet("lastSent",null),end=today();
+  let start=last?addDays(last,1):addDays(end,-6);
+  if(start>end)start=addDays(end,-6);           // 同じ日に2回目を作るときは直近7日
+  if(start<addDays(end,-13))start=addDays(end,-13); // 長く空いても最大14日
+  const days=[];for(let d=start;d<=end;d=addDays(d,1))days.push(d);return days;
+}
+async function buildReport(){
+  const days=await reportRange(),target=state.settings.target||1500,byDay={},notes={},skips={};
+  for(const d of days){byDay[d]=(await byDate(d)).sort((a,b)=>a.time.localeCompare(b.time));
+    notes[d]=await kvGet("note:"+d,null);skips[d]=await kvGet("skip:"+d,{});}
+  const noteStr=d=>{const n=notes[d];if(!n)return "";return [...(n.moods||[]),n.text||""].filter(Boolean).join(" ")};
+  const nNote=days.filter(d=>noteStr(d)).length, nYa=days.filter(d=>byDay[d].some(e=>e.meal==="夜食")).length;
+  const rec=days.filter(d=>byDay[d].length),es=days.flatMap(d=>byDay[d]);
+  const tot=d=>byDay[d].reduce((s,e)=>s+e.total,0);
+  const avg=rec.length?rec.reduce((s,d)=>s+tot(d),0)/rec.length:0;
+  const over=rec.filter(d=>tot(d)>target*1.1).length, snacks=es.filter(e=>e.meal==="間食").length;
+  const freq={};es.forEach(e=>e.items.forEach(i=>freq[i.name]=(freq[i.name]||0)+1));
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const name=state.settings.name?`（${state.settings.name}）`:"";
+  let cheer=rec.length===days.length?"毎日つけられました。すばらしいです！":rec.length>=days.length/2?"半分以上の日をつけられました。いい調子です。":rec.length?"つけられた日がありました。まずはここからです。":"今回は記録がありませんでした。次は1日1枚の写真からはじめてみましょう。";
+  const text=`【ごはん日記 先生へのまとめ】${name}\n${sd(days[0])}〜${sd(days.at(-1))}（${days.length}日間）\n\n`+
+   `✅ 記録できた日：${rec.length}日／${days.length}日\n　食事の記録 ${es.length}回・写真 ${es.filter(e=>e.photo).length}枚\n　${cheer}\n`+
+   (rec.length?`\n平均：約${fmt(avg)}kcal/日（目安 ${fmt(target)}kcal、記録した日だけで計算）\n目安より多め(+10%超)の日：${over}日\nおやつ：${snacks}回　夜食があった日：${nYa}日\n感想を書いた日：${nNote}日\n`+
+   (top.length?`よく食べたもの：${top.map(([n,c])=>`${n}(${c})`).join("、")}\n`:""):"")+
+   `\n— 日ごと —\n`+days.map(d=>(byDay[d].length?`${sd(d)} 約${fmt(tot(d))}kcal\n`+byDay[d].map(e=>`　${ml(e.meal)} ${e.items.map(i=>i.name+(i.q!==1?`(${qLabel(i.q)})`:"")).join("、")||"写真のみ"}${e.memo?` 📝${e.memo}`:""}`).join("\n"):`${sd(d)} 記録なし`)+
+     (skips[d]["夜食"]?"\n　夜食なし":"")+(noteStr(d)?`\n　💬 ${noteStr(d)}`:"")).join("\n")+
+   `\n\n※カロリーは目安です`;
+  const lineText=`【ごはん日記】${name}${sd(days[0])}〜${sd(days.at(-1))}\n記録できた日 ${rec.length}／${days.length}日`+
+   (rec.length?`　平均 約${fmt(avg)}kcal（目安${fmt(target)}）\nおやつ${snacks}回・夜食${nYa}日・感想${nNote}日\n`:"\n")+
+   days.map(d=>`${sd(d)} ${byDay[d].length?`約${fmt(tot(d))}kcal`:"記録なし"}${noteStr(d)?` 💬${noteStr(d).slice(0,30)}`:""}`).join("\n")+`\n（食事の内容は画像をご覧ください）`;
+  const blob=await reportImage(days,byDay,tot,target,rec.length,notes);
+  return {text,lineText,blob,days};
+}
+async function loadImg(blob){try{return await createImageBitmap(blob)}catch(_){return await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(blob)})}}
+async function reportImage(days,byDay,tot,target,nrec,notes={}){
+  const W=1080,T=150,ROW=190,EMPTY=70,c=document.createElement("canvas");
+  c.width=W;c.height=T+days.reduce((s,d)=>s+(byDay[d].length?ROW:EMPTY),0)+30;
+  const g=c.getContext("2d"),F='"Hiragino Sans","Noto Sans JP",sans-serif';
+  g.fillStyle="#f6f1e7";g.fillRect(0,0,W,c.height);
+  g.fillStyle="#3b3226";g.font=`bold 44px ${F}`;g.fillText("ごはん日記　先生へのまとめ",40,70);
+  g.font=`32px ${F}`;g.fillText(`${sd(days[0])}〜${sd(days.at(-1))}　記録できた日 ${nrec}／${days.length}日`,40,122);
+  let y=T;
+  for(const d of days){
+    const es=byDay[d];
+    g.fillStyle="#fffdf8";g.fillRect(20,y+6,W-40,(es.length?ROW:EMPTY)-12);
+    g.fillStyle="#3b3226";g.font=`bold 30px ${F}`;g.fillText(sd(d),40,y+48);
+    if(!es.length){g.fillStyle="#9a8d7c";g.font=`28px ${F}`;g.fillText("記録なし",260,y+46);y+=EMPTY;continue}
+    const t=tot(d),r=t/target;g.fillStyle=r<=1.05?"#5b8c5a":r<=1.25?"#d39b2a":"#c46a5a";
+    g.font=`bold 30px ${F}`;g.fillText(`約${fmt(t)}kcal`,40,y+92);
+    g.fillStyle="#7a6d5c";g.font=`24px ${F}`;g.fillText(`${es.length}回`,40,y+130);
+    const mo=(notes[d]?.moods||[]).map(m=>m.split(" ")[0]).join("")+(notes[d]?.text?"💬":"");
+    if(mo){g.font=`28px ${F}`;g.fillText(mo,40,y+170)}
+    let x=260;const S=160;
+    for(const e of es.slice(0,5)){
+      if(e.photo){const im=await loadImg(e.photo);if(im){const s=Math.min(im.width,im.height);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,x,y+15,S,S)}}
+      else{g.fillStyle="#efe6d4";g.fillRect(x,y+15,S,S);g.fillStyle="#3b3226";g.font=`22px ${F}`;
+        const n=(e.items[0]?.name||"").slice(0,6);g.fillText(n,x+10,y+100)}
+      const lb=ml(e.meal);g.fillStyle="rgba(59,50,38,.75)";g.fillRect(x,y+15,lb.length*24+14,34);g.fillStyle="#fff";g.font=`bold 22px ${F}`;g.fillText(lb,x+6,y+41);
+      x+=S+8;
+    }
+    if(es.length>5){g.fillStyle="#7a6d5c";g.font=`24px ${F}`;g.fillText(`+${es.length-5}`,x,y+100)}
+    y+=ROW;
+  }
+  return await new Promise(r=>c.toBlob(r,"image/jpeg",0.82));
+}
+let report=null;
+async function openReport(){toast("まとめを作っています…");report=await buildReport();
+  $("repText").value=report.text;$("repImg").src=imgURL(report.blob);reportDlg.showModal()}
+async function sendReport(){if(!report)return;
+  const file=new File([report.blob],`gohan-matome-${today()}.jpg`,{type:"image/jpeg"});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({text:report.text,files:[file]});
+    else if(navigator.share)await navigator.share({text:report.text});
+    else{copyText(report.text);const a=document.createElement("a");a.href=URL.createObjectURL(report.blob);a.download=file.name;a.click()}
+  }catch(e){if(e.name==="AbortError")return;copyText(report.text)}
+  await kvSet("lastSent",today());reportDlg.close();toast("送りました。おつかれさまでした 🌱");renderToday();
+}
+/* 当院の公式LINEへ：①画像を保存 ②LINEのトーク画面を文入りで開く（画像はLINEの仕様で自動添付できない） */
+const lineId=()=>(state.settings.lineId||CLINIC_LINE_ID||"").trim();
+async function saveReportImage(){if(!report)return;
+  const file=new File([report.blob],`gohan-matome-${today()}.jpg`,{type:"image/jpeg"});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});toast("「画像を保存」を選んでください");return}}catch(e){if(e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(report.blob);a.download=file.name;a.click();toast("画像を保存しました");}
+async function openLine(){if(!report)return;
+  let id=lineId();if(!id){alert("「せってい」で当院のLINE IDを入れてください");return}
+  if(!id.startsWith("@"))id="@"+id;
+  copyText(report.lineText);await kvSet("lastSent",today());
+  location.href=`https://line.me/R/oaMessage/${encodeURIComponent(id)}/?${encodeURIComponent(report.lineText)}`;
+  setTimeout(()=>{reportDlg.close();renderToday()},800);}
+async function saveLine(){state.settings.lineId=$("sLine").value.trim();await kvSet("settings",state.settings);toast("保存しました")}
+
+/* カレンダー用のお知らせ（毎日 8・12・15・18時）。通信なしで、スマホのカレンダーが通知してくれる */
+function makeICS(){
+  const t=new Date();t.setDate(t.getDate()+1);const ymd=today(t).replace(/-/g,""),
+   stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const ev=[["08","🍚 朝ごはんの写真を撮りましょう","きのうの夜、夜食はありませんでしたか？ ごはん日記を開いて答えてください。撮り忘れたら書くだけでOKです。"],
+   ["12","🍚 お昼ごはんの写真を撮りましょう","食べる前に写真を1枚。撮り忘れたら書くだけでOKです。"],
+   ["15","🍵 おやつを食べたら写真を撮りましょう","食べなかったら「なし」を押してください。"],
+   ["18","🍚 夕ごはんの写真を撮りましょう","食べたあとに、きょうのひとこと（感想）も書いてみましょう。"]];
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//gohan-nikki//JA","CALSCALE:GREGORIAN"];
+  ev.forEach(([h,s,d])=>L.push("BEGIN:VEVENT",`UID:gohan-nikki-${h}@local`,`DTSTAMP:${stamp}`,`DTSTART:${ymd}T${h}0000`,`DTEND:${ymd}T${h}1000`,
+    "RRULE:FREQ=DAILY",`SUMMARY:${s}`,`DESCRIPTION:${d}`,"BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${s}`,"TRIGGER:PT0M","END:VALARM","END:VEVENT"));
+  L.push("END:VCALENDAR");
+  const blob=new Blob([L.join("\r\n")],{type:"text/calendar"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="gohan-nikki-oshirase.ics";a.click();
+}
+
+async function renderSendCard(){
+  const show_=await isSendTime();$("sendCard").classList.toggle("hidden",!show_);
+  if(show_){const days=await reportRange();let n=0;for(const d of days)if((await byDate(d)).length)n++;
+    $("sendCardNote").textContent=`${sd(days[0])}から${days.length}日間のうち、${n}日つけられました。`+(n>=days.length/2?"よく続けられましたね。":n?"つけられた日がありましたね。":"写真1枚からでも大丈夫です。")}
+}
+
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast("コピーしました"),()=>prompt("コピーしてください",t))}
+
+/* ===== 設定・バックアップ ===== */
+function renderSet(){const s=state.settings;$("sName").value=s.name||"";$("sAge").value=s.age||"";$("sSex").value=s.sex||"f";
+ $("sH").value=s.h||"";$("sW").value=s.w||"";$("sTarget").value=s.target||"";$("sDow").value=String(s.dow??4);$("sLine").value=s.lineId||CLINIC_LINE_ID;$("calcExplain").textContent="「目安を計算する」を押すと、根拠つきで目安が出ます。"}
+async function saveSettings(){state.settings={name:$("sName").value.trim(),age:+$("sAge").value,sex:$("sSex").value,h:+$("sH").value,w:+$("sW").value,target:+$("sTarget").value||1500,dow:+$("sDow").value,lineId:$("sLine").value.trim()};
+ await kvSet("settings",state.settings);toast("保存しました")}
+const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function exportData(){toast("準備しています…");
+ const es=await getAll("entries");for(const e of es)if(e.photo)e.photo=await b2d(e.photo);
+ const data={app:"gohan-nikki",v:1,at:new Date().toISOString(),entries:es,weights:await getAll("weights"),kv:await getAll("kv")};
+ const blob=new Blob([JSON.stringify(data)],{type:"application/json"}),name=`gohan-nikki-${today()}.json`;
+ const file=new File([blob],name,{type:"application/json"});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]}))return await navigator.share({files:[file]})}catch(e){if(e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+$("impIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=="gohan-nikki")throw 0;
+ for(const x of d.entries){if(x.photo)x.photo=await (await fetch(x.photo)).blob();await put("entries",x)}
+ for(const w of d.weights)await put("weights",w);for(const k of d.kv)await put("kv",k);
+ await load();toast(`読み込みました（${d.entries.length}件）`);show("today")}catch(_){alert("このファイルは読み込めませんでした")}};
+
+async function load(){state.settings=await kvGet("settings",{});state.custom=await kvGet("custom",[])}
+(async()=>{await openDB();await load();
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+ if(!state.settings.target){show("set");toast("はじめに、からだの情報を入れてください")}else show("today")})();
+</script>
+</body>
+</html>
