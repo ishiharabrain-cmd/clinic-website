@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ことばの練習</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="家族と一緒に自宅で使う、ものの名前を言う練習（呼称訓練）のページです。写真を見て名前を言い、言えないときは意味のヒント、最初の音、見本の音声と順にヒントが出ます。家族がボタンで記録するほか、本人がひとりで言ってみて正解を聞き、合っていたかを自分で選んで復唱するモードもあります。日付ごとの一覧を見られます。大きな文字とボタンの、スマホ向けのフラッシュカード型アプリです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1613);--ink:light-dark(#18201c,#eef2ee);--sub:light-dark(#55615b,#a9b6af);--pri:light-dark(#0b6b4f,#3fbf8f);--on:light-dark(#ffffff,#06140e);--soft:light-dark(#eaf4ef,#16251f);--warm:light-dark(#fff1cc,#3a3018);--line:light-dark(#d5ddd8,#2b3832);--neu:light-dark(#eceeed,#26302c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pri);color:var(--on);padding:14px 18px calc(14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{margin:0;font-size:24px;font-weight:900;line-height:1.1}
+header button{background:transparent;border:2px solid currentColor;color:inherit;border-radius:12px;min-height:44px;padding:0 14px;font-size:17px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.warn{background:var(--warm);border-radius:12px;padding:12px 14px;font-size:16px;margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:76px;border-radius:18px;border:3px solid var(--pri);font-size:26px;font-weight:700;margin-top:14px;cursor:pointer;padding:8px 12px;text-align:center}
+.pri{background:var(--pri);color:var(--on)}
+.sec{background:var(--bg);color:var(--pri)}
+.neu{background:var(--neu);border-color:var(--neu);color:var(--ink)}
+.small{min-height:56px;font-size:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.note{color:var(--sub);font-size:15px;line-height:1.6}
+h2{font-size:28px;margin:6px 0 10px;line-height:1.2}
+h3{font-size:20px;margin:22px 0 8px}
+.pic{background:var(--soft);border-radius:22px;height:min(42vh,300px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain}
+.emo{font-size:min(30vh,150px);line-height:1}
+.ph{font-size:22px;color:var(--sub)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--sub);font-size:18px}
+.link{background:none;border:0;color:var(--sub);text-decoration:underline;min-height:44px;padding:0 6px;font-size:18px}
+.ask{font-size:30px;font-weight:700;text-align:center;margin:16px 0 0}
+.word{font-size:52px;font-weight:900;text-align:center;line-height:1.1;margin:16px 0 0}
+.kana{text-align:center;color:var(--sub);font-size:22px}
+.onset{font-size:72px;font-weight:900;text-align:center;line-height:1.1;margin:12px 0 0;color:var(--pri)}
+.msg{text-align:center;font-size:24px;margin:8px 0 0}
+.hints{list-style:none;padding:0;margin:14px 0 0}
+.hints li{font-size:24px;padding:8px 14px;border-radius:12px;color:var(--sub)}
+.hints li.now{background:var(--warm);color:var(--ink);font-weight:700}
+.say{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto 0;min-height:56px;padding:0 22px;border-radius:30px;border:2px solid var(--pri);background:var(--bg);color:var(--pri);font-size:20px;font-weight:700}
+.list{display:grid;gap:10px;margin-top:12px}
+.item{display:flex;align-items:center;gap:14px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);width:100%;text-align:left;min-height:64px;font-size:22px}
+.thumb{width:52px;height:52px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:34px;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.card{background:var(--soft);border-radius:16px;padding:10px;text-align:center;font-size:22px;font-weight:700}
+.card .thumb{width:100%;height:90px;margin-bottom:6px;font-size:56px}
+label{display:block;font-size:17px;margin:14px 0 6px;color:var(--sub)}
+input[type=text]{width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-size:20px;background:var(--bg)}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:19px}
+.step{display:flex;align-items:center;gap:8px}
+.step button,.seg button{min-width:52px;min-height:48px;border-radius:12px;border:2px solid var(--pri);background:var(--bg);color:var(--pri);font-size:20px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--pri);color:var(--on)}
+.seg{display:flex;gap:6px}
+.day{border:2px solid var(--line);border-radius:14px;padding:6px 14px 10px;margin-top:12px}
+.lr{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:18px}
+.lr:last-child{border-bottom:0}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:15px;background:var(--soft);white-space:nowrap}
+.chip.l0{background:var(--pri);color:var(--on)}.chip.l4{background:var(--neu);color:var(--sub)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+textarea{width:100%;min-height:160px;font-size:15px;border-radius:12px;border:2px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.ok{color:var(--pri);font-weight:700}
+</style>
+<header><h1 id="ttl">ことばの練習</h1><button id="homeBtn" data-act="home" hidden>ホーム</button></header>
+<main id="app"><p class="note">読み込み中…</p></main>
+<script>
+{
+const K={w:'naming.v1.words',l:'naming.v1.log',s:'naming.v1.set'};
+let storeOK=true;
+function load(k,d){try{const v=localStorage.getItem(k);if(!v)return d;const p=JSON.parse(v);return p==null?d:p}catch(e){storeOK=false;return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){storeOK=false;return false}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const SEED=[
+['りんご','りんご','🍎',['赤い','丸い','くだもの','あまずっぱい']],
+['みかん','みかん','🍊',['オレンジ色','冬に食べる','皮をむく','こたつの上']],
+['バナナ','ばなな','🍌',['黄色い','細長い','皮をむく','くだもの']],
+['いちご','いちご','🍓',['赤い','小さい','つぶつぶがある','ケーキの上']],
+['ぶどう','ぶどう','🍇',['むらさき色','小さな粒','ふさになる','秋のくだもの']],
+['はさみ','はさみ','✂️',['紙を切る','刃が2枚','指を入れて使う','引き出しの中']],
+['めがね','めがね','👓',['目にかける','よく見える','レンズ','耳にかける']],
+['かさ','かさ','☂️',['雨の日','開いて使う','ぬれない','玄関にある']],
+['とけい','とけい','⏰',['時間がわかる','針がある','かべにかける','朝おこしてくれる']],
+['でんわ','でんわ','☎️',['話す','遠くの人と','鳴る','もしもし']],
+['はぶらし','はぶらし','🪥',['歯をみがく','朝と夜','洗面所','歯みがき粉']],
+['くつ','くつ','👟',['足にはく','玄関','2つで1組','歩くとき']],
+['かぎ','かぎ','🔑',['ドアを開ける','小さい','金属','出かけるとき']],
+['おにぎり','おにぎり','🍙',['ごはん','三角','のりをまく','梅干し']],
+['パン','ぱん','🍞',['朝ごはん','焼く','バターをぬる','パン屋さん']],
+['たまご','たまご','🥚',['白い','にわとり','割って使う','目玉焼き']],
+['おちゃ','おちゃ','🍵',['緑色','あたたかい','湯のみ','飲みもの']],
+['ねこ','ねこ','🐈',['動物','ニャーと鳴く','ひげがある','ねずみ']],
+['くるま','くるま','🚗',['走る','タイヤが4つ','運転する','駐車場']],
+['いす','いす','🪑',['すわる','足が4本','テーブルのそば','木でできている']]];
+const seed=()=>SEED.map(([w,k,e,h],i)=>({id:'s'+i,word:w,kana:k,emoji:e,img:null,hints:h}));
+
+let words=load(K.w,null);if(!Array.isArray(words)||!words.length)words=seed();
+let logs=load(K.l,[]);if(!Array.isArray(logs))logs=[];
+let set=Object.assign({n:6,rate:0.6},load(K.s,{}));
+
+const LV=['ヒントなしで言えた','意味ヒントで言えた','語頭音で言えた','復唱で言えた','まだ'];
+const LVS=['ヒントなし','意味','語頭音','復唱','まだ'];
+const app=document.getElementById('app'),homeBtn=document.getElementById('homeBtn');
+const byId=id=>words.find(w=>w.id===id);
+const onsetOf=k=>{k=String(k||'');return /^.[ゃゅょぁぃぅぇぉャュョァィゥェォ]/.test(k)?k.slice(0,2):k.slice(0,1)};
+const pic=(w,cls='pic')=>`<div class="${cls}">${w.img?`<img src="${esc(w.img)}" alt="">`:w.emoji?`<span class="emo">${esc(w.emoji)}</span>`:'<span class="ph">（写真なし）</span>'}</div>`;
+const thumb=w=>`<span class="thumb">${w.img?`<img src="${esc(w.img)}" alt="">`:esc(w.emoji||'・')}</span>`;
+const warnHTML=()=>storeOK?'':'<div class="warn">この画面では記録を保存できない状態です。練習はそのまま続けられますが、閉じると記録が残りません。</div>';
+
+/* speech */
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null;let ja=null;
+function pickVoice(){try{ja=synth.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
+if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
+function say(t){if(!synth||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(!ja)pickVoice();if(ja)u.voice=ja;u.rate=set.rate;if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>{try{synth.speak(u)}catch(e){}},120)}else synth.speak(u)}catch(e){}}
+const sayBtn=t=>synth?`<button class="say" data-act="say" data-t="${esc(t)}">🔊 もう一度きく</button>`:'';
+
+/* views */
+let view='home',T=null,draft=null,delArm=false;
+function render(){homeBtn.hidden=(view==='home');app.innerHTML=V[view]();window.scrollTo(0,0)}
+const V={
+home(){const n=Math.min(set.n,words.length);return warnHTML()+`
+<h2>今日も いっしょに<br>ことばの練習</h2>
+<p class="note">写真を見て、名前を言ってみます。言えないときはヒントが順番に出ます。1回 ${n}語、5分ほどです。</p>
+<button class="btn pri" data-act="start">家族と 練習する</button>
+<button class="btn sec" data-act="startSelf">ひとりで 練習する</button>
+<p class="note">「ひとりで」は、言ってみたあとに正解を聞いて、合っていたかを自分で選ぶ練習です。</p>
+<div class="row"><button class="btn sec small" data-act="words">ことばの登録</button><button class="btn sec small" data-act="log">記録を見る</button></div>
+<h3>設定</h3>
+<div class="set"><span>1回の語数</span><span class="step"><button data-act="n-">−</button><b id="nv">${set.n}語</b><button data-act="n+">＋</button></span></div>
+<div class="set"><span>読み上げ</span><span class="seg"><button data-act="rate" data-r="0.6" aria-pressed="${set.rate<0.7}">ゆっくり</button><button data-act="rate" data-r="0.85" aria-pressed="${set.rate>=0.7}">ふつう</button></span></div>
+${synth?'':'<p class="note">この端末では読み上げが使えないため、見本の音声は出ません。ご家族が声に出して読んでください。</p>'}
+<h3>ご家族の方へ</h3>
+<p class="note">言い間違いがあっても、正さずに「次のヒント」へ進んでください。ヒントはご家族も一緒に声に出して読むと伝わりやすくなります。この練習は言語聴覚士（ST）の訓練の合間に行う自主練習です。</p>`},
+train(){const w=byId(T.q[T.i]);const head=`<div class="bar"><span>${T.st==='final'?'さいごに':(T.i+1)+' / '+T.q.length}</span><button class="link" data-act="quit">ここで おわる</button></div>`;
+ if(T.st==='final'){const f=byId(T.fw);return head+pic(f)+`<p class="word">${esc(f.word)}</p><p class="msg">さいごに もう一度 いっしょに</p>`+sayBtn(f.kana)+B('いっしょに言えた','fin','pri')}
+ if(T.mode==='self')return selfView(head,w);
+ let b='',btn='';
+ if(T.st==='pic'){b=`<p class="ask">これは なんでしょう？</p>`;btn=B('言えた','ok','pri',0)+B('ヒントを見る','next','sec')}
+ else if(T.st==='sem'){const h=w.hints.slice(0,T.h+1);b=`<ul class="hints">${h.map((x,i)=>`<li class="${i===T.h?'now':''}">${esc(x)}</li>`).join('')}</ul>`+sayBtn(w.hints[T.h]);btn=B('ヒントで言えた','ok','pri',1)+B('次のヒント','next','sec')}
+ else if(T.st==='onset'){const o=onsetOf(w.kana);b=`<p class="onset">${esc(o)}…</p>`+sayBtn(o);btn=B('ヒントで言えた','ok','pri',2)+B('次のヒント','next','sec')}
+ else if(T.st==='rep'){b=`<p class="word">${esc(w.word)}</p>${w.kana!==w.word?`<p class="kana">${esc(w.kana)}</p>`:''}<p class="msg">いっしょに 言ってみましょう</p>`+sayBtn(w.kana);btn=B('言えた','ok','pri',3)+B('まだ','ok','neu',4)}
+ else if(T.st==='fb'){b=`<p class="word">${esc(w.word)}</p><p class="msg">${T.lv<4?'言えましたね。もう一度 いっしょに。':'「'+esc(w.word)+'」ですね。いっしょに 言ってみましょう。'}</p>`+sayBtn(w.kana);btn=B('次へ','after','pri')}
+ return head+pic(w)+b+btn},
+end(){const got=[...new Set(T.res.filter(r=>r.lv<4).map(r=>r.id))].map(byId).filter(Boolean);const shown=got.length?got:[byId(T.fw)].filter(Boolean);
+ return `<h2>おつかれさまでした</h2><p class="msg" style="text-align:left">${got.length?'今日 言えたことば':'今日 いっしょに言ったことば'}</p>
+<div class="grid">${shown.map(w=>`<div class="card">${thumb(w)}<div>${esc(w.word)}</div></div>`).join('')}</div>
+${storeOK?'':warnHTML()}<button class="btn pri" data-act="start">もう1回 練習する</button><button class="btn sec small" data-act="home">ホームへ</button>`},
+words(){return `<h2>ことばの登録</h2><p class="note">ご本人にとって大事なことば（家族の呼び名、好物、よく行く場所）を登録できます。本名や病名は入れず、呼び名で登録してください。家族の呼び名は絵文字では伝わらないので、必ず写真で登録してください。はじめから入っている${SEED.length}語は見本です。書きかえて使えます。</p>
+<button class="btn pri small" data-act="add">＋ ことばを追加</button>
+<div class="list">${words.map(w=>`<button class="item" data-act="edit" data-id="${esc(w.id)}">${thumb(w)}<span>${esc(w.word)}</span></button>`).join('')}</div>`},
+edit(){const d=draft;return `<h2>${d.isNew?'ことばを追加':'ことばを編集'}</h2>
+<div id="prev">${pic(d)}</div>
+<div class="row"><label class="btn sec small" style="margin-top:12px;color:var(--pri)">写真をとる・選ぶ<input type="file" id="fimg" accept="image/*" hidden></label>${d.img?'<button class="btn neu small" data-act="noimg">写真を外す</button>':''}</div>
+<label for="fw">表示することば（呼び名でOK）</label><input type="text" id="fw" value="${esc(d.word)}" placeholder="例：りんご、おばあちゃん">
+<label for="fk">ひらがな（読み上げに使います）</label><input type="text" id="fk" value="${esc(d.kana)}" placeholder="例：りんご">
+<label for="fe">絵文字（写真がないときの代わり・なくても可）</label><input type="text" id="fe" value="${esc(d.emoji||'')}" placeholder="例：🍎">
+${[0,1,2,3].map(i=>`<label for="fh${i}">意味ヒント${i+1}（${['色・形','使い道','どこにある・いつ','そのほか'][i]}）</label><input type="text" id="fh${i}" value="${esc(d.hints[i]||'')}">`).join('')}
+<p id="emsg" class="note"></p>
+<button class="btn pri" data-act="saveW">保存する</button>
+${d.isNew?'':`<button class="btn neu small" data-act="delW">${delArm?'もう一度押すと 削除します':'このことばを削除'}</button>`}
+<button class="btn sec small" data-act="words">もどる</button>`},
+log(){if(!logs.length)return `<h2>記録</h2><p class="note">まだ記録はありません。練習をすると、日付ごとにここに並びます。</p>`;
+ const fam=logs.filter(r=>r.m!=='s'),slf=logs.filter(r=>r.m==='s');
+ const days=group(fam),ds=Object.keys(days).sort().reverse(),sd=group(slf),sds=Object.keys(sd).sort().reverse();
+ const per={};fam.forEach(r=>{(per[r.id]=per[r.id]||[]).push(r.lv)});
+ const nm=r=>esc(byId(r.id)?.word||'（削除したことば）');
+ return `<h2>記録</h2><p class="note">STさんに見せるときは「文章をコピー」を押して、連絡帳やメッセージに貼り付けてください。</p>
+<button class="btn sec small" data-act="copy">文章をコピー</button><p id="cmsg" class="note"></p><div id="cbox"></div>
+${fam.length?`<h3>家族と練習：ことばごとの経過（新しい順に5回）</h3><div class="day">${Object.keys(per).map(id=>{const w=byId(id);if(!w)return'';const l=per[id].slice(-5).reverse();return `<div class="lr"><span>${esc(w.word)}</span><span class="chips">${l.map(v=>`<span class="chip l${v}">${LVS[v]}</span>`).join('')}</span></div>`}).join('')}</div>
+<h3>家族と練習：日付ごと</h3>${ds.slice(0,30).map(d=>{const rs=days[d];const ok=rs.filter(r=>r.lv<4).length;return `<div class="day"><div class="lr"><b>${esc(d)}</b><span>${rs.length}語中 ${ok}語 言えた</span></div>${rs.map(r=>`<div class="lr"><span>${nm(r)}</span><span class="chip l${r.lv}">${LV[r.lv]}</span></div>`).join('')}</div>`}).join('')}`:''}
+${slf.length?`<h3>ひとりで練習（本人の自己評価）</h3><p class="note">ご本人が自分で選んだ結果です。実際に言えたかどうかとは異なることがあります。</p>${sds.slice(0,30).map(d=>{const rs=sd[d];return `<div class="day"><div class="lr"><b>${esc(d)}</b><span>${rs.length}語</span></div>${rs.map(r=>`<div class="lr"><span>${nm(r)}</span><span class="chip ${r.self?'l0':''}">${SELF(r)}</span></div>`).join('')}</div>`}).join('')}`:''}`}
+};
+function B(t,act,cls,lv){return `<button class="btn ${cls}" data-act="${act}"${lv!=null?` data-lv="${lv}"`:''}>${t}</button>`}
+
+function lastLv(id){for(let i=logs.length-1;i>=0;i--)if(logs[i].id===id&&logs[i].m!=='s')return logs[i].lv;return null}
+function group(a){const o={};a.forEach(r=>{(o[r.d]=o[r.d]||[]).push(r)});return o}
+const SELF=r=>(r.self?'合ってた':'練習した')+(r.h?`（ヒント${r.h}）`:'');
+function moras(k){const a=[];for(const c of String(k||'')){if(/[ゃゅょぁぃぅぇぉャュョァィゥェォー]/.test(c)&&a.length)a[a.length-1]+=c;else a.push(c)}return a}
+const chunkSay=w=>moras(w.kana).join('、')+'。'+w.kana;
+function selfView(head,w){
+ if(T.st==='s-pic'){const hs=w.hints.slice(0,T.h);return head+pic(w)+`<p class="ask">言ってみてください</p>`+(hs.length?`<ul class="hints">${hs.map((x,i)=>`<li class="${i===hs.length-1?'now':''}">${esc(x)}</li>`).join('')}</ul>`:'')+B('言った ・ 答えを聞く','sAns','pri')+(T.h<w.hints.length?B('ヒントを見る','sHint','sec'):'')}
+ if(T.st==='s-ans')return head+pic(w)+`<p class="msg">正解は</p><p class="word">${esc(w.word)}</p><p class="msg">合っていましたか？</p>`+sayBtn(w.kana)+B('合ってた','sOk','pri')+B('練習する','sPrac','sec');
+ const c=moras(w.kana).join('・');
+ return head+pic(w)+`<p class="msg">${T.ok?'もう一度 いっしょに':'じゃあ 練習しましょう'}</p><p class="onset">${esc(c)}</p><p class="msg">まねして 言いましょう${T.ok?'':`（${T.r+1} / 2）`}</p>`+sayBtn(T.ok?w.kana:chunkSay(w))+B('言えた','sRep','pri')}
+function sNext(){T.i++;if(T.i>=T.q.length)toFinal();else{T.st='s-pic';T.h=0;render();say('言ってみてください')}}
+function sRec(ok){const w=byId(T.q[T.i]);logs.push({d:today(),t:Date.now(),id:w.id,m:'s',self:ok?1:0,h:T.h});save(K.l,logs);T.res.push({id:w.id,lv:ok?0:3})}
+function build(){const n=Math.min(set.n,words.length);const pool=shuffle(words.map(w=>w.id));
+ const easy=pool.filter(id=>lastLv(id)===0);const need=pool.filter(id=>{const v=lastLv(id);return v===null||v>=2});
+ const q=[];if(easy.length)q.push(easy[0]);for(const id of [...need,...pool])if(q.length<n&&!q.includes(id))q.push(id);return q}
+function toFinal(){const ok=T.res.filter(r=>r.lv<4);let id;if(ok.length){const m=Math.min(...ok.map(r=>r.lv));const c=ok.filter(r=>r.lv===m);id=c[Math.floor(Math.random()*c.length)].id}else id=T.q[Math.min(T.i,T.q.length-1)];
+ T.fw=id;T.st='final';render();say(byId(id).kana)}
+
+const A={
+home(){view='home';render()},
+start(){if(!words.length){view='words';render();return}T={q:build(),i:0,st:'pic',h:0,res:[]};view='train';render()},
+startSelf(){if(!words.length){view='words';render();return}T={mode:'self',q:build(),i:0,st:'s-pic',h:0,res:[]};view='train';render();say('これは なんでしょう。言ってみてください')},
+sHint(){const w=byId(T.q[T.i]);T.h=Math.min(T.h+1,w.hints.length);render();say(w.hints[T.h-1])},
+sAns(){const w=byId(T.q[T.i]);T.st='s-ans';render();say('正解は、'+w.kana+'。合っていましたか')},
+sOk(){const w=byId(T.q[T.i]);sRec(true);T.ok=true;T.r=0;T.st='s-rep';render();say(w.kana)},
+sPrac(){const w=byId(T.q[T.i]);sRec(false);T.ok=false;T.r=0;T.st='s-rep';render();say('じゃあ、練習しましょう。'+chunkSay(w))},
+sRep(){const w=byId(T.q[T.i]);if(!T.ok&&T.r<1){T.r++;render();say(chunkSay(w))}else sNext()},
+next(){const w=byId(T.q[T.i]);if(T.st==='pic'){if(w.hints.length){T.st='sem';T.h=0}else T.st='onset'}
+ else if(T.st==='sem'){if(T.h+1<w.hints.length)T.h++;else T.st='onset'}
+ else if(T.st==='onset')T.st='rep';
+ render();if(T.st==='onset')say(onsetOf(w.kana));if(T.st==='rep')say(w.kana)},
+ok(b){const lv=+b.dataset.lv,w=byId(T.q[T.i]);T.res.push({id:w.id,lv});logs.push({d:today(),t:Date.now(),id:w.id,lv});save(K.l,logs);T.lv=lv;T.st='fb';render();say(w.kana)},
+after(){T.i++;if(T.i>=T.q.length)toFinal();else{T.st='pic';T.h=0;render()}},
+quit(){if(T.st==='final'){view='end';render();return}toFinal()},
+fin(){view='end';render()},
+say(b){say(b.dataset.t)},
+'n-'(){set.n=Math.max(5,set.n-1);save(K.s,set);render()},
+'n+'(){set.n=Math.min(10,set.n+1);save(K.s,set);render()},
+rate(b){set.rate=+b.dataset.r;save(K.s,set);render();say('りんご')},
+words(){view='words';delArm=false;render()},
+add(){draft={id:uid(),word:'',kana:'',emoji:'',img:null,hints:[],isNew:true};delArm=false;view='edit';render()},
+edit(b){const w=byId(b.dataset.id);if(!w)return;draft=JSON.parse(JSON.stringify(w));draft.hints=draft.hints||[];delArm=false;view='edit';render()},
+noimg(){keep();draft.img=null;render()},
+saveW(){keep();const m=document.getElementById('emsg');if(!draft.word.trim()||!draft.kana.trim()){m.textContent='「表示することば」と「ひらがな」を入れてください。';return}
+ const w={id:draft.id,word:draft.word.trim(),kana:draft.kana.trim(),emoji:draft.emoji.trim(),img:draft.img,hints:draft.hints.map(s=>s.trim()).filter(Boolean)};
+ const i=words.findIndex(x=>x.id===w.id);if(i<0)words.push(w);else words[i]=w;
+ if(!save(K.w,words)){m.textContent='端末の保存容量がいっぱいのため、保存できませんでした。写真を外すか、使わないことばを削除すると保存できることがあります。';return}
+ view='words';render()},
+delW(){if(!delArm){delArm=true;keep();render();return}words=words.filter(x=>x.id!==draft.id);save(K.w,words);delArm=false;view='words';render()},
+copy(){const days=group(logs.filter(r=>r.m!=='s')),sd=group(logs.filter(r=>r.m==='s'));
+ let txt='ことばの練習（自主練習）の記録\n\n【家族と練習】\n'+Object.keys(days).sort().reverse().slice(0,14).map(d=>{const rs=days[d];return `\n${d}（${rs.length}語中 ${rs.filter(r=>r.lv<4).length}語 言えた）\n`+rs.map(r=>`・${byId(r.id)?.word||'（削除）'}：${LV[r.lv]}`).join('\n')}).join('\n');
+ const sk=Object.keys(sd).sort().reverse().slice(0,14);
+ if(sk.length)txt+='\n\n【ひとりで練習（本人の自己評価）】\n'+sk.map(d=>`\n${d}（${sd[d].length}語）\n`+sd[d].map(r=>`・${byId(r.id)?.word||'（削除）'}：${SELF(r)}`).join('\n')).join('\n');
+ const m=document.getElementById('cmsg');const fb=()=>{document.getElementById('cbox').innerHTML='<textarea readonly></textarea>';const t=document.querySelector('#cbox textarea');t.value=txt;t.select();m.textContent='下の文章を長押しして、すべて選択・コピーしてください。'};
+ try{navigator.clipboard.writeText(txt).then(()=>{m.innerHTML='<span class="ok">コピーしました</span>'},fb)}catch(e){fb()}}
+};
+function keep(){if(view!=='edit'||!draft)return;const g=id=>document.getElementById(id)?.value??'';draft.word=g('fw');draft.kana=g('fk');draft.emoji=g('fe');draft.hints=[0,1,2,3].map(i=>g('fh'+i))}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=A[b.dataset.act];if(f){e.preventDefault();try{f(b)}catch(err){console.error(err)}}});
+document.addEventListener('change',e=>{if(e.target.id!=='fimg'||!e.target.files[0])return;const file=e.target.files[0];const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);keep();draft.img=c.toDataURL('image/jpeg',0.72);render()};
+ im.onerror=()=>{document.getElementById('emsg').textContent='この写真は読み込めませんでした。別の写真を選んでください。'};im.src=r.result};r.readAsDataURL(file)});
+render();
+}
+</script>
+</body>
+</html>
