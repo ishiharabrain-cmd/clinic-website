@@ -110,7 +110,7 @@ const seed=()=>SEED.map(([w,k,e,h],i)=>({id:'s'+i,word:w,kana:k,emoji:e,img:null
 
 let words=load(K.w,null);if(!Array.isArray(words)||!words.length)words=seed();
 let logs=load(K.l,[]);if(!Array.isArray(logs))logs=[];
-let set=Object.assign({n:6,rate:0.6},load(K.s,{}));
+let set=Object.assign({n:6,rate:0.6,voice:false},load(K.s,{}));
 
 const LV=['ヒントなしで言えた','意味ヒントで言えた','語頭音で言えた','復唱で言えた','まだ'];
 const LVS=['ヒントなし','意味','語頭音','復唱','まだ'];
@@ -125,7 +125,10 @@ const warnHTML=()=>storeOK?'':'<div class="warn">この画面では記録を保�
 const synth=('speechSynthesis' in window)?window.speechSynthesis:null;let ja=null;
 function pickVoice(){try{ja=synth.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
 if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
-function say(t){if(!synth||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(!ja)pickVoice();if(ja)u.voice=ja;u.rate=set.rate;if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>{try{synth.speak(u)}catch(e){}},120)}else synth.speak(u)}catch(e){}}
+let curU=null;const spk={st:'',err:''};
+function say(t){if(!synth||!t)return;try{try{synth.resume()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(set.voice){if(!ja)pickVoice();if(ja)u.voice=ja}u.rate=set.rate;u.volume=1;curU=u;spk.st='wait';spk.err='';
+ u.onstart=()=>{spk.st='start'};u.onend=()=>{if(spk.st!=='start')spk.st='end'};u.onerror=e=>{spk.st='error';spk.err=e.error||''};
+ if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>{try{synth.speak(u)}catch(e){}},150)}else synth.speak(u)}catch(e){spk.st='error';spk.err=e.message}}
 const sayBtn=t=>synth?`<button class="say" data-act="say" data-t="${esc(t)}">🔊 もう一度きく</button>`:'';
 
 /* views */
@@ -142,6 +145,7 @@ home(){const n=Math.min(set.n,words.length);return warnHTML()+`
 <h3>設定</h3>
 <div class="set"><span>1回の語数</span><span class="step"><button data-act="n-">−</button><b id="nv">${set.n}語</b><button data-act="n+">＋</button></span></div>
 <div class="set"><span>読み上げ</span><span class="seg"><button data-act="rate" data-r="0.6" aria-pressed="${set.rate<0.7}">ゆっくり</button><button data-act="rate" data-r="0.85" aria-pressed="${set.rate>=0.7}">ふつう</button></span></div>
+<div class="set"><span>音のテスト</span><span class="seg"><button data-act="test">ためす</button><button data-act="alt">${set.voice?'方法B':'方法A'}</button></span></div><p id="snd" class="note"></p>
 ${synth?'':'<p class="note">この端末では読み上げが使えないため、見本の音声は出ません。ご家族が声に出して読んでください。</p>'}
 <h3>ご家族の方へ</h3>
 <p class="note">言い間違いがあっても、正さずに「次のヒント」へ進んでください。ヒントはご家族も一緒に声に出して読むと伝わりやすくなります。この練習は言語聴覚士（ST）の訓練の合間に行う自主練習です。</p>`},
@@ -207,6 +211,11 @@ function toFinal(){const ok=T.res.filter(r=>r.lv<4);let id;if(ok.length){const m
 const A={
 home(){view='home';render()},
 start(){if(!words.length){view='words';render();return}T={q:build(),i:0,st:'pic',h:0,res:[]};view='train';render()},
+test(){say('りんご');const el=document.getElementById('snd');el.textContent='確認中…';
+ setTimeout(()=>{let n=0,j=0;try{const v=synth?synth.getVoices():[];n=v.length;j=v.filter(x=>/^ja/i.test(x.lang)).length}catch(e){}
+ const r=!synth?'読み上げの機能がありません':spk.st==='start'?'読み上げは動いています（聞こえなければ音量・マナーモードを確認）':spk.st==='error'?'エラー（'+spk.err+'）':'反応がありません';
+ el.textContent=`結果：${r}／声の数：${n}（日本語 ${j}）／${set.voice?'方法B':'方法A'}`},1500)},
+alt(){set.voice=!set.voice;save(K.s,set);render();A.test()},
 startSelf(){if(!words.length){view='words';render();return}T={mode:'self',q:build(),i:0,st:'s-pic',h:0,res:[]};view='train';render();say('これは なんでしょう。言ってみてください')},
 sHint(){const w=byId(T.q[T.i]);T.h=Math.min(T.h+1,w.hints.length);render();say(w.hints[T.h-1])},
 sAns(){const w=byId(T.q[T.i]);T.st='s-ans';render();say('正解は、'+w.kana+'。合っていましたか')},
