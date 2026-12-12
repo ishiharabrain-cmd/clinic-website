@@ -112,6 +112,21 @@ let words=load(K.w,null);if(!Array.isArray(words)||!words.length)words=seed();
 let logs=load(K.l,[]);if(!Array.isArray(logs))logs=[];
 let set=Object.assign({n:6,rate:0.6,voice:false},load(K.s,{}));
 
+const HELP=`<h2>使い方</h2>
+<h3>はじめに：ホーム画面に追加</h3>
+<p>iPhoneはSafariで開き、下の共有ボタンから「ホーム画面に追加」を選んでください。追加せずに使うと、しばらく開かない日が続いたときに、記録や写真が消えることがあります。Androidは、Chromeのメニューから「ホーム画面に追加」を選びます。</p>
+<h3>家族と練習する</h3>
+<p>写真を見て、ご本人に名前を言ってもらいます。言えたら「言えた」を押します。言えないときや、ちがう言葉が出たときは、正さずに「ヒントを見る」「次のヒント」を押してください。ヒントは、意味（色・使い道など）、最初の音、ことばの見本の順に出ます。どこで言えたかは、自動で記録されます。</p>
+<h3>ひとりで練習する</h3>
+<p>ご本人が言ってみたあとに正解を聞き、合っていたかを自分で選びます。「練習する」を選ぶと、1文字ずつ区切って言ったあと、つづけて言う練習をします。この記録はご本人の自己評価として、家族との練習とは分けて残ります。</p>
+<h3>ことばの登録</h3>
+<p>「ことばの登録」から、家族の呼び名、好物、よく行く場所などを写真つきで追加できます。家族の呼び名は絵文字では伝わらないので、写真で登録してください。本名や病名は入れず、呼び名で登録してください。</p>
+<h3>記録を言語聴覚士さんに見せる</h3>
+<p>「記録を見る」から「文章をコピー」を押し、連絡帳やメッセージに貼り付けてください。</p>
+<h3>気をつけること</h3>
+<p>この練習は、言語聴覚士（ST）の訓練の合間に行う自主練習の道具です。訓練の代わりにはなりません。始める前に、担当の言語聴覚士さんや主治医に、使ってよいか、どのことばで練習するとよいかを相談してください。疲れた様子やいらだちが見えたら、その日はやめてください。記録はこの端末の中だけに保存され、どこにも送られません。</p>
+<p>音が出ないときは、マナーモードと音量を確かめてください。ホームの「音のテスト」でも確かめられます。</p>
+<button class="btn pri small" data-act="home">ホームへ</button>`;
 const LV=['ヒントなしで言えた','意味ヒントで言えた','語頭音で言えた','復唱で言えた','まだ'];
 const LVS=['ヒントなし','意味','語頭音','復唱','まだ'];
 const app=document.getElementById('app'),homeBtn=document.getElementById('homeBtn');
@@ -150,8 +165,11 @@ home(){const n=Math.min(set.n,words.length);return warnHTML()+`
 <div class="set"><span>読み上げ</span><span class="seg"><button data-act="rate" data-r="0.6" aria-pressed="${set.rate<0.7}">ゆっくり</button><button data-act="rate" data-r="0.85" aria-pressed="${set.rate>=0.7}">ふつう</button></span></div>
 <div class="set"><span>音のテスト</span><span class="seg"><button data-act="test">ためす</button><button data-act="alt">${set.voice?'方法B':'方法A'}</button></span></div><p id="snd" class="note"></p>
 ${synth?'':'<p class="note">この端末では読み上げが使えないため、見本の音声は出ません。ご家族が声に出して読んでください。</p>'}
+<button class="btn sec small" data-act="help">使い方</button>
 <h3>ご家族の方へ</h3>
-<p class="note">言い間違いがあっても、正さずに「次のヒント」へ進んでください。ヒントはご家族も一緒に声に出して読むと伝わりやすくなります。この練習は言語聴覚士（ST）の訓練の合間に行う自主練習です。</p>`},
+<p class="note">言い間違いがあっても、正さずに「次のヒント」へ進んでください。ヒントはご家族も一緒に声に出して読むと伝わりやすくなります。この練習は言語聴覚士（ST）の訓練の合間に行う自主練習です。</p>
+<p class="note"><a href="../">脳と心の石原クリニック ホームページへ</a></p>`},
+help(){return HELP},
 train(){const w=byId(T.q[T.i]);const head=`<div class="bar"><span>${T.st==='final'?'さいごに':(T.i+1)+' / '+T.q.length}</span><button class="link" data-act="quit">ここで おわる</button></div>`;
  if(T.st==='final'){const f=byId(T.fw);return head+pic(f)+`<p class="word">${esc(f.word)}</p><p class="msg">さいごに もう一度 いっしょに</p>`+sayBtns(f.kana)+B('いっしょに言えた','fin','pri')}
  if(T.mode==='self')return selfView(head,w);
@@ -218,6 +236,7 @@ test(){say('りんご');const el=document.getElementById('snd');el.textContent='
  const r=!synth?'読み上げの機能がありません':spk.st==='start'?'読み上げは動いています（聞こえなければ音量・マナーモードを確認）':spk.st==='error'?'エラー（'+spk.err+'）':'反応がありません';
  el.textContent=`結果：${r}／声の数：${n}（日本語 ${j}）／${set.voice?'方法B':'方法A'}`},1500)},
 alt(){set.voice=!set.voice;save(K.s,set);render();A.test()},
+help(){view='help';render()},
 startSelf(){if(!words.length){view='words';render();return}T={mode:'self',q:build(),i:0,st:'s-pic',h:0,res:[]};view='train';render();say('これは なんでしょう。言ってみてください')},
 sHint(){const w=byId(T.q[T.i]);T.h=Math.min(T.h+1,w.hints.length);render();say(w.hints[T.h-1])},
 sAns(){const w=byId(T.q[T.i]);T.st='s-ans';render();say('正解は、'+w.kana+'。合っていましたか')},
