@@ -126,9 +126,12 @@ const synth=('speechSynthesis' in window)?window.speechSynthesis:null;let ja=nul
 function pickVoice(){try{ja=synth.getVoices().find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
 if(synth){pickVoice();try{synth.onvoiceschanged=pickVoice}catch(e){}}
 let curU=null;const spk={st:'',err:''};
-function say(t){if(!synth||!t)return;try{try{synth.resume()}catch(e){}const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(set.voice){if(!ja)pickVoice();if(ja)u.voice=ja}u.rate=set.rate;u.volume=1;curU=u;spk.st='wait';spk.err='';
- u.onstart=()=>{spk.st='start'};u.onend=()=>{if(spk.st!=='start')spk.st='end'};u.onerror=e=>{spk.st='error';spk.err=e.error||''};
- if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>{try{synth.speak(u)}catch(e){}},150)}else synth.speak(u)}catch(e){spk.st='error';spk.err=e.message}}
+function mk(t,r){const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(set.voice){if(!ja)pickVoice();if(ja)u.voice=ja}u.rate=r||set.rate;u.volume=1;u.onstart=()=>{spk.st='start'};u.onend=()=>{if(spk.st!=='start')spk.st='end'};u.onerror=e=>{spk.st='error';spk.err=e.error||''};return u}
+function sayQ(list,r){if(!synth||!list.length)return;try{try{synth.resume()}catch(e){}const us=list.map(t=>mk(t,r));curU=us;spk.st='wait';spk.err='';const go=()=>{try{us.forEach(u=>synth.speak(u))}catch(e){}};
+ if(synth.speaking||synth.pending){synth.cancel();setTimeout(go,150)}else go()}catch(e){spk.st='error';spk.err=e.message}}
+function say(t){if(t)sayQ([t])}
+const sayM=k=>sayQ(moras(k),Math.max(0.5,set.rate-0.1));
+const sayBtns=k=>synth?`<div class="row"><button class="say" data-act="say" data-t="${esc(k)}">🔊 つづけて</button><button class="say" data-act="sayM" data-t="${esc(k)}">🔊 1文字ずつ</button></div>`:'';
 const sayBtn=t=>synth?`<button class="say" data-act="say" data-t="${esc(t)}">🔊 もう一度きく</button>`:'';
 
 /* views */
@@ -150,14 +153,14 @@ ${synth?'':'<p class="note">この端末では読み上げが使えないため�
 <h3>ご家族の方へ</h3>
 <p class="note">言い間違いがあっても、正さずに「次のヒント」へ進んでください。ヒントはご家族も一緒に声に出して読むと伝わりやすくなります。この練習は言語聴覚士（ST）の訓練の合間に行う自主練習です。</p>`},
 train(){const w=byId(T.q[T.i]);const head=`<div class="bar"><span>${T.st==='final'?'さいごに':(T.i+1)+' / '+T.q.length}</span><button class="link" data-act="quit">ここで おわる</button></div>`;
- if(T.st==='final'){const f=byId(T.fw);return head+pic(f)+`<p class="word">${esc(f.word)}</p><p class="msg">さいごに もう一度 いっしょに</p>`+sayBtn(f.kana)+B('いっしょに言えた','fin','pri')}
+ if(T.st==='final'){const f=byId(T.fw);return head+pic(f)+`<p class="word">${esc(f.word)}</p><p class="msg">さいごに もう一度 いっしょに</p>`+sayBtns(f.kana)+B('いっしょに言えた','fin','pri')}
  if(T.mode==='self')return selfView(head,w);
  let b='',btn='';
  if(T.st==='pic'){b=`<p class="ask">これは なんでしょう？</p>`;btn=B('言えた','ok','pri',0)+B('ヒントを見る','next','sec')}
  else if(T.st==='sem'){const h=w.hints.slice(0,T.h+1);b=`<ul class="hints">${h.map((x,i)=>`<li class="${i===T.h?'now':''}">${esc(x)}</li>`).join('')}</ul>`+sayBtn(w.hints[T.h]);btn=B('ヒントで言えた','ok','pri',1)+B('次のヒント','next','sec')}
  else if(T.st==='onset'){const o=onsetOf(w.kana);b=`<p class="onset">${esc(o)}…</p>`+sayBtn(o);btn=B('ヒントで言えた','ok','pri',2)+B('次のヒント','next','sec')}
- else if(T.st==='rep'){b=`<p class="word">${esc(w.word)}</p>${w.kana!==w.word?`<p class="kana">${esc(w.kana)}</p>`:''}<p class="msg">いっしょに 言ってみましょう</p>`+sayBtn(w.kana);btn=B('言えた','ok','pri',3)+B('まだ','ok','neu',4)}
- else if(T.st==='fb'){b=`<p class="word">${esc(w.word)}</p><p class="msg">${T.lv<4?'言えましたね。もう一度 いっしょに。':'「'+esc(w.word)+'」ですね。いっしょに 言ってみましょう。'}</p>`+sayBtn(w.kana);btn=B('次へ','after','pri')}
+ else if(T.st==='rep'){b=`<p class="word">${esc(w.word)}</p>${w.kana!==w.word?`<p class="kana">${esc(w.kana)}</p>`:''}<p class="msg">いっしょに 言ってみましょう</p>`+sayBtns(w.kana);btn=B('言えた','ok','pri',3)+B('まだ','ok','neu',4)}
+ else if(T.st==='fb'){b=`<p class="word">${esc(w.word)}</p><p class="msg">${T.lv<4?'言えましたね。もう一度 いっしょに。':'「'+esc(w.word)+'」ですね。いっしょに 言ってみましょう。'}</p>`+sayBtns(w.kana);btn=B('次へ','after','pri')}
  return head+pic(w)+b+btn},
 end(){const got=[...new Set(T.res.filter(r=>r.lv<4).map(r=>r.id))].map(byId).filter(Boolean);const shown=got.length?got:[byId(T.fw)].filter(Boolean);
  return `<h2>おつかれさまでした</h2><p class="msg" style="text-align:left">${got.length?'今日 言えたことば':'今日 いっしょに言ったことば'}</p>
@@ -194,12 +197,11 @@ function lastLv(id){for(let i=logs.length-1;i>=0;i--)if(logs[i].id===id&&logs[i]
 function group(a){const o={};a.forEach(r=>{(o[r.d]=o[r.d]||[]).push(r)});return o}
 const SELF=r=>(r.self?'合ってた':'練習した')+(r.h?`（ヒント${r.h}）`:'');
 function moras(k){const a=[];for(const c of String(k||'')){if(/[ゃゅょぁぃぅぇぉャュョァィゥェォー]/.test(c)&&a.length)a[a.length-1]+=c;else a.push(c)}return a}
-const chunkSay=w=>moras(w.kana).join('、')+'。'+w.kana;
 function selfView(head,w){
  if(T.st==='s-pic'){const hs=w.hints.slice(0,T.h);return head+pic(w)+`<p class="ask">言ってみてください</p>`+(hs.length?`<ul class="hints">${hs.map((x,i)=>`<li class="${i===hs.length-1?'now':''}">${esc(x)}</li>`).join('')}</ul>`:'')+B('言った ・ 答えを聞く','sAns','pri')+(T.h<w.hints.length?B('ヒントを見る','sHint','sec'):'')}
- if(T.st==='s-ans')return head+pic(w)+`<p class="msg">正解は</p><p class="word">${esc(w.word)}</p><p class="msg">合っていましたか？</p>`+sayBtn(w.kana)+B('合ってた','sOk','pri')+B('練習する','sPrac','sec');
- const c=moras(w.kana).join('・');
- return head+pic(w)+`<p class="msg">${T.ok?'もう一度 いっしょに':'じゃあ 練習しましょう'}</p><p class="onset">${esc(c)}</p><p class="msg">まねして 言いましょう${T.ok?'':`（${T.r+1} / 2）`}</p>`+sayBtn(T.ok?w.kana:chunkSay(w))+B('言えた','sRep','pri')}
+ if(T.st==='s-ans')return head+pic(w)+`<p class="msg">正解は</p><p class="word">${esc(w.word)}</p><p class="msg">合っていましたか？</p>`+sayBtns(w.kana)+B('合ってた','sOk','pri')+B('練習する','sPrac','sec');
+ const sep=!T.ok&&T.r===0,c=sep?moras(w.kana).join('・'):w.kana;
+ return head+pic(w)+`<p class="msg">${T.ok?'もう一度 いっしょに':'じゃあ 練習しましょう'}</p><p class="onset">${esc(c)}</p><p class="msg">${T.ok?'まねして 言いましょう':sep?'1文字ずつ まねして（1 / 2）':'つづけて まねして（2 / 2）'}</p>`+sayBtns(w.kana)+B('言えた','sRep','pri')}
 function sNext(){T.i++;if(T.i>=T.q.length)toFinal();else{T.st='s-pic';T.h=0;render();say('言ってみてください')}}
 function sRec(ok){const w=byId(T.q[T.i]);logs.push({d:today(),t:Date.now(),id:w.id,m:'s',self:ok?1:0,h:T.h});save(K.l,logs);T.res.push({id:w.id,lv:ok?0:3})}
 function build(){const n=Math.min(set.n,words.length);const pool=shuffle(words.map(w=>w.id));
@@ -220,8 +222,8 @@ startSelf(){if(!words.length){view='words';render();return}T={mode:'self',q:buil
 sHint(){const w=byId(T.q[T.i]);T.h=Math.min(T.h+1,w.hints.length);render();say(w.hints[T.h-1])},
 sAns(){const w=byId(T.q[T.i]);T.st='s-ans';render();say('正解は、'+w.kana+'。合っていましたか')},
 sOk(){const w=byId(T.q[T.i]);sRec(true);T.ok=true;T.r=0;T.st='s-rep';render();say(w.kana)},
-sPrac(){const w=byId(T.q[T.i]);sRec(false);T.ok=false;T.r=0;T.st='s-rep';render();say('じゃあ、練習しましょう。'+chunkSay(w))},
-sRep(){const w=byId(T.q[T.i]);if(!T.ok&&T.r<1){T.r++;render();say(chunkSay(w))}else sNext()},
+sPrac(){const w=byId(T.q[T.i]);sRec(false);T.ok=false;T.r=0;T.st='s-rep';render();sayQ(['じゃあ、練習しましょう'].concat(moras(w.kana)),Math.max(0.5,set.rate-0.1))},
+sRep(){const w=byId(T.q[T.i]);if(!T.ok&&T.r<1){T.r++;render();say(w.kana)}else sNext()},
 next(){const w=byId(T.q[T.i]);if(T.st==='pic'){if(w.hints.length){T.st='sem';T.h=0}else T.st='onset'}
  else if(T.st==='sem'){if(T.h+1<w.hints.length)T.h++;else T.st='onset'}
  else if(T.st==='onset')T.st='rep';
@@ -231,6 +233,7 @@ after(){T.i++;if(T.i>=T.q.length)toFinal();else{T.st='pic';T.h=0;render()}},
 quit(){if(T.st==='final'){view='end';render();return}toFinal()},
 fin(){view='end';render()},
 say(b){say(b.dataset.t)},
+sayM(b){sayM(b.dataset.t)},
 'n-'(){set.n=Math.max(5,set.n-1);save(K.s,set);render()},
 'n+'(){set.n=Math.min(10,set.n+1);save(K.s,set);render()},
 rate(b){set.rate=+b.dataset.r;save(K.s,set);render();say('りんご')},
