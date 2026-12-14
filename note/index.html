@@ -59,9 +59,28 @@
   header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
   header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
   header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
-  nav { background: var(--card); border-bottom: 1px solid var(--line); }
-  nav ul { list-style: none; margin: 0; padding: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.9rem; }
-  nav a { text-decoration: none; }
+  nav { background: var(--card); border-bottom: 1px solid var(--line); padding: 1.1rem 0 1.3rem; }
+  .toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--accent); font-size: 1rem; }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .toc a {
+    display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0.7rem 0.9rem; font-size: 1rem; line-height: 1.5;
+  }
+  .toc a:active, .toc a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .toc .num {
+    flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toc .label { flex: 1; font-weight: 700; }
+  .toc .arrow { color: var(--accent); font-size: 1.3rem; }
+  @media (min-width: 640px) { .toc { grid-template-columns: 1fr 1fr; } }
+  header a.home { color: #fff; }
+  .back { text-align: right; margin: 0.8rem 0 0 !important; font-size: 0.9rem; }
+  .back a { text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 0.8rem; }
   main { padding: 2rem 0 3rem; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
   h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
@@ -121,23 +140,23 @@
     <p class="kana">よみもの</p>
     <h1>認知症の読みもの案内</h1>
     <p class="tag">院長のnote「テツ先生の読む認知症ラジオ」から、<br>いまの時期に合った記事を探せます。</p>
-    <p class="place">脳と心の石原クリニック</p>
+    <p class="place"><a class="home" href="../">脳と心の石原クリニック（トップへ）</a></p>
   </div>
 </header>
 
-<nav>
+<nav id="toc" aria-label="時期から探す">
   <div class="wrap">
-    <ul>
-      <li><a href="../">クリニックのトップへ</a></li>
-      <li><a href="#before">気になり始めたとき</a></li>
-      <li><a href="#diagnosis">受診と診断のころ</a></li>
-      <li><a href="#after">診断を受けたあと</a></li>
-      <li><a href="#daily">暮らしの中で困ったとき</a></li>
-      <li><a href="#body">体と健康の気がかり</a></li>
-      <li><a href="#family">介護を続けるために</a></li>
-      <li><a href="#end">病気が進んだとき・人生の最期</a></li>
-      <li><a href="#deeper">考え方を深めたい方へ</a></li>
-    </ul>
+    <p class="toc-title">いまの時期から探す</p>
+    <ol class="toc">
+      <li><a href="#before"><span class="num">1</span><span class="label">気になり始めたとき</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#diagnosis"><span class="num">2</span><span class="label">受診と診断のころ</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#after"><span class="num">3</span><span class="label">診断を受けたあと</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#daily"><span class="num">4</span><span class="label">暮らしの中で困ったとき</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#body"><span class="num">5</span><span class="label">体と健康の気がかり</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#family"><span class="num">6</span><span class="label">介護を続けるために</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#end"><span class="num">7</span><span class="label">病気が進んだとき・人生の最期</span><span class="arrow" aria-hidden="true">›</span></a></li>
+      <li><a href="#deeper"><span class="num">8</span><span class="label">考え方を深めたい方へ</span><span class="arrow" aria-hidden="true">›</span></a></li>
+    </ol>
   </div>
 </nav>
 
@@ -170,6 +189,7 @@
       <li data-who="kazoku"><a href="https://note.com/t_tetty/n/ndc12b7be116d" target="_blank" rel="noopener">年末年始に、身近な人の体調の変化に気づくには</a><span class="who kazoku">ご家族</span></li>
       <li data-who="kazoku"><a href="https://note.com/t_tetty/n/nb411fdac0d74" target="_blank" rel="noopener">高齢の家族に年始のあいさつに行くときに気をつけたいこと</a><span class="who kazoku">ご家族</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="diagnosis">
@@ -184,6 +204,7 @@
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/n32fe2064a7b9" target="_blank" rel="noopener">ご本人が望んでいないのに、新しいお薬のために診断を急ぐべきか</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/n47a6f49249e4" target="_blank" rel="noopener">アルツハイマー病の新しいお薬を使うかどうか、どう考えるか</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="after">
@@ -205,6 +226,7 @@
       <li data-who="honnin kazoku"><a href="https://note.com/t_tetty/n/naef4c27163ee" target="_blank" rel="noopener">本の紹介『認知症のわたしから、10代のあなたへ』</a><span class="who honnin">ご本人</span><span class="who kazoku">ご家族</span></li>
       <li data-who="pro"><a href="https://note.com/t_tetty/n/n16abc203249e" target="_blank" rel="noopener">なぜいま「認知症の診断後支援」なのか</a><span class="who pro">専門職</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="daily">
@@ -222,6 +244,7 @@
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/nf7b8f72a0cea" target="_blank" rel="noopener">ご自宅での暮らしと、これからの経過</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/nd7b0a2a93e4d" target="_blank" rel="noopener">住まいを移すこと（住み替え）を考えるとき</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="body">
@@ -242,6 +265,7 @@
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/n4d81869aaa50" target="_blank" rel="noopener">レビー小体型認知症と、パーキンソン病に伴う認知症の見分け方・制度のちがい</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
       <li data-who="pro"><a href="https://note.com/t_tetty/n/n4976cc1f4db7" target="_blank" rel="noopener">発達障害と認知症</a><span class="who pro">専門職</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="family">
@@ -260,6 +284,7 @@
       <li data-who="kazoku"><a href="https://note.com/t_tetty/n/n4f7496ba3864" target="_blank" rel="noopener">本の紹介：仕事と介護の両立</a><span class="who kazoku">ご家族</span></li>
       <li data-who="kazoku"><a href="https://note.com/t_tetty/n/nf01d02ac0a3e" target="_blank" rel="noopener">本の紹介：介護のお金と、おトクなサービス</a><span class="who kazoku">ご家族</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="end">
@@ -272,6 +297,7 @@
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/n5658b9a40dd2" target="_blank" rel="noopener">人生の最期の痰の吸引は、したほうがよいか</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
       <li data-who="kazoku pro"><a href="https://note.com/t_tetty/n/nbe808e4d7015" target="_blank" rel="noopener">「何もしない」勇気 ― ある看取りの物語</a><span class="who kazoku">ご家族</span><span class="who pro">専門職</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
   <section id="deeper">
@@ -304,6 +330,7 @@
       <li data-who="pro"><a href="https://note.com/t_tetty/n/nb35d2df7fe3f" target="_blank" rel="noopener">研究の紹介：アルツハイマー病の診断の精度を高める</a><span class="who pro">専門職</span></li>
       <li data-who="pro"><a href="https://note.com/t_tetty/n/na6884d149811" target="_blank" rel="noopener">介護施設の科学的介護情報システム（LIFE）について</a><span class="who pro">専門職</span></li>
     </ul>
+    <p class="back"><a href="#toc">▲ 時期の一覧へ戻る</a></p>
   </section>
 
 </main>
