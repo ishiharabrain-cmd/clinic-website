@@ -60,6 +60,8 @@
   header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
   header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
   nav { background: var(--card); border-bottom: 1px solid var(--line); padding: 1.1rem 0 1.3rem; }
+  .toc-home { margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .toc-home a { text-decoration: none; font-weight: 700; padding: 0.3rem 0.9rem 0.3rem 0.7rem; border: 2px solid var(--accent); border-radius: 999px; display: inline-block; }
   .toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--accent); font-size: 1rem; }
   .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
   .toc a {
@@ -140,12 +142,13 @@
     <p class="kana">よみもの</p>
     <h1>認知症の読みもの案内</h1>
     <p class="tag">院長のnote「テツ先生の読む認知症ラジオ」から、<br>いまの時期に合った記事を探せます。</p>
-    <p class="place"><a class="home" href="../">脳と心の石原クリニック（トップへ）</a></p>
+    <p class="place">脳と心の石原クリニック</p>
   </div>
 </header>
 
 <nav id="toc" aria-label="時期から探す">
   <div class="wrap">
+    <p class="toc-home"><a href="../">‹ クリニックのトップへ</a></p>
     <p class="toc-title">いまの時期から探す</p>
     <ol class="toc">
       <li><a href="#before"><span class="num">1</span><span class="label">気になり始めたとき</span><span class="arrow" aria-hidden="true">›</span></a></li>
