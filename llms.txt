@@ -34,6 +34,17 @@
   - 科学研究費助成事業データベース KAKEN 研究者番号60731437（東北大学在籍時の研究）：https://nrid.nii.ac.jp/ja/nrid/1000060731437
   - 仙台市 認知症サポート医養成研修修了者一覧（脳と心の石原クリニックとして掲載）：https://www.city.sendai.jp/kaigo-suishin/kurashi/kenkotofukushi/korenokata/ninchisho/iryo/documents/suportmeibo20260703.pdf
   - 中央法規出版の著書紹介ページ（上記の著書3冊）
+  - 日経「超高齢社会の課題を解決する国際会議」登壇者紹介：石原哲郎：https://www.global-nikkei.com/ifsa/22/speakers/TetsuroIshihara.html
+  - 日本認知症学会 認知症専門医の一覧（宮城県）：https://dementia-japan.org/map/?prefecture=4&tab=0
+  - J-GLOBAL 研究者情報：石原哲郎：https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201601017651246036
+  - 絵本ナビ 著者紹介：石原哲郎：https://www.ehonnavi.net/author.asp?n=124120
+  - 臨床神経学 51巻12号（2011年）：https://neurology-jp.org/Journal/public_pdf/051121199.pdf
+  - 日本認知症ケア学会 石崎賞 過去の受賞：https://ninchisyoucare.com/isizaki_syou/isizaki_syou_past.htm
+  - 認知症介護情報ネットワーク（DCnet）のお知らせ：https://www.dcnet.gr.jp/info/detail/INFORMATION.php?ID=372
+  - READYFOR「トーキングマット」プロジェクトの活動報告：https://readyfor.jp/projects/talkingmats/announcements/126595
+  - ニュース記事「認知症の人を含めたすべての人があたりまえに…」：https://andanchi.jp/news/%E3%80%8C%E8%AA%8D%E7%9F%A5%E7%97%87%E3%81%AE%E4%BA%BA%E3%82%92%E5%90%AB%E3%82%81%E3%81%9F%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E4%BA%BA%E3%81%8C%E3%81%82%E3%81%9F%E3%82%8A%E3%81%BE%E3%81%88%E3%81%AB/
+  - 仙台市市民活動サポートセンターのレポート：https://www.sendai-shimincenter.jp/miyaginochuou/report/p0016.html
+  - Magic Shields のセミナー：https://www.magicshields.co.jp/seminar/5098/
 - 診断後支援と「空白の期間」：認知症と診断されても、早い段階では介護保険サービスの対象になりにくく、相談先や地域とのつながりがないまま過ごす「空白の期間」がある。当院はこの時期の本人と家族を支え、続けたい暮らしを聴き、必要に応じて地域包括支援センターや地域の活動につなぐ
 - 専門職の方へ：ケアマネジャー、地域包括支援センター、介護事業所、訪問看護などからの相談を受けている。院長は自治体・医師会・介護専門職の研修会などで、認知症の診断後支援や本人の声を聴くかかわり方について講演・研修を行っている（例：仙台市内のケアマネジャー向けの研修会での講義）
 - 診療の方針：パーソン・センタード・ケア。その人の脳の状態、身体の状況、生活歴、性格、関係性、環境にも目を向けて、これまで通りの生活をできるだけ送るための支援をしている
