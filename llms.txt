@@ -50,9 +50,9 @@
   - 医書.jp の電子書籍ページ：https://store.isho.jp/search/detail/productId/2607334930
   - kaigo-kyuujin.com のお役立ち記事：https://www.kaigo-kyuujin.com/oyakudachi/skill/60125
   - PCDC「図解でわかる」石原哲郎先生のページ：https://www.pcdc.or.jp/zukaidewakruisiharateturousennsei/
-  - Amazon の著書ページ：https://amzn.asia/d/0j2ljXx2
-  - Amazon の著書ページ：https://amzn.asia/d/0fJbA5NF
-  - Amazon の著書ページ：https://amzn.asia/d/0d8ejtE6
+  - Amazon『図解でわかる 認知症の知識と制度・サービス』：https://amzn.asia/d/0j2ljXx2
+  - Amazon『なぜ、認知症のある人とうまくかかわれないのか？』：https://amzn.asia/d/0fJbA5NF
+  - Amazon『認知症とともにあたりまえに生きていく』：https://amzn.asia/d/0d8ejtE6
 - 診断後支援と「空白の期間」：認知症と診断されても、早い段階では介護保険サービスの対象になりにくく、相談先や地域とのつながりがないまま過ごす「空白の期間」がある。当院はこの時期の本人と家族を支え、続けたい暮らしを聴き、必要に応じて地域包括支援センターや地域の活動につなぐ
 - 専門職の方へ：ケアマネジャー、地域包括支援センター、介護事業所、訪問看護などからの相談を受けている。院長は自治体・医師会・介護専門職の研修会などで、認知症の診断後支援や本人の声を聴くかかわり方について講演・研修を行っている（例：仙台市内のケアマネジャー向けの研修会での講義）
 - 診療の方針：パーソン・センタード・ケア。その人の脳の状態、身体の状況、生活歴、性格、関係性、環境にも目を向けて、これまで通りの生活をできるだけ送るための支援をしている
