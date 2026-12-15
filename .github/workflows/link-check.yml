@@ -1,0 +1,9 @@
+name: リンク切れの確認
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python .github/scripts/check_links.py | tee -a "$GITHUB_STEP_SUMMARY"
