@@ -1,0 +1,19 @@
+name: 旧ブログ（T's Gathering café）の本文を取り出す
+on:
+  workflow_dispatch:
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 公開APIから記事とページを取得
+        run: |
+          mkdir out
+          B="https://public-api.wordpress.com/wp/v2/sites/tetsuroishihara.wordpress.com"
+          curl -sSf "$B/posts?per_page=100" -o out/posts.json
+          curl -sSf "$B/pages?per_page=100" -o out/pages.json
+          python3 -c "import json;print(len(json.load(open('out/posts.json'))),'posts',len(json.load(open('out/pages.json'))),'pages')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wp-tetsuroishihara
+          path: out/
+          retention-days: 3
