@@ -142,6 +142,11 @@
   nav.ribbon a { text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.25rem 0.9rem; border: 2px solid var(--accent); border-radius: 999px; }
   @media (max-width: 560px) { nav.ribbon a { font-size: 0.85rem; padding: 0.2rem 0.7rem; } }
   [id] { scroll-margin-top: 4rem; }
+  nav.ribbon .filters { flex-basis: auto; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 0.4rem; }
+  nav.ribbon .filters::-webkit-scrollbar { display: none; }
+  nav.ribbon .filters button { flex: none; font-size: 0.9rem; padding: 0.2rem 0.85rem; }
+  @media (max-width: 560px) { nav.ribbon .filters { flex-basis: 100%; } nav.ribbon .filters button { font-size: 0.8rem; padding: 0.15rem 0.5rem; } nav.ribbon .filters { gap: 0.25rem; } nav.ribbon .filters button { padding: 0.15rem 0.45rem; } }
+  [id] { scroll-margin-top: 7rem; }
 </style>
 </head>
 <body>
@@ -159,6 +164,12 @@
   <div class="wrap">
     <a href="../">‹ クリニックのトップへ</a>
     <a href="#toc">時期の一覧</a>
+    <div class="filters" role="group" aria-label="だれに向けた記事かでしぼりこむ">
+      <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+      <button type="button" data-filter="honnin" aria-pressed="false">ご本人へ</button>
+      <button type="button" data-filter="kazoku" aria-pressed="false">ご家族へ</button>
+      <button type="button" data-filter="pro" aria-pressed="false">専門職の方へ</button>
+    </div>
   </div>
 </nav>
 
@@ -185,13 +196,7 @@
   <section id="howto">
     <h2>この案内の使い方</h2>
     <p>院長 石原哲郎がnoteに書いてきた記事を、「いま、どんな時期か」で分けました。もの忘れが気になり始めたときから、人生の最期まで、順に並んでいます。いまの時期に近いところからお読みください。</p>
-    <p>記事ごとに、だれに向けた記事かの印をつけています。下のボタンで、しぼりこむこともできます。「英国から」の印は、英国で認知症のある人たちと一緒につくられたガイドを、院長が日本語に訳したものです。</p>
-    <div class="filters" role="group" aria-label="だれに向けた記事かでしぼりこむ">
-      <button type="button" data-filter="all" aria-pressed="true">すべて</button>
-      <button type="button" data-filter="honnin" aria-pressed="false">ご本人へ</button>
-      <button type="button" data-filter="kazoku" aria-pressed="false">ご家族へ</button>
-      <button type="button" data-filter="pro" aria-pressed="false">専門職の方へ</button>
-    </div>
+    <p>記事ごとに、だれに向けた記事かの印をつけています。画面の上の「すべて・ご本人へ・ご家族へ・専門職の方へ」のボタンで、しぼりこむこともできます。ボタンは、下に読み進めても画面の上に残ります。「英国から」の印は、英国で認知症のある人たちと一緒につくられたガイドを、院長が日本語に訳したものです。</p>
     <p class="small">記事は、院長が自分の考えや経験をもとに書いた読みものです。お一人おひとりの病状への助言ではありません。気になることは、かかりつけの医師にご相談ください。新しい記事は、<a href="https://note.com/t_tetty" target="_blank" rel="noopener">院長のnote</a>と、<a href="../#column">トップページの「院長のコラム」</a>でご覧いただけます。</p>
     <p class="small">はじめての方は、まず<a href="https://note.com/t_tetty/n/n0a483aba7833" target="_blank" rel="noopener">院長の自己紹介の記事</a>をどうぞ。</p>
   </section>
