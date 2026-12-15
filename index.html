@@ -209,6 +209,12 @@
     display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
     border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
   }
+  .guide-banner { display: block; margin: 1.1rem 0 1.4rem; padding: 1.2rem 1.3rem; background: var(--accent-soft); border: 3px solid var(--accent); border-radius: 12px; color: var(--ink); text-decoration: none; }
+  .guide-banner:hover, .guide-banner:focus-visible { background: #d6e5dc; }
+  .guide-banner span { display: block; }
+  .guide-title { font-size: 1.35rem; font-weight: 700; color: var(--accent); line-height: 1.5; }
+  .guide-text { margin: 0.4rem 0 0.8rem; }
+  .guide-banner .guide-go { display: inline-block; padding: 0.45rem 1.2rem; background: var(--accent); color: #fff; border-radius: 999px; font-weight: 700; }
   .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
   .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
   .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -275,8 +281,13 @@
 
   <section id="column">
     <h2>院長のコラム（note）</h2>
-    <p>ご本人とご家族が「どうしたらいい？」と迷ったときのヒントを、note「テツ先生の読む認知症ラジオ」に書いています。新しい記事から順に並んでいます。</p>
-    <p>これまでの記事を、「気になり始めたとき」「診断のあと」「暮らしの中で困ったとき」など時期ごとに、ご本人向け・ご家族向けに分けた<a href="note/">認知症の読みもの案内</a>もあります。</p>
+    <p>ご本人とご家族が「どうしたらいい？」と迷ったときのヒントを、note「テツ先生の読む認知症ラジオ」に書いています。</p>
+    <a class="guide-banner" href="note/">
+      <span class="guide-title">認知症の読みもの案内</span>
+      <span class="guide-text">「気になり始めたとき」「診断のあと」「暮らしの中で困ったとき」など、いまの時期に合った記事を探せます。ご本人向け・ご家族向けにも分けています。</span>
+      <span class="guide-go">記事を探す　→</span>
+    </a>
+    <h3>新しい記事</h3>
     <div class="note-box" tabindex="0" role="region" aria-label="院長のコラムの新着記事">
     <!-- NOTE:START -->
     <ul class="news-list">
@@ -323,7 +334,6 @@
     </ul>
     <!-- NOTE:END -->
     </div>
-    <a class="button" href="note/">時期ごとに記事を探す</a>
     <p class="small-link"><a href="https://note.com/t_tetty" target="_blank" rel="noopener">noteのページで、すべての記事を見る</a></p>
   </section>
 
