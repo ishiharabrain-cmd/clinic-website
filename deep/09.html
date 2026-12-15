@@ -122,6 +122,11 @@
   .list li:first-child { border-top: none; }
   .list time { display: block; font-size: 0.85rem; color: var(--sub); }
   article { word-break: break-word; }
+
+  /* 上のリボン（メニュー）を、どこまで下に読んでも画面の上に残す */
+  nav { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  [id] { scroll-margin-top: 4.5rem; }
+  nav { padding: 0.5rem 0 !important; }
 </style>
 </head>
 <body>

@@ -135,6 +135,13 @@
   .uk { display: inline-block; font-size: 0.75rem; padding: 0 0.5rem; margin-right: 0.3rem; border-radius: 6px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
   .who.pro { background: #eeeeee; color: var(--sub); }
   .stage { font-size: 0.85rem; color: var(--sub); margin: -0.5rem 0 0.8rem; }
+
+  /* 上のリボンを、どこまで下に読んでも画面の上に残す（大きな時期の一覧は残さない） */
+  nav.ribbon { position: sticky; top: 0; z-index: 10; padding: 0.5rem 0; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  nav.ribbon .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; }
+  nav.ribbon a { text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.25rem 0.9rem; border: 2px solid var(--accent); border-radius: 999px; }
+  @media (max-width: 560px) { nav.ribbon a { font-size: 0.85rem; padding: 0.2rem 0.7rem; } }
+  [id] { scroll-margin-top: 4rem; }
 </style>
 </head>
 <body>
@@ -148,9 +155,15 @@
   </div>
 </header>
 
+<nav class="ribbon" aria-label="ページの移動">
+  <div class="wrap">
+    <a href="../">‹ クリニックのトップへ</a>
+    <a href="#toc">時期の一覧</a>
+  </div>
+</nav>
+
 <nav id="toc" aria-label="時期から探す">
   <div class="wrap">
-    <p class="toc-home"><a href="../">‹ クリニックのトップへ</a></p>
     <p class="toc-title">いまの時期から探す</p>
     <ol class="toc">
       <li><a href="#before"><span class="num">1</span><span class="label">気になり始めたとき</span><span class="arrow" aria-hidden="true">›</span></a></li>

@@ -428,6 +428,15 @@
     dl div { grid-template-columns: 1fr; gap: 0.1rem; }
     section { padding: 1.3rem 1.1rem; }
   }
+
+  /* 上のリボン（メニュー）を、どこまで下に読んでも画面の上に残す */
+  nav { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  [id] { scroll-margin-top: 4.5rem; }
+  @media (max-width: 760px) {
+    nav ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 1.2rem; }
+    nav ul::-webkit-scrollbar { display: none; }
+    [id] { scroll-margin-top: 3.5rem; }
+  }
 </style>
 </head>
 <body>
