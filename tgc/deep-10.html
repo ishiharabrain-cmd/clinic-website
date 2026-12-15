@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEEP 認知症の人の意見を集約する | T's Gathering café（脳と心の石原クリニック 院長の旧ブログ）</title>
+<meta name="description" content="Collecting the views of people with dementia http://dementiavoices.org.uk/wp-content/uploads/2013/11/DEEP-Guid">
+<link rel="canonical" href="https://ishiharabrain-cmd.github.io/clinic-website/tgc/deep-10.html">
+<style>
+  :root {
+    --ink: #2b2b2b;
+    --sub: #5a5a5a;
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --accent: #3d6b5a;
+    --accent-soft: #e6efe9;
+    --warn: #8a5a12;
+    --warn-soft: #fbf1df;
+    --line: #e4ddd2;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+  header { background: var(--accent); color: #fff; padding: 2.5rem 0 2.25rem; }
+  header .kana { font-size: 0.8rem; opacity: 0.85; margin: 0; }
+  header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
+  header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+  header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
+  nav { background: var(--card); border-bottom: 1px solid var(--line); padding: 1.1rem 0 1.3rem; }
+  .toc-home { margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .toc-home a { text-decoration: none; font-weight: 700; padding: 0.3rem 0.9rem 0.3rem 0.7rem; border: 2px solid var(--accent); border-radius: 999px; display: inline-block; }
+  .toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--accent); font-size: 1rem; }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .toc a {
+    display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0.7rem 0.9rem; font-size: 1rem; line-height: 1.5;
+  }
+  .toc a:active, .toc a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .toc .num {
+    flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toc .label { flex: 1; font-weight: 700; }
+  .toc .arrow { color: var(--accent); font-size: 1.3rem; }
+  @media (min-width: 640px) { .toc { grid-template-columns: 1fr 1fr; } }
+  header a.home { color: #fff; }
+  .back { text-align: right; margin: 0.8rem 0 0 !important; font-size: 0.9rem; }
+  .back a { text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 0.8rem; }
+  main { padding: 2rem 0 3rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 0.3rem; }
+  p { margin: 0 0 0.9rem; }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 1.1rem; }
+  .tel {
+    display: inline-block; margin: 0.4rem 0 0.8rem;
+    font-size: 1.6rem; font-weight: 700; text-decoration: none;
+    background: var(--accent-soft); padding: 0.5rem 1.1rem; border-radius: 10px;
+  }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+  dl div:first-child { border-top: none; }
+  dt { font-weight: 700; color: var(--sub); }
+  dd { margin: 0; }
+  section ul:not(.news-list) { margin: 0 0 0.9rem; padding-left: 1.3em; }
+  section ul:not(.news-list) li { margin-bottom: 0.3rem; }
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  .news-list li:first-child { border-top: none; }
+  .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  .button {
+    display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
+    border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
+  }
+  .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
+  .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  footer { text-align: center; font-size: 0.85rem; color: var(--sub); padding: 0 0 2.5rem; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.55rem; }
+    dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+    section { padding: 1.3rem 1.1rem; }
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
+  .filters button {
+    font: inherit; font-size: 0.95rem; padding: 0.35rem 1rem; border-radius: 999px;
+    border: 2px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  ul.articles { list-style: none; padding-left: 0 !important; }
+  ul.articles li { padding: 0.55rem 0; border-top: 1px solid var(--line); margin: 0 !important; }
+  ul.articles li:first-child { border-top: none; }
+  .who { display: inline-block; font-size: 0.75rem; padding: 0 0.5rem; margin-left: 0.3rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .who.honnin { background: var(--warn-soft); color: var(--warn); }
+  .who.pro { background: #eeeeee; color: var(--sub); }
+  .stage { font-size: 0.85rem; color: var(--sub); margin: -0.5rem 0 0.8rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav ul a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.35rem 0.9rem; border: 2px solid var(--accent); border-radius: 999px; }
+  section ul { padding-left: 1.3em; }
+  .practice { background: var(--accent-soft); border-radius: 10px; padding: 0.7rem 0.9rem; }
+  article h2 { font-size: 1.15rem; }
+  blockquote { margin: 0.8rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--line); color: var(--sub); }
+  .meta { font-size: 0.9rem; color: var(--sub); }
+  .note { background: var(--accent-soft); border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.95rem; }
+  .list { list-style: none; padding: 0 !important; }
+  .list li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: none; }
+  .list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  article { word-break: break-word; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kana">院長の旧ブログ</p>
+    <p style="margin:0;font-size:1.4rem;font-weight:700;letter-spacing:0.06em;">T's Gathering café</p>
+    <p class="place"><a class="home" href="../">脳と心の石原クリニック</a></p>
+  </div>
+</header>
+<nav><div class="wrap"><p class="toc-home" style="margin:0"><a href="./">‹ 記事の一覧へ</a></p></div></nav>
+<main class="wrap">
+<section><article>
+<h1 style="font-size:1.35rem;color:var(--accent);margin:0 0 0.3rem;">DEEP 認知症の人の意見を集約する</h1>
+<p class="meta">旧ブログ掲載：2021年7月18日</p>
+<p class="note">英国の認知症の人のグループのネットワーク <a href="https://www.dementiavoices.org.uk/" target="_blank" rel="noopener">DEEP</a> のガイドを、院長が2016年に日本語に訳したものです。原文へのリンクは本文の冒頭にあります。院長の旧ブログ「T's Gathering café」に載せていたものを、こちらに移しました。</p>
+<p>Collecting the views of people with dementia</p>
+
+<p><a href="http://dementiavoices.org.uk/wp-content/uploads/2013/11/DEEP-Guide-Collecting-views.pdf" target="_blank" rel="noopener">http://dementiavoices.org.uk/wp-content/uploads/2013/11/DEEP-Guide-Collecting-views.pdf</a></p>
+
+<p>認知症の人の意見を集約する</p>
+
+<p>20160902 石原哲郎　訳</p>
+
+<p>＜キーメッセージ＞</p>
+
+<p>・組織団体やサービスは、認知症の人の意見を理解するために，ますます関わり（結びつき）を深めていくことを望んでいる。</p>
+
+<p>・イギリス（UK）全土にいる認知症をもつ人は、彼ら自身の意見を表明することによりサービス改善を達成しようとしている。しかしながら、これは支援されそして尊厳に満ちた方法で組織されなければならない。</p>
+
+<p>・組織団体とサービスは、活動において認知症をもつ人が関わりをもてるような方法を明確にしていくべきである。</p>
+
+<p>＜なぜ組織は、認知症の人の意見が必要なのか？＞</p>
+
+<p>認知症をもつ人は、地域サービスのユーザーである。彼らは認知症と共に生きることを共有する独自の立ち位置にいる。認知症をもつ人との関わりを通して、組織団体は適切なサポートやサービスを確実に提供することができる。</p>
+
+<p>認知症の人はまた、認知症の政策、サービスそしてサポートについて発言する権利を持っている。</p>
+
+<p>＜どの組織団体で認知症の人の意見が必要か？＞</p>
+
+<p>認知症をもつ人とかかわるすべての組織団体、サービスや企業は、彼らの意見を知りたいと思っているかもしれない。</p>
+
+<p>例えば</p>
+
+<p>・クリニックを運営するための最適な方法を知りたがっている地方のNHSメモリーサービス（認知症の初期診断集中支援チーム）</p>
+
+<p>・認知症の人のために用意できる最善のサポートサービスを検討している地方公共団体</p>
+
+<p>・認知症とよりよく生きる方法について認知症政策の立案の責任を担う政府部門</p>
+
+<p>・認知症をもつ人の生活を改善するための研究を行うことを検討している大学の研究者たち</p>
+
+<p>・認知症をもつ顧客がより容易に買いたいものを見つけられるようにしていきたい地元のスーパーマーケット</p>
+
+<p>＜組織団体が認知症をもつ人と関わりをもつための方法＞</p>
+
+<p>認知症をもつ人のグループを訪問すること</p>
+
+<p>英国国内で認知症のひとたちが立ち上げたグループはさまざまです。いくつかのグループでは、サービスや政策に影響を与える意見を共有しているところもあります。（www.dementiavoices.org.ukを参照）。他のグループでは、デイケアセンターや認知症サポートグループのような認知症サービスの一部門としているところもある。これらのグループの多くは、彼らの考えをシェアする方法として他の組織団体からの見学を歓迎している。</p>
+
+<p>＜利点＞</p>
+
+<p>・グループのメンバーはお互いをよく知っており、共に快適に協働している。</p>
+
+<p>・ミーティングやディスカッションは、認知症をもつ人にとってなじみの環境で行うことができる。</p>
+
+<p>・職員や支援者たちは、認知症をもつ人がディスカッションに参加するのを手伝う、意見のポイントを述べることを手助けすることが可能である。</p>
+
+<p>・グループは、どのように会議を運営するかの指針について自信をもって示すことができる。</p>
+
+<p>＜欠点＞</p>
+
+<p>・グループの日常業務が計画されたディスカッションが優先されるかもしれず、特定のテーマについて十分に議論する時間を持てないかもしれない。</p>
+
+<p>・見学に訪れた組織は、認知症をもつ人との議論したい問題に優先的に取り組めないかもれしない。</p>
+
+<p>別々の議題についてイベントを組織する</p>
+
+<p>議題に基づいて別々の議題のイベントを運営することは、認知症をもつ人自身の意見を述べることができることに焦点を当てた方法で行うことができる。</p>
+
+<p>イベントはグループがいつもミーティングしている場所とは異なる建物や場所で行ってもよいかもしれない。</p>
+
+<p>または、いつもグループミーティングと同じ場所であるが、異なる時間に行うこともできるだろう。</p>
+
+<p>いつもグループミーティングとは違ったミーティングとして知らせることができるだろう。</p>
+
+<p>＜利点＞</p>
+
+<p>・認知症の人は様々な異なる環境から集まることができる。</p>
+
+<p>・ディスカッションは、特別な議題に焦点をおくことができる。認知症の人たちが、これはいつもの</p>
+
+<p>　グループミィーティングとは異なっているイベントだと知ることができる。</p>
+
+<p>・ミーティングスペースは、人々が議論の焦点への理解を助長することができる。</p>
+
+<p>　例えば、認知症にフレンドリーなコミュニティーについてのディスカッションは、地域の図書館や警察署、企業の本社で行うことができるかもしれない。</p>
+
+<p>＜欠点＞</p>
+
+<p>・慣れていない環境でのミーティングでは、認知症の人の中には不安に感じる人もいるかもしれない。</p>
+
+<p>・不慣れなことは、認知症の人の中には何についてのミーティングか不確かになるかもしれない。</p>
+
+<p>・旅行の手配が、認知症の人にとって難しい，もしくはやっかいなことになるかもしれない。</p>
+
+<p>・大勢の人や、部屋のレイアウト、音響効果などのような外的要因を管理（コントロール）することはいつもより難しいかもしれない。（Choosing a dementia-friendly meeting spaceも参照）</p>
+
+<p>＜認知症の人とディスカッションを行う＞</p>
+
+<p>ディスカッションの前に</p>
+
+<p>・事前にグループへミーティングの目的についてのわかりやすく、簡潔な情報を配布（提供）しておく。</p>
+
+<p>　多くのグループは、月に１回ミーティングを行っているため、前もって確実に情報を配布しておきたい。</p>
+
+<p>・短く的を得た情報提供に努める。A4用紙１枚〜２枚が、理想的である。</p>
+
+<p>・図表（図式）や写真のようなビジュアル（視覚）に訴えるものは、有効的である（認知症フレンドリーな情報記載のDEEPガイドを参照）。</p>
+
+<p>・議論するトピックスについて、「よく聞かれる質問Q&amp;A」をもうけた方がよいかもしれない。</p>
+
+<p>・誰がミーティングしているかわかるように、所属や役職名を記載した自身の写真を掲示することを考えよう。</p>
+
+<p>・もし時間があれば、議論のトピックスと自身の紹介をするためにミーティングの前にグループを訪れよう（訪問しよう）。あなたが議論を希望するいくつかの地域で、セッションをどのように展開したいとおもっているか？ディスカッションの時間はどれくらいか？どのように準備するのか、そして集めた情報がどうなるのか？について明らかにする。</p>
+
+<p>・グループについてよりよく理解するためにグループの中心的な人物と話しておこう。</p>
+
+<p>・グループの見識による案内だけでなく、あなたがセッションにどのようにアプローチするかのアイデアを共有しよう。</p>
+
+<p>＜当日＞</p>
+
+<p>・決められた時間に軽食をとれるようにし、セッションについて明確な時間割をもとう。（Supporting people with dementia at conferences and eventsを参照）。</p>
+
+<p>・グループの様子を見ながら進めよう。自分のする議論の前にその他のグループの議論や活動に参加し，準備をしよう。</p>
+
+<p>・ゆっくりやろう。最初から過剰な情報で人たちを圧倒しないようにしよう。</p>
+
+<p>・人たちが議論のトピックスへつながりをもてるような視覚補助機器を使用しよう。</p>
+
+<p>・人たちが自身の意見を述べることをサポートできるようにいろいろな方法を考えよう。</p>
+
+<p>　事前に以下のことについて知らせよう。例えば、</p>
+
+<ul><li>少人数グループディスカッション：控えめな人たちや大人数グループにおいて話すことに苦労している人にとって、とても手助けとなる。</li><li>到底の問題について語り始める人たちへの助けとなる質問。</li><li>質問を思い出させるのを手助けする視覚補助器具：例えば会議資料や絵葉書。</li><li>議論することに慣れるためのとっかかりとなるような独自の質問をする。たとえそれが議論する関係なくても。（例えば、なぜ鳥は歌うかのような）</li><li>人たちが重要な点（ポイント）を書くことができるようなポストイットや会議資料。；他の人の意見を見ることは、彼らが自身の問題について考える手助けとなる。</li><li>質問に対して「はい」や「いいえ」や発言する選択肢を表明するのに有用な提示用カード。</li><li>写真を集めて作るといったような、意見を表す独自のアプローチ；例えば、あるグループは認知症と共に元気に生きる必要があることを表すために雑誌の写真を使ってコラージュをつくっている。</li></ul>
+
+<p>ディスカッションのために十分な時間をとれるような計画を確実にたてよう。しかし、認知症をもつ人を疲れさせるように、セッションを長引かせてはいけない。</p>
+
+<p>＜ディスカッションの後に＞</p>
+
+<p>・グループは、グループの費やした時間とディスカッションがあなたの仕事に貢献できたことを感謝されると嬉しいのである。</p>
+
+<p>お礼の手紙やカードなどを送るのも良い。いつか それが役に立つかもしれないから。</p>
+
+<p>・あなたがもらった情報をどうしたかを伝えよう。</p>
+
+<p>・レポートが後ほど活字化されたら、必ず彼らに知らせよう。コピーを送ったり、ウェッブサイトでシェアしよう。</p>
+
+<p>＜既存のネットワークを使う＞</p>
+
+<p>認知症の人が集える場所は英国全土で運営されている。</p>
+
+<p>これらの内のいくつかの場所では、彼らのおかれている環境について発言したい認知症をもつ人たちで構成されたグループがあり，地域に影響力をもっている。（www.dementiavoices.org.ukを参照)。他にはメモリーカフェやデイセンター、サポートグループやケアホーム等が含まれている。</p>
+
+<p>グループは時には有償のスタッフによりサポートされるか、グループのスポークスマン（代表者）と見なされる人がいる。</p>
+
+<p>スポークスマンやスタッフメンバーを通してあなたの質問や文書が回覧されることで、意見を集める他の方法として可能である。グループの見解がまとめられ、Eメールや電話経由で、あなたと彼らで共有することができる。</p>
+
+<p>＜利点＞</p>
+
+<p>・グループは、彼らが知っている人と議題についてディスカッションするのがより快適かもしれない。</p>
+
+<p>・ディスカッションをリードする人はグループのメンバーを知っている方が好ましく、彼らの見解を述べることを手助けできる。</p>
+
+<p>・ディスカッションは、グループの活動や既存のビジネスの一部として運営されることができる。これは、ディスカッションがより迅速に行われることを意味するかもしれない。</p>
+
+<p>　＜欠点＞</p>
+
+<p>・あなたが優れた予備知識を提供したとしても、議論をリードする人が，あなたが望んだように確実にリードしてくれるとは限らない。</p>
+
+<p>・あなたには，彼らの視点を理解するのに重要である集団の特性や非言語コミュニケーションを見ることは出来ない。</p>
+
+<p>・あなたが興味深いと考えた特定の事柄について質問することが出来ない。</p>
+
+<p>・グループは彼らが共有している情報がどんなことになるのかわからないかもしれない。</p>
+
+<p>・グループは、何かの一部だと感じないかもしれないし、彼らの意見は真剣に受け止められるかどうか，疑問に思っているかもしれない。</p>
+
+<p>・あなたはグループが抱える緊急の質問について答えられない。</p>
+</article>
+<p class="back"><a href="./">‹ 記事の一覧へ</a></p></section>
+</main>
+<footer style="text-align:center;font-size:0.85rem;color:var(--sub);padding:1.5rem 0 2.5rem;">
+  <p>脳と心の石原クリニック　仙台市青葉区葉山町8-1</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEEP　講演の演者のためのガイド | T's Gathering café（脳と心の石原クリニック 院長の旧ブログ）</title>
+<meta name="description" content="DEEP guide for conference presenters and speakers http://dementiavoices.org.uk/wp-content/uploads/2013/11/Guid">
+<link rel="canonical" href="https://ishiharabrain-cmd.github.io/clinic-website/tgc/deep-11.html">
+<style>
+  :root {
+    --ink: #2b2b2b;
+    --sub: #5a5a5a;
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --accent: #3d6b5a;
+    --accent-soft: #e6efe9;
+    --warn: #8a5a12;
+    --warn-soft: #fbf1df;
+    --line: #e4ddd2;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+  header { background: var(--accent); color: #fff; padding: 2.5rem 0 2.25rem; }
+  header .kana { font-size: 0.8rem; opacity: 0.85; margin: 0; }
+  header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
+  header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+  header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
+  nav { background: var(--card); border-bottom: 1px solid var(--line); padding: 1.1rem 0 1.3rem; }
+  .toc-home { margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .toc-home a { text-decoration: none; font-weight: 700; padding: 0.3rem 0.9rem 0.3rem 0.7rem; border: 2px solid var(--accent); border-radius: 999px; display: inline-block; }
+  .toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--accent); font-size: 1rem; }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .toc a {
+    display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0.7rem 0.9rem; font-size: 1rem; line-height: 1.5;
+  }
+  .toc a:active, .toc a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .toc .num {
+    flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toc .label { flex: 1; font-weight: 700; }
+  .toc .arrow { color: var(--accent); font-size: 1.3rem; }
+  @media (min-width: 640px) { .toc { grid-template-columns: 1fr 1fr; } }
+  header a.home { color: #fff; }
+  .back { text-align: right; margin: 0.8rem 0 0 !important; font-size: 0.9rem; }
+  .back a { text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 0.8rem; }
+  main { padding: 2rem 0 3rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 0.3rem; }
+  p { margin: 0 0 0.9rem; }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 1.1rem; }
+  .tel {
+    display: inline-block; margin: 0.4rem 0 0.8rem;
+    font-size: 1.6rem; font-weight: 700; text-decoration: none;
+    background: var(--accent-soft); padding: 0.5rem 1.1rem; border-radius: 10px;
+  }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+  dl div:first-child { border-top: none; }
+  dt { font-weight: 700; color: var(--sub); }
+  dd { margin: 0; }
+  section ul:not(.news-list) { margin: 0 0 0.9rem; padding-left: 1.3em; }
+  section ul:not(.news-list) li { margin-bottom: 0.3rem; }
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  .news-list li:first-child { border-top: none; }
+  .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  .button {
+    display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
+    border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
+  }
+  .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
+  .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  footer { text-align: center; font-size: 0.85rem; color: var(--sub); padding: 0 0 2.5rem; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.55rem; }
+    dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+    section { padding: 1.3rem 1.1rem; }
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
+  .filters button {
+    font: inherit; font-size: 0.95rem; padding: 0.35rem 1rem; border-radius: 999px;
+    border: 2px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  ul.articles { list-style: none; padding-left: 0 !important; }
+  ul.articles li { padding: 0.55rem 0; border-top: 1px solid var(--line); margin: 0 !important; }
+  ul.articles li:first-child { border-top: none; }
+  .who { display: inline-block; font-size: 0.75rem; padding: 0 0.5rem; margin-left: 0.3rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .who.honnin { background: var(--warn-soft); color: var(--warn); }
+  .who.pro { background: #eeeeee; color: var(--sub); }
+  .stage { font-size: 0.85rem; color: var(--sub); margin: -0.5rem 0 0.8rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav ul a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.35rem 0.9rem; border: 2px solid var(--accent); border-radius: 999px; }
+  section ul { padding-left: 1.3em; }
+  .practice { background: var(--accent-soft); border-radius: 10px; padding: 0.7rem 0.9rem; }
+  article h2 { font-size: 1.15rem; }
+  blockquote { margin: 0.8rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--line); color: var(--sub); }
+  .meta { font-size: 0.9rem; color: var(--sub); }
+  .note { background: var(--accent-soft); border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.95rem; }
+  .list { list-style: none; padding: 0 !important; }
+  .list li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: none; }
+  .list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  article { word-break: break-word; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kana">院長の旧ブログ</p>
+    <p style="margin:0;font-size:1.4rem;font-weight:700;letter-spacing:0.06em;">T's Gathering café</p>
+    <p class="place"><a class="home" href="../">脳と心の石原クリニック</a></p>
+  </div>
+</header>
+<nav><div class="wrap"><p class="toc-home" style="margin:0"><a href="./">‹ 記事の一覧へ</a></p></div></nav>
+<main class="wrap">
+<section><article>
+<h1 style="font-size:1.35rem;color:var(--accent);margin:0 0 0.3rem;">DEEP　講演の演者のためのガイド</h1>
+<p class="meta">旧ブログ掲載：2021年7月18日</p>
+<p class="note">英国の認知症の人のグループのネットワーク <a href="https://www.dementiavoices.org.uk/" target="_blank" rel="noopener">DEEP</a> のガイドを、院長が2016年に日本語に訳したものです。原文へのリンクは本文の冒頭にあります。院長の旧ブログ「T's Gathering café」に載せていたものを、こちらに移しました。</p>
+<p>DEEP guide for conference presenters and speakers</p>
+
+<p><a href="http://dementiavoices.org.uk/wp-content/uploads/2013/11/Guide-for-conference-presenters.pdf" target="_blank" rel="noopener">http://dementiavoices.org.uk/wp-content/uploads/2013/11/Guide-for-conference-presenters.pdf</a></p>
+
+<p>DEEP　講演の演者のためのガイド　2013年11月</p>
+
+<p>20160907　石原　訳</p>
+
+<p>認知症を持つ人は―発表者や聴衆としてカンファレンスへ関与することが多くなった。このガイドでは認知症を持つ人が確実に歓迎され仲間の一員だと感じられるようにするための実践的な方法を共有する。このガイドは認知症を持つ人からの推奨に基づいている。</p>
+
+<p>＜会議の準備と認知症を持つ人の迎え入れ＞</p>
+
+<p>会議の主催者は会議において、公に認知症を持つ人を歓迎し、発表者や代表者が、会議中を通して常に認知症をもつ人々が仲間の一員と感じられるようにする共同責任があることを念押しする必要がある。お互いに思いやる気持ち、代表者同士で親しみを持つこと、そして敬意を表しながらディベート、ディスカッションや異議申し立てを行えるオープンな環境を促進する。</p>
+
+<p>＜言い回しや言葉の選び方＞</p>
+
+<p>「認知症」を説明することや認知症を持つ人々の話をするにおいて使う言葉や言い回しをよく考える必要がある。</p>
+
+<p>-客観視したり、物として扱うような言葉の使い方をやめる（例：認知症に苦しむ人、発狂した、古い言い回し　老人性痴呆など）</p>
+
+<p>-その代わりに”認知症とともに生きる人””認知症を持つ人”などを使う。</p>
+
+<p>-率直でわかりやすい用語を使った表現は有益であり、見下したようになってはいけない。</p>
+
+<p>-あなたが発表の中で共有したいと考えている提案や情報が認知症を持つ人をうんざりさせるかもしれない。これはそういう話を含めてはいけないということではないが、前もって「うんざりさせるかもしれません」という警告を考慮してもよいだろう。疾患の進行や介護、介護者への影響などがその例である。</p>
+
+<p>-略語や専門用語を避ける。もし使わなければならない場合はその語の意味することについて明快に説明すること。</p>
+
+<p>＜パワーポイントによるプレゼンテーション＞</p>
+
+<p>パワーポイントによるスライドは認知症を持つ人が発表に集中するのにとても助けになる。</p>
+
+<p>スライドを言葉で埋め尽くさないように。－言葉と写真を一緒に使うと自分の考えを伝える手助けとなる。</p>
+
+<p>それぞれのスライドに空白をたくさん残す。</p>
+
+<p>スライドの枚数を限定する。</p>
+
+<p>スライドアニメーションを使わない。言葉や写真が飛ぶと気が散る。</p>
+
+<p>人は（あなたが）何を言わんとしているのか考えるのに時間がかかるので、プレゼンテーションを急いで説明しない。</p>
+
+<p>プレゼンテーションで使用する画像はかなり否定的な物が使われてきた（収集された写真から選ぶ場合）。自分のメッセージを伝達するのに一番よい写真を考えること。</p>
+
+<p>＜聴衆からの質問を受ける＞</p>
+
+<p>聴衆からの質問をどうやって受けるか考えること。認知症を持つ人はあなたのプレゼンテーションの進行中に随時質問できることが望ましい。</p>
+
+<p>もしそういう質問の形態ができないのなら、テーブルの上にポストイットとペンを準備して、認知症を持つ人が自分の考えた質問を書き留められるようにする。</p>
+
+<p>自分の発表の間には認知症を持つ人にのみ質問してほしい、そして全員の人には終了後にしてほしいと提案するのもいいかもしれない。もしくは自分の発表の間に決まったインターバルで質問の時間を設けることも可能である。</p>
+</article>
+<p class="back"><a href="./">‹ 記事の一覧へ</a></p></section>
+</main>
+<footer style="text-align:center;font-size:0.85rem;color:var(--sub);padding:1.5rem 0 2.5rem;">
+  <p>脳と心の石原クリニック　仙台市青葉区葉山町8-1</p>
+</footer>
+</body>
+</html>

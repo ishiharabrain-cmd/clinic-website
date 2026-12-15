@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新型コロナウイルス感染症と認知症の人とのかかわり | T's Gathering café（脳と心の石原クリニック 院長の旧ブログ）</title>
+<meta name="description" content="新型コロナウイルス感染症と認知症の人とのかかわりについてThis is a plain text about new coronavirus infections and how they relate to peopl">
+<link rel="canonical" href="https://ishiharabrain-cmd.github.io/clinic-website/tgc/2020-03-30.html">
+<style>
+  :root {
+    --ink: #2b2b2b;
+    --sub: #5a5a5a;
+    --bg: #fbf8f3;
+    --card: #ffffff;
+    --accent: #3d6b5a;
+    --accent-soft: #e6efe9;
+    --warn: #8a5a12;
+    --warn-soft: #fbf1df;
+    --line: #e4ddd2;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 112.5%; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
+  header { background: var(--accent); color: #fff; padding: 2.5rem 0 2.25rem; }
+  header .kana { font-size: 0.8rem; opacity: 0.85; margin: 0; }
+  header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
+  header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
+  header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
+  nav { background: var(--card); border-bottom: 1px solid var(--line); padding: 1.1rem 0 1.3rem; }
+  .toc-home { margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .toc-home a { text-decoration: none; font-weight: 700; padding: 0.3rem 0.9rem 0.3rem 0.7rem; border: 2px solid var(--accent); border-radius: 999px; display: inline-block; }
+  .toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--accent); font-size: 1rem; }
+  .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .toc a {
+    display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+    padding: 0.7rem 0.9rem; font-size: 1rem; line-height: 1.5;
+  }
+  .toc a:active, .toc a:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .toc .num {
+    flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+    background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .toc .label { flex: 1; font-weight: 700; }
+  .toc .arrow { color: var(--accent); font-size: 1.3rem; }
+  @media (min-width: 640px) { .toc { grid-template-columns: 1fr 1fr; } }
+  header a.home { color: #fff; }
+  .back { text-align: right; margin: 0.8rem 0 0 !important; font-size: 0.9rem; }
+  .back a { text-decoration: none; }
+  html { scroll-behavior: smooth; }
+  section { scroll-margin-top: 0.8rem; }
+  main { padding: 2rem 0 3rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
+  h3 { font-size: 1.05rem; margin: 1.3rem 0 0.3rem; }
+  p { margin: 0 0 0.9rem; }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 1.1rem; }
+  .tel {
+    display: inline-block; margin: 0.4rem 0 0.8rem;
+    font-size: 1.6rem; font-weight: 700; text-decoration: none;
+    background: var(--accent-soft); padding: 0.5rem 1.1rem; border-radius: 10px;
+  }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+  dl div:first-child { border-top: none; }
+  dt { font-weight: 700; color: var(--sub); }
+  dd { margin: 0; }
+  section ul:not(.news-list) { margin: 0 0 0.9rem; padding-left: 1.3em; }
+  section ul:not(.news-list) li { margin-bottom: 0.3rem; }
+  .news-list { list-style: none; margin: 0; padding: 0; }
+  .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+  .news-list li:first-child { border-top: none; }
+  .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  .button {
+    display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
+    border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
+  }
+  .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
+  .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  footer { text-align: center; font-size: 0.85rem; color: var(--sub); padding: 0 0 2.5rem; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 1.55rem; }
+    dl div { grid-template-columns: 1fr; gap: 0.1rem; }
+    section { padding: 1.3rem 1.1rem; }
+  }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0.2rem; }
+  .filters button {
+    font: inherit; font-size: 0.95rem; padding: 0.35rem 1rem; border-radius: 999px;
+    border: 2px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  ul.articles { list-style: none; padding-left: 0 !important; }
+  ul.articles li { padding: 0.55rem 0; border-top: 1px solid var(--line); margin: 0 !important; }
+  ul.articles li:first-child { border-top: none; }
+  .who { display: inline-block; font-size: 0.75rem; padding: 0 0.5rem; margin-left: 0.3rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .who.honnin { background: var(--warn-soft); color: var(--warn); }
+  .who.pro { background: #eeeeee; color: var(--sub); }
+  .stage { font-size: 0.85rem; color: var(--sub); margin: -0.5rem 0 0.8rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  nav ul a { display: inline-block; text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.35rem 0.9rem; border: 2px solid var(--accent); border-radius: 999px; }
+  section ul { padding-left: 1.3em; }
+  .practice { background: var(--accent-soft); border-radius: 10px; padding: 0.7rem 0.9rem; }
+  article h2 { font-size: 1.15rem; }
+  blockquote { margin: 0.8rem 0; padding: 0.6rem 1rem; border-left: 4px solid var(--line); color: var(--sub); }
+  .meta { font-size: 0.9rem; color: var(--sub); }
+  .note { background: var(--accent-soft); border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.95rem; }
+  .list { list-style: none; padding: 0 !important; }
+  .list li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: none; }
+  .list time { display: block; font-size: 0.85rem; color: var(--sub); }
+  article { word-break: break-word; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kana">院長の旧ブログ</p>
+    <p style="margin:0;font-size:1.4rem;font-weight:700;letter-spacing:0.06em;">T's Gathering café</p>
+    <p class="place"><a class="home" href="../">脳と心の石原クリニック</a></p>
+  </div>
+</header>
+<nav><div class="wrap"><p class="toc-home" style="margin:0"><a href="./">‹ 記事の一覧へ</a></p></div></nav>
+<main class="wrap">
+<section><article>
+<h1 style="font-size:1.35rem;color:var(--accent);margin:0 0 0.3rem;">新型コロナウイルス感染症と認知症の人とのかかわり</h1>
+<p class="meta">2020年3月30日</p>
+<p class="note">院長の旧ブログ「T's Gathering café」に2020年3月30日に書いた記事を、こちらに移しました。内容は書いた当時のものです。</p>
+<p>新型コロナウイルス感染症と認知症の人とのかかわりについて<br>This is a plain text about new coronavirus infections and how they relate to people with dementia. Please let me know if there are any additions or changes that need to be made.<br>English version is below.</p>
+
+<p>中国武漢市付近で新型コロナウイルス（SARSコロナウイルス-2）が2019年に初めて確認されました。その後、世界各国で爆発的な流行が起こり、日本も含まれています。<br>このウイルスは多くの人は無症状や軽症ながら、人から人への感染は起こしてしまうという厄介なもので、特に高齢者で致死率が高いと言われています。地域で感染症が流行している場合の注意点を簡単に列記しておきます。</p>
+
+<p>まず、共通する事柄として自分自身が感染しないように気を付けましょう。<br>①顔を触らないようにしましょう。主に感染者の咳や唾液の接触により広がりますので、マスクをして自分の顔を触れないようにするのも有効です。<br>②ハッピーバースデイを2回歌える時間をかけて手を洗いましょう。そうすると30秒程度かかるのですが、手についている病原ウイルス数は大きく減少すると言われています。洗い残しのないように隅々までこすりましょう。アルコールによる手指消毒も有効です。<br>③会話をしながら飲食をすることは、とても感染しやすい環境に身を置くことになります。特に地域で感染者がいる時、感染者がいる地域から来たあるいは、感染者がいる地域の人と接触した人は、無症状であっても感染している可能性があり、会食を避けたほうが無難です。</p>
+
+<p>次に、相手にうつさないような行動が求められます。<br>①自分の飛沫が相手に届かないように、手を伸ばして届かない程度に相手との間合いを保ちましょう。<br>②人と集まって話をするのを避けましょう。やむを得ないときには換気をしましょう。また飛沫を浴びせないようにするには、自分がマスクをしましょう。<br>③食事を他人に提供するときは静かにしましょう。調理の際もしゃべらないことが重要です。<br>④複数の利用者に関わる場合は、一つの行動がおわったら手洗いまたは消毒をしましょう。たとえ触らなくとも、自分の手に相手の飛沫が飛んでいる可能性もあります。<br>⑤今まで以上にコミュニケーションに工夫を加えましょう。認知症の場合、言語コミュニケーションの機能低下が起こりやすいです。触れることは非常に重要なコミュニケーションになっています。接触の代わりに電話を掛けたり、見かけたら大きなジェスチャーを用いるなどの非言語的なコミュニケーションを密にすることが、本人の不安を軽減するために重要です。</p>
+
+<p>このウイルスに関わらず、認知症高齢者においては感染症がきっかけで、生活機能が低下して、自宅での生活ができなくなることが多くあります。かかわる私たちが感染していてもうつさないような行動を日々行うことが求められています。<br>当院でも感染対策をできる限り行っています。</p>
+
+<p>A new type of coronavirus (SARS coronavirus-2) was first identified in 2019 near the city of Wuhan, China. Since then, there has been an explosion of epidemics around the world, including Japan.<br>While many people are asymptomatic or have minor illnesses, this virus is a nasty, human-to-human infection that is said to have a high fatality rate, especially in the elderly. Here&#8217;s a quick list of what to look out for when an infectious disease is prevalent in your area.</p>
+
+<p>First, be careful not to infect yourself as a common thing.<br>(1) Try not to touch your face. It is mainly spread by contact with the cough or saliva of an infected person, so wearing a mask to avoid touching your own face is a good idea.<br>(2) Take the time to sing Happy Birthday twice and wash your hands. Doing so, which takes about 30 seconds, is said to greatly reduce the number of pathogenic viruses on your hands. Scrub every inch of it to make sure it doesn&#8217;t leave a residue. Hand disinfection with alcohol is also effective.<br>(3) Eating and drinking while having a conversation will put you in a very infectious environment. Especially when there is an infected person in the area, a person coming from an infected area or coming into contact with a person in an infected area may be infected, even if they are asymptomatic, and it is advisable to avoid eating together.</p>
+
+<p>Next, you are expected to behave in such a way that you do not pass the virus on to others.<br>(1) To prevent your splash from reaching the opponent, reach out your hand and keep your distance from the opponent.<br>(2) Avoid getting together with people and talking to them. Ventilate when unavoidable. To avoid being exposed to droplets again, put a mask on yourself.<br>(3) Be quiet when serving food to others. It&#8217;s also important not to talk when cooking.<br>(4) If you are involved with multiple users, wash or disinfect your hands after you have finished one action. Even if you don&#8217;t touch them, there&#8217;s a chance that they&#8217;re splashing on your hands.<br>(5) Be more creative in your communication than ever before. In the case of dementia, a decline in the functioning of verbal communication is likely to occur. Touch has become a very important form of communication. Close nonverbal communication, such as making phone calls instead of contact or using loud gestures when seen, is important to reduce the person&#8217;s anxiety.</p>
+
+<p>Regardless of this virus, in elderly people with dementia, infections often lead to a decline in life function and the inability to live at home. We are required to act daily to avoid getting infected even if we are involved in the disease.<br>We do everything we can to prevent infection.</p>
+</article>
+<p class="back"><a href="./">‹ 記事の一覧へ</a></p></section>
+</main>
+<footer style="text-align:center;font-size:0.85rem;color:var(--sub);padding:1.5rem 0 2.5rem;">
+  <p>脳と心の石原クリニック　仙台市青葉区葉山町8-1</p>
+</footer>
+</body>
+</html>
