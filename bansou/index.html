@@ -21,7 +21,7 @@
   "isPartOf": { "@id": "https://ishiharabrain-cmd.github.io/clinic-website/#website" },
   "about": { "@id": "https://ishiharabrain-cmd.github.io/clinic-website/#clinic" },
   "author": { "@id": "https://ishiharabrain-cmd.github.io/clinic-website/doctor/#person" },
-  "lastReviewed": "2026-12-16",
+  "lastReviewed": "2026-12-17",
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -90,6 +90,15 @@
     display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
     border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
   }
+  .kire { word-break: keep-all; overflow-wrap: anywhere; }
+  .booklet p, .booklet-cite li { word-break: auto-phrase; }
+  .booklet .button { white-space: nowrap; }
+  .booklet { display: flex; gap: 1.4rem; align-items: flex-start; }
+  .booklet .cover { flex: 0 0 170px; }
+  .booklet img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  .booklet .button { margin-right: 0.4rem; }
+  .button.main { background: var(--accent); color: #fff; }
+  @media (max-width: 560px) { .booklet { flex-direction: column; } .booklet .cover { flex: none; width: 170px; } }
   .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
   .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
   .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -129,6 +138,7 @@
       <li><a href="#listen">何を聴くか</a></li>
       <li><a href="#connect">地域につなぐ</a></li>
       <li><a href="#long">長く続く伴奏</a></li>
+      <li><a href="#booklet">冊子のダウンロード</a></li>
       <li><a href="#clinic">当院では</a></li>
     </ul>
   </div>
@@ -176,6 +186,27 @@
     <h2>長く続く伴奏</h2>
     <p>認知症とともに生きる時間は長く、伴奏は10年単位になることもあります。その間に、支える人も入れ替わっていきます。</p>
     <p>ご本人が自分の希望を伝えにくくなっても支えが途切れないよう、その方が大切にしていることを、バトンのように次の人へ引き継いでいくことを大切にしています。</p>
+  </section>
+
+  <section id="booklet">
+    <h2 class="kire">冊子<wbr>「認知症の<wbr>診断後支援」</h2>
+    <div class="booklet">
+      <a class="cover" href="shindango-shien.pdf"><img src="shindango-shien-cover.jpg" width="480" height="679" alt="冊子「認知症の診断後支援　診断は入口。その先を、伴奏する」の表紙"></a>
+      <div>
+        <p>診断を受けたあとの暮らしについて、院長が自分の言葉でまとめた冊子です。ご本人とご家族、ケアマネジャーや地域包括支援センターの方が、一緒に読んで話し合えるようにつくりました。「続けたいこと」を書きこむシートもついています。</p>
+        <p>どなたでも無料でダウンロードできます。印刷して、まわりの方にお配りいただいてもかまいません。</p>
+        <a class="button main" href="shindango-shien.pdf" download="認知症の診断後支援_第1.0版_脳と心の石原クリニック.pdf">冊子をダウンロード</a>
+        <a class="button" href="shindango-shien.pdf">画面で読む</a>
+        <p class="small">第1.0版（2026年12月17日）・PDF・A4サイズ・8ページ・約7MB</p>
+        <p class="small">内容は少しずつ見直し、版番号を上げています。このページには、いつも最新版を置いています。印刷の前に、版番号をお確かめください。</p>
+      </div>
+    </div>
+    <h3>一部を使われるとき</h3>
+    <p>文章や図の一部を使われるときは、次のように出典をお書きください。</p>
+    <ul class="booklet-cite">
+      <li>文章：石原哲郎『認知症の診断後支援　診断は入口。その先を、伴奏する』脳と心の石原クリニック、第1.0版、2026年12月、○ページ</li>
+      <li>図・イラスト：石原哲郎 作成（『認知症の診断後支援』脳と心の石原クリニック、第1.0版、2026年12月、○ページより）</li>
+    </ul>
   </section>
 
   <section id="clinic">
