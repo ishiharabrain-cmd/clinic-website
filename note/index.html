@@ -147,6 +147,12 @@
   nav.ribbon .filters button { flex: none; font-size: 0.9rem; padding: 0.2rem 0.85rem; }
   @media (max-width: 560px) { nav.ribbon .filters { flex-basis: 100%; } nav.ribbon .filters button { font-size: 0.8rem; padding: 0.15rem 0.5rem; } nav.ribbon .filters { gap: 0.25rem; } nav.ribbon .filters button { padding: 0.15rem 0.45rem; } }
   [id] { scroll-margin-top: 7rem; }
+
+  /* 一番上に置く「伴奏」の考え方 */
+  .concept { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 1.6rem 0 1.5rem; }
+  .concept h2 { font-size: 1.45rem; margin: 0 0 0.6rem; line-height: 1.5; word-break: auto-phrase; }
+  .concept .button { background: var(--card); margin-right: 0.4rem; }
+  .concept .button.main { background: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
@@ -172,6 +178,16 @@
     </div>
   </div>
 </nav>
+
+<div class="concept" id="bansou">
+  <div class="wrap">
+    <h2>診断は入口。その先を、伴奏する</h2>
+    <p>診断のあとに、暮らしの困りごとを相談できる場所や、地域とのつながりがないまま過ごす時期があります。これを「空白の期間」といいます。</p>
+    <p>ご本人の声を聴き、これからも続けたい暮らしを支える。当院はその支え方を、音楽の<strong>「伴奏」</strong>にたとえています。</p>
+    <a class="button main" href="../bansou/">「伴奏」としての診断後支援とは</a>
+    <a class="button" href="../bansou/yomu/">冊子を画面で読む</a>
+  </div>
+</div>
 
 <nav id="toc" aria-label="時期から探す">
   <div class="wrap">
