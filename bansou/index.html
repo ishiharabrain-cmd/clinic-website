@@ -32,98 +32,56 @@
 }
 </script>
 <style>
-  :root {
-    --ink: #2b2b2b;
-    --sub: #5a5a5a;
-    --bg: #fbf8f3;
-    --card: #ffffff;
-    --accent: #3d6b5a;
-    --accent-soft: #e6efe9;
-    --warn: #8a5a12;
-    --warn-soft: #fbf1df;
-    --line: #e4ddd2;
-  }
-  * { box-sizing: border-box; }
-  html { font-size: 112.5%; }
-  body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--bg);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.9;
-    letter-spacing: 0.02em;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
-  header { background: var(--accent); color: #fff; padding: 2.5rem 0 2.25rem; }
-  header .kana { font-size: 0.8rem; opacity: 0.85; margin: 0; }
-  header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
-  header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
-  header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
-  nav { background: var(--card); border-bottom: 1px solid var(--line); }
-  nav ul { list-style: none; margin: 0; padding: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.9rem; }
-  nav a { text-decoration: none; }
-  main { padding: 2rem 0 3rem; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
-  h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
-  h3 { font-size: 1.05rem; margin: 1.3rem 0 0.3rem; }
-  p { margin: 0 0 0.9rem; }
-  p:last-child { margin-bottom: 0; }
-  .lead { font-size: 1.1rem; }
-  .tel {
-    display: inline-block; margin: 0.4rem 0 0.8rem;
-    font-size: 1.6rem; font-weight: 700; text-decoration: none;
-    background: var(--accent-soft); padding: 0.5rem 1.1rem; border-radius: 10px;
-  }
-  dl { margin: 0; }
-  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
-  dl div:first-child { border-top: none; }
-  dt { font-weight: 700; color: var(--sub); }
-  dd { margin: 0; }
-  section ul:not(.news-list) { margin: 0 0 0.9rem; padding-left: 1.3em; }
-  section ul:not(.news-list) li { margin-bottom: 0.3rem; }
-  .news-list { list-style: none; margin: 0; padding: 0; }
-  .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-  .news-list li:first-child { border-top: none; }
-  .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
-  .button {
-    display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
-    border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
-  }
-  .kire { word-break: keep-all; overflow-wrap: anywhere; }
-  .booklet p, .booklet-cite li { word-break: auto-phrase; }
-  .booklet .button { white-space: nowrap; }
-  .booklet { display: flex; gap: 1.4rem; align-items: flex-start; }
-  .booklet .cover { flex: 0 0 170px; }
-  .booklet img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
-  .booklet .button { margin-right: 0.4rem; }
-  .button.main { background: var(--accent); color: #fff; }
-  @media (max-width: 560px) { .booklet { flex-direction: column; } .booklet .cover { flex: none; width: 170px; } }
-  .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
-  .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  footer { text-align: center; font-size: 0.85rem; color: var(--sub); padding: 0 0 2.5rem; }
-  @media (max-width: 560px) {
-    header h1 { font-size: 1.55rem; }
-    dl div { grid-template-columns: 1fr; gap: 0.1rem; }
-    section { padding: 1.3rem 1.1rem; }
-  }
-
-  /* 上のリボン（メニュー）を、どこまで下に読んでも画面の上に残す */
-  nav { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-  [id] { scroll-margin-top: 4.5rem; }
-  @media (max-width: 760px) {
-    nav ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 1.2rem; }
-    nav ul::-webkit-scrollbar { display: none; }
-    [id] { scroll-margin-top: 3.5rem; }
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#3d6b5a;--l:#e9f2ee;--y:#faf3e3;--t:#2b2b28;--o:#b8560f;--v:#6b4a94;--b:#3f6072}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:6rem}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--t);font-size:1.0625rem;line-height:1.9;background:#f3f1ec;line-break:strict;overflow-wrap:anywhere}
+a{color:var(--g)}img{max-width:100%;height:auto;display:block}
+main{max-width:860px;margin:0 auto;padding:1rem}
+.p{background:#fff;border-radius:14px;padding:2rem 2.2rem 1.2rem;margin-bottom:1.2rem}
+.p>*+*{margin-top:1.3rem}
+h1,h2,h3,.m{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;line-height:1.45;word-break:auto-phrase}
+.bt{font-size:2rem;color:var(--g)}.bt small{display:block;font-size:1.2rem;color:var(--o);margin-top:.2rem}
+h2{font-size:1.5rem;color:var(--g);padding-bottom:.35rem;border-bottom:3px solid var(--g)}.p h2:not(:first-child){margin-top:2.2rem}
+h3{font-size:1.15rem;color:var(--o);margin:1.3rem 0 .3rem}h3:first-child{margin-top:0}
+p+p{margin-top:.8rem}
+.hd{display:grid;grid-template-columns:130px 1fr;gap:1.6rem;align-items:center}.hd img,.ph{border-radius:50%;width:130px;height:130px;object-fit:cover}
+.who{line-height:1.6;margin-top:.6rem}.who b{font-size:1.3rem;display:inline-block}
+.im{margin:.6rem auto 1rem;width:100%;max-width:400px}.p>.im{max-width:620px;margin-top:1rem}
+.fig{border:1px solid #cfdad5;border-radius:14px;padding:1.1rem 1.2rem}.fig .t{font-size:1.2rem;font-weight:700;color:var(--g);margin-bottom:.4rem}
+svg.pc{display:block;width:100%;height:auto;margin:.6rem 0}svg text{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;fill:#2b2b28}.tb{font-weight:700}
+.sp{display:none}.card{border:2px solid;border-radius:14px;padding:1rem;background:#fff}.ci{width:100%;max-width:210px;margin:0 auto .4rem;mix-blend-mode:multiply}.card ul{padding-left:1.3em}.cn{display:block;font-size:1.25rem}.when{font-size:.9rem;font-weight:700}.mark{text-align:center;font-weight:700;margin:.5rem 0}.mark:before,.mark:after{content:"↓";margin:0 .6em;color:#8a9a94}.sum{font-weight:700;color:var(--g);text-align:center;margin-top:1rem;word-break:auto-phrase}
+.src{font-size:.85rem;color:#595959;line-height:1.7;margin-top:.6rem}
+.key{background:var(--y);border-radius:14px;padding:1.1rem;text-align:center;font-weight:700;word-break:auto-phrase}
+.pro,.box{background:var(--l);border-radius:14px;padding:1.1rem 1.3rem}.pro b.h{display:block;color:var(--g);font-size:1.1rem}.box{background:var(--y)}
+.two{display:grid;grid-template-columns:1fr 290px;gap:1.4rem;align-items:center}
+table{width:100%;border-collapse:separate;border-spacing:4px;margin-top:1rem;font-size:1rem;line-height:1.75}td,th{padding:.8rem;vertical-align:top;text-align:left;border-radius:8px;background:#f7f7f4}.nb{white-space:nowrap;display:inline-block}.f .ckk{color:inherit;font-size:1rem;margin-right:1em}ol.r+p{margin-top:.8rem}.fig .sp{margin-top:.9rem}th{background:none;padding:.2rem .8rem}td:first-child{color:#fff;width:22%}td b.n{display:block;font-size:1.15rem}.kb{background:var(--b)}.ko{background:var(--o)}.kv{background:var(--v)}td.pr{background:var(--l)}
+ol.r{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}ol.r li{background:var(--l);border-radius:10px;padding:.8rem;font-weight:700;display:grid;grid-template-columns:1.5rem 1fr;line-height:1.65;word-break:auto-phrase}ol.r i{font-style:normal;color:var(--o);font-size:1.3rem}ol.r br{display:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.f{border:1px solid #8a9a94;border-radius:12px;padding:.9rem 1.1rem}.f>b{display:block;color:var(--g)}.f span{color:#595959;font-size:.92rem}.ln{display:block;border-bottom:1px solid #999;height:1.6rem;margin-bottom:.5rem}.telno{font-size:1.35rem;font-weight:700;white-space:nowrap}
+.telno+span{display:inline-block}.dates{display:none}.note{background:var(--y);border-radius:10px;padding:.7rem 1rem}
+.ct{border:1px solid var(--g);border-radius:14px;padding:1.3rem;display:grid;grid-template-columns:130px 1fr;gap:1.4rem}.ct b.n{font-size:1.3rem}.ct div div{margin-top:.8rem}
+.no{text-align:right;font-size:.8rem;color:#666}
+@media(max-width:760px){nav ul{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}html{scroll-padding-top:4rem}}
+@media(max-width:640px){header h1{font-size:1.55rem}.dl{grid-template-columns:1fr}.dl .cover{width:130px}.f .ckk{white-space:normal;display:block;margin:0}.f .ck br{display:none}.g2>*,.two>*,.ct>*{min-width:0}main{padding:.6rem}.p{padding:1.3rem 1.1rem .8rem}.bt{font-size:1.6rem}.bt small{font-size:1.05rem}h2{font-size:1.3rem}.hd{grid-template-columns:84px 1fr;gap:1rem}.hd img{width:84px;height:84px}.who{font-size:.92rem}
+.two,.g2,ol.r,.ct{grid-template-columns:1fr}.ct .ph{margin:0 auto}svg.pc{display:none}.sp{display:block}.card+.card{margin-top:.8rem}.fig{padding:1rem .9rem}.step{display:grid;grid-template-columns:110px 1fr;gap:.8rem;align-items:center}.step .ci{margin:0}.step .cn{font-size:1.1rem;word-break:auto-phrase}.step p{line-height:1.65}
+table,tbody,tr,td{display:block}table{border-spacing:0}tr:first-child{display:none}tr{margin-bottom:1.1rem;border-radius:12px;overflow:hidden}td{border-radius:0}td:first-child{width:auto}td:nth-child(2):before,td:nth-child(3):before{display:block;font-weight:700;color:var(--g);font-size:.92rem}td:nth-child(2):before{content:"ご本人・ご家族"}td:nth-child(3):before{content:"相談を受ける方（地域包括支援センター、病院の相談員など）"}}
+@media print{nav{display:none}}
+header{background:var(--g);color:#fff;padding:2.2rem 0 2rem}.wrap{max-width:860px;margin:0 auto;padding:0 1.25rem}
+header h1{font-size:2rem;letter-spacing:.04em}header .tag{font-size:1.15rem;line-height:1.7}header .place{margin-top:.4rem;font-size:.9rem;opacity:.9}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e4ddd2;box-shadow:0 2px 6px rgba(0,0,0,.06)}nav ul{list-style:none;padding:.6rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;font-size:.92rem}nav a{text-decoration:none}
+.dl{display:grid;grid-template-columns:130px 1fr;gap:1.4rem;align-items:center;padding-bottom:1.6rem}.dl .cover img{border:1px solid #e4ddd2;border-radius:6px;width:130px}.dl>*{margin-top:0}
+.button{display:inline-block;margin:.8rem .4rem 0 0;padding:.55rem 1.2rem;border:2px solid var(--g);border-radius:999px;text-decoration:none;font-weight:700}.button.main{background:var(--g);color:#fff}
+.small{font-size:.88rem;color:#595959;line-height:1.75}.after ul{padding-left:1.3em}
+footer{text-align:center;font-size:.88rem;color:#595959;padding:0 1rem 2.5rem}
+@media(max-width:640px){header h1{font-size:1.55rem}.dl{grid-template-columns:1fr}.p.dl{padding-bottom:1.3rem}.dl .cover{display:none}}
+@media(max-width:760px){nav ul{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}html{scroll-padding-top:4rem}}
+a[href^="tel:"]{white-space:nowrap}.p.dl .small{margin-top:.8rem}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <p class="kana">ばんそう</p>
     <h1>「伴奏」としての診断後支援</h1>
     <p class="tag">ご本人の声を聴き、<br>これからも続けたい暮らしを支えます</p>
     <p class="place">脳と心の石原クリニック</p>
@@ -134,95 +92,161 @@
   <div class="wrap">
     <ul>
       <li><a href="../">クリニックのトップへ</a></li>
-      <li><a href="#booklet">冊子のダウンロード</a></li>
-      <li><a href="#why">なぜ「伴奏」か</a></li>
-      <li><a href="#listen">何を聴くか</a></li>
-      <li><a href="#connect">地域につなぐ</a></li>
-      <li><a href="#long">長く続く伴奏</a></li>
-      <li><a href="#clinic">当院では</a></li>
+      <li><a href="#booklet">印刷用の冊子</a></li>
+      <li><a href="#gap">空白の期間</a></li>
+      <li><a href="#why">「伴奏」とは</a></li>
+      <li><a href="#connect">つながり</a></li>
+      <li><a href="#machi">町から学ぶ</a></li>
+      <li><a href="#sheet">続けたいことシート</a></li>
+      <li><a href="#soudan">相談先</a></li>
+      <li><a href="../note/">時期から記事を探す</a></li>
     </ul>
   </div>
 </nav>
 
-<main class="wrap">
+<main>
 
-  <section id="booklet">
-    <h2 class="kire">冊子<wbr>「認知症の<wbr>診断後支援」</h2>
-    <div class="booklet">
-      <a class="cover" href="yomu/"><img src="shindango-shien-cover.jpg" width="480" height="679" alt="冊子「認知症の診断後支援　診断は入口。その先を、伴奏する」の表紙"></a>
-      <div>
-        <p>診断を受けたあとの暮らしについて、院長が自分の言葉でまとめた冊子です。ご本人とご家族、ケアマネジャーや地域包括支援センターの方が、一緒に読んで話し合えるようにつくりました。「続けたいこと」を書きこむシートもついています。</p>
-        <p>どなたでも無料でダウンロードできます。印刷して、まわりの方にお配りいただいてもかまいません。</p>
-        <a class="button main" href="shindango-shien.pdf" download="認知症の診断後支援_第1.0版_脳と心の石原クリニック.pdf">冊子をダウンロード（印刷用）</a>
-        <a class="button" href="yomu/">画面で読む</a>
-        <p class="small">第1.0版（2026年12月17日）<br>印刷用：PDF・A4サイズ・8ページ・<span style="white-space:nowrap">約7MB</span><br>画面で読む：スマートフォンでも読みやすい、軽いページです</p>
-        <p class="small">内容は少しずつ見直し、版番号を上げています。このページには、いつも最新版を置いています。印刷の前に、版番号をお確かめください。</p>
-      </div>
-    </div>
-    <p class="small">一部を使われるときは、<a href="#cite">引用の書き方</a>をご覧ください。</p>
-  </section>
+<section class="p dl" id="booklet">
+  <a class="cover" href="shindango-shien.pdf"><img src="shindango-shien-cover.jpg" width="480" height="679" alt="冊子「認知症の診断後支援」の表紙"></a>
+  <div>
+    <p>このページの内容は、A4サイズ・8ページの冊子になっています。どなたでも無料でダウンロードできます。印刷して、まわりの方にお配りいただいてもかまいません。</p>
+    <a class="button main" href="shindango-shien.pdf" download="認知症の診断後支援_第1.0版_脳と心の石原クリニック.pdf">冊子をダウンロード（印刷用）</a>
+    <p class="small">第1.0版（2026年12月17日）・PDF・<span class="nb">約7MB</span><br>内容は少しずつ見直し、版番号を上げています。ここには、いつも最新版を置いています。一部を使われるときは、<a href="#cite">引用の書き方</a>をご覧ください。</p>
+  </div>
+</section>
 
-  <section id="gap">
-    <h2>診断のあとの「空白の期間」</h2>
-    <p>認知症や軽度認知障害（MCI：認知症の手前の段階）と診断されても、早い段階では介護保険のサービスを使うほどではなく、暮らしの困りごとを相談できる場所や、地域とのつながりがないまま過ごす時期があります。これを「空白の期間」といいます。</p>
-    <p>診断後支援（診断を受けたあとの暮らしの支え）は、診断の結果を説明して、制度やサービスの一覧を渡せば終わり、というものではありません。ご本人が「これからどう生きたいか」を考え、大切にしてきた暮らしを続けられるように支えることです。</p>
-  </section>
+<section class="p">
+<div class="hd"><img src="img/photo.webp" width="320" height="320" alt="石原哲郎"><div><p class="bt m">認知症の診断後支援<small>診断は入口。その先を、伴奏する</small></p><div class="who">脳と心の石原クリニック 院長<br>日本認知症学会認定 <span class="nb">認知症専門医</span>　<b>石原 哲郎</b></div></div></div>
+<p>診断を受けた日、診察室の椅子から立ち上がるご本人とご家族の背中を、私は25年間見てきました。診断は、医療にとってはひとつの到達点です。けれどご本人にとっては、入口です。この冊子は、その先の暮らしを、ご本人とご家族、そしてケアマネジャーや地域包括支援センターの皆さんが、同じ言葉で話し合えるようにつくりました。</p>
+<h2 id="gap">「空白の期間」は、ひとつではありません</h2>
+<div class="c2"><p>空白の期間には、診断の前と、診断の後があります。早い時期に診断がつくようになって、軽い段階で診断を受ける方が増えました。おかげで、前の空白は縮まってきました。</p><p>その代わりに広がったのが、後の空白です。介護保険にはまだ早い。合うサービスも少ない。誰からも連絡がない。そういう時期が、結果としてできてしまうのです。</p></div>
+<div class="fig"><div class="t m">図1　ご本人が出会う「空白の期間」</div>
+<p>ご本人は、気を張って頑張っています。でも、その苦労はまわりから見えにくく、ひとりで抱えてしまうことがあります。ご家族がこの時期を知っていることが、支えになります。</p>
+<svg class="pc" role="img" aria-label="図1　ご本人が出会う空白の期間" viewBox="0 4 1000 594" width="100%">
+<g><image x="80" y="4" width="190" height="190" href="img/cal.webp"/><image x="272" y="4" width="200" height="190" href="img/doc.webp"/><image x="490" y="14" width="220" height="180" href="img/tea.webp"/><image x="745" y="4" width="220" height="190" href="img/cnt.webp"/></g>
+<line x1="30" y1="206" x2="965" y2="206" stroke="#8a9a94" stroke-width="5"/><path d="M965 194 l22 12 l-22 12z" fill="#8a9a94"/>
+<g text-anchor="middle" font-size="22"><circle cx="60" cy="206" r="10" fill="#3f6072"/><circle cx="365" cy="206" r="10" fill="#b8560f"/><circle cx="700" cy="206" r="10" fill="#6b4a94"/>
+<text x="75" y="240" class="tb">気づき</text><text x="365" y="240" class="tb">受診・診断</text><text x="700" y="240" class="tb">介護保険が使える</text></g>
+<rect x="20" y="258" width="330" height="244" rx="14" fill="#e6eef2" stroke="#3f6072" stroke-width="3"/>
+<rect x="364" y="258" width="346" height="244" rx="14" fill="#fdeedd" stroke="#b8560f" stroke-width="3"/>
+<rect x="672" y="258" width="312" height="244" rx="14" fill="#ebe2f5" stroke="#6b4a94" stroke-width="3"/>
+<rect x="364" y="258" width="346" height="244" rx="14" fill="none" stroke="#b8560f" stroke-width="3"/>
+<g text-anchor="middle"><text x="185" y="294" font-size="27" class="tb" style="fill:#3f6072">空白①</text><text x="185" y="326" font-size="21">気づきから、診断まで</text>
+<text x="518" y="294" font-size="27" class="tb" style="fill:#b8560f">空白②-1</text><text x="518" y="326" font-size="21">介護保険が、まだ使えない</text>
+<text x="847" y="294" font-size="27" class="tb" style="fill:#6b4a94">空白②-2</text><text x="847" y="326" font-size="21">使えるのに、つながらない</text></g>
+<g font-size="21"><text x="38" y="366" class="tb" style="fill:#3f6072">支えになるもの</text><text x="38" y="396">・相談の入口を知ること</text><text x="38" y="427">・かかりつけ医、地域包括支援</text><text x="59" y="453">センター</text><text x="38" y="486">・迷う気持ちを受けとめる人</text>
+<text x="382" y="366" class="tb" style="fill:#b8560f">支えになるもの</text><text x="382" y="396">・地域の人、場、活動</text><text x="382" y="427">・本人同士の集まり、カフェ</text><text x="382" y="458">・職場の配慮</text>
+<text x="718" y="366" class="tb" style="fill:#6b4a94">支えになるもの</text><text x="718" y="396">・情報が届くこと</text><text x="718" y="427">・窓口や制度の案内</text><text x="718" y="458">・変わったら、つなぎ直す</text></g>
+<path d="M20 512 v14 h330 v-14" fill="none" stroke="#3f6072" stroke-width="3"/><path d="M364 512 v14 h620 v-14" fill="none" stroke="#b8560f" stroke-width="3"/>
+<text x="185" y="556" font-size="23" text-anchor="middle" class="tb" style="fill:#3f6072">診断前の空白</text>
+<text x="674" y="556" font-size="23" text-anchor="middle" class="tb" style="fill:#b8560f">診断後の空白</text>
+<text x="500" y="591" font-size="24" text-anchor="middle" class="tb" style="fill:#2f6b5e">空白のあいだにも、つながれる人や場はあります</text>
+</svg><div class="sp"><div class="card" style="border-color:#3f6072;background:#e6eef2"><div class="when" style="color:#3f6072">診断前の空白</div><img class="ci" src="img/cal.webp" width="640" height="631" alt="" loading="lazy"><b class="cn" style="color:#3f6072">空白①</b><p>気づきから、診断まで</p><b style="color:#3f6072">支えになるもの</b><ul><li>相談の入口を知ること</li><li>かかりつけ医、地域包括支援センター</li><li>迷う気持ちを受けとめる人</li></ul></div><img class="ci" src="img/doc.webp" width="640" height="581" alt="" loading="lazy"><div class="mark">受診・診断</div><div class="card" style="border-color:#b8560f;background:#fdeedd"><div class="when" style="color:#b8560f">診断後の空白</div><img class="ci" src="img/tea.webp" width="640" height="484" alt="" loading="lazy"><b class="cn" style="color:#b8560f">空白②-1</b><p>介護保険が、まだ使えない</p><b style="color:#b8560f">支えになるもの</b><ul><li>地域の人、場、活動</li><li>本人同士の集まり、カフェ</li><li>職場の配慮</li></ul></div><div class="mark">介護保険が使える</div><div class="card" style="border-color:#6b4a94;background:#ebe2f5"><div class="when" style="color:#6b4a94">診断後の空白</div><img class="ci" src="img/cnt.webp" width="640" height="526" alt="" loading="lazy"><b class="cn" style="color:#6b4a94">空白②-2</b><p>使えるのに、つながらない</p><b style="color:#6b4a94">支えになるもの</b><ul><li>情報が届くこと</li><li>窓口や制度の案内</li><li>変わったら、つなぎ直す</li></ul></div><p class="sum">空白のあいだにも、つながれる人や場はあります</p></div>
+<div class="src">図：石原哲郎 作成。「空白の期間」は、日本認知症本人ワーキンググループの藤田和子さんの言葉。考え方は、認知症介護研究・研修仙台センター『認知症の家族等介護者支援に関する調査研究事業 報告書』（2018年3月）、『認知症の人の家族等介護者への効果的な支援のあり方に関する研究事業 報告書』（2019年3月）を参考にした。</div></div>
+<div class="no">冊子の1ページ</div></section>
 
-  <section id="why">
-    <h2>「伴走」ではなく「伴奏」</h2>
-    <p>寄り添って支え続けることを、制度の言葉では「伴走型支援」といいます。院長は、実際の支援のイメージは、音楽の<strong>「伴奏」</strong>に近いと考えています。</p>
-    <p>伴奏をするときは、まず相手の音を聴きます。相手がどんな音を奏で、どんな速さで演奏し、どこで息をついでいるのかを聴きながら、主旋律を支えます。</p>
-    <p>診断後支援も同じです。支える側が「こちらに進むのが正しい」とゴールを決めるのではなく、ご本人の言葉や表情、暮らしの様子をていねいに受けとめ、何を大切にしているのかを理解します。そのうえで、必要な人や場所、制度、サービスにつなぎます。</p>
-    <p>診断を受けた直後は、先が見えず不安なものです。そのとき、支える側が急いで答えを出す必要はありません。答えがまだ見つからない中で、一緒に考える人がいること。それ自体が支えになると考えています。</p>
-  </section>
+<section class="p"><h2>空白の期間に、起きること</h2>
+<div class="c2"><h3>仕事や暮らしで</h3><p>病院に来るまでには、何かきっかけがあったはずです。これまでどおりの仕事ができなくなった。お客さんの顔を忘れてしまう。文章を読み取りにくい。予定を忘れてしまう。一つひとつ違うのですから、工夫も一つひとつ違います。</p><p>ところが、返ってくるのは「頑張ってください」や「なんで忘れるんですか」という言葉だけ、ということがあります。この「なぜ」が、ご本人をその場にいづらくさせます。</p>
+<h3>ご家族の中で</h3><p>ご家族は、どうしたら予防できるのか、治るのか、というところに気持ちが向きやすくなります。心配しすぎてしまうことも、サプリメントに頼りたくなることもあります。それだけ不安なのだと思います。</p><p>ほかの人と比べなくて大丈夫です。進み方も症状も、人によって違います。「自分はどう生きたいのか」に戻ってくること。それが、診断後支援の真ん中にあります。</p></div>
+<div><h2>それぞれの時期に、できること</h2>
+<table><colgroup><col><col><col></colgroup><tr><th></th><th><b>ご本人・ご家族</b></th><th><b>相談を受ける方</b><br><span>地域包括支援センター、<br>病院の相談員など</span></th></tr>
+<tr><td class="kb"><b class="n">空白①</b>気づきから診断まで</td><td>「何か気になる」の段階で、かかりつけ医や地域包括支援センターに話してみる。</td><td class="pr">受診を急がせる前に、迷っている気持ちを聞く。診断の後の相談先も、伝えておく。</td></tr>
+<tr><td class="ko"><b class="n">空白②-1</b>介護保険がまだ使えない</td><td>続けたいことを続ける。65歳以上なら、市町村の介護予防の活動に参加できます。認知症カフェは、介護保険がなくても行けます。</td><td class="pr">「使えるものがない」で終わらせない。認知症カフェやピアサポート（本人同士の支え合い）などを、一緒に探す。</td></tr>
+<tr><td class="kv"><b class="n">空白②-2</b>使えるのにつながらない</td><td>すぐに全部決めなくて大丈夫。何が使えるのかだけ、先に聞いておく。<span class="nb">40〜64歳</span>の方も、認知症と診断されていれば、介護保険を申請できます。</td><td class="pr">一度に全部を伝えない。断られても、ときどき声をかける。</td></tr></table></div>
+<div class="key">空白は、新しいサービスで埋めるものではありません。<br>ご本人が空白を意識せずに、これまでの暮らしを続けられること。</div>
+<div class="no">冊子の2ページ</div></section>
 
-  <section id="listen">
-    <h2>何を聴くか</h2>
-    <p>「何に困っていますか」と尋ねることも大切です。でも、それだけでは、ご本人が望んでいる暮らしは見えてきません。当院では、次のようなことをうかがいます。</p>
-    <ul>
-      <li>これからも続けたいことは、何ですか。</li>
-      <li>どんな時間を、大切にしていますか。</li>
-    </ul>
-    <p>仕事を続けたい、家族と過ごしたい、花に水をやりたい、音楽を聴きたい、楽器を演奏したい。大切なことは、人によってさまざまです。続けたいことがわかれば、そのために何が必要か（移動の手段、一緒に活動する仲間、予定を知らせるしくみ、まわりの理解など）を、具体的に考えることができます。</p>
-    <p>認知症の症状も、人によってちがいます。記憶のことが中心の方もいれば、言葉の理解、ものの見え方、段取りを立てて進める力などに困りごとが出る方もいます。「認知症の人にはこのサービス」と決めるのではなく、その方に合う工夫を一緒に考えます。</p>
-  </section>
+<section class="p"><h2 id="why">走る「伴走」より、奏でる「伴奏」</h2>
+<img class="im" src="img/so.webp" width="1100" height="871" alt="" loading="lazy">
+<div class="c2"><p>制度では「伴走型支援」と書きます。でも、私の中のイメージは、音楽の伴奏なのです。</p><p>「頑張れ」と言って、まっすぐの道を行くのではありません。バイオリンを弾いている人に、伴奏をつける。ジャズのセッションのように、相手の音に合わせて弾く。相手の邪魔をするのではなく、相手の音楽を豊かにする伴奏です。</p><p>伴奏は、その人の鳴らしている音を聞かないと、絶対にできません。どんな息づかいで、どうやって弾いているのか。とにかく聞くのです。</p><p>認知症も同じです。その人のことをどれだけ理解するか。今の状態をよく知るか。答えを急いで出すより、一緒に考える人がいることが、支えになります。</p></div>
+<h2 id="listen">「続けたいこと」から始める</h2>
+<div class="c2"><p>「何に困っていますか」も大切な質問です。けれど、それだけでは、その人の望む暮らしは見えてきません。</p><p>家族を大切にしているのか。花の水やりを大事にしているのか。音楽を聞くことなのか、弾くことなのか。それが分かると、「続けるには、どうしたらいいか」を考えられます。</p><img class="im" src="img/mi.webp" width="640" height="550" alt="" loading="lazy"></div>
+<div class="pro"><b class="h">いっしょに使う質問</b>「これからも続けたいことは何ですか」　「どんな時間を大切にしていますか」<br>続けたいことが分かったら、必要なものを考えます。行き帰りの手助け、一緒にする仲間、予定を知らせる工夫、周りの理解。</div>
+<div class="no">冊子の3ページ</div></section>
 
-  <section id="connect">
-    <h2>地域にある人・場・活動につなぐ</h2>
-    <p>支えは、新しいサービスだけではありません。地域には、認知症カフェ、サロン、運動のグループ、趣味の会、地域の行事など、すでにたくさんの人・場・活動があります。</p>
-    <ul>
-      <li><strong>選べるように</strong>：本人同士の集まりが合う方もいれば、認知症と名のつかない趣味や地域の活動のほうが参加しやすい方もいます。つなぐ先を一つに決めず、いくつかの中からご本人が選べるようにします。</li>
-      <li><strong>ゆるやかなつながり</strong>：いつもの集まりに来ないと「今日はどうしたのかな」と気にかけてくれる。家族や親友ほど近くなくても、「他人以上、友達未満」のような、ほどよい関係の人が一人、二人と増えることが、地域で暮らし続ける力になります。</li>
-      <li><strong>得意なことから</strong>：ご本人がもともと大切にし、得意としてきたことが、地域とのつながりのきっかけになることがあります。</li>
-    </ul>
-    <p>必要に応じて、地域包括支援センター（高齢者の暮らしの総合相談窓口）や、ケアマネジャー、訪問看護などとも連携します。</p>
-  </section>
+<section class="p"><h2 id="connect">「他人以上、友達未満」のつながり</h2>
+<div class="c2"><img class="im" src="img/po.webp" width="640" height="644" alt="" loading="lazy"><p>熱が出たとき、スポーツドリンクを持ってきてくれる人はいますか。講演でそう尋ねて、隣の人と話してもらうと、ものすごく盛り上がります。「そういう人を、今日ひとりでも作れるといいですね」とお伝えしています。</p><p>今必要なのは、組織や絆のような強いものではない気がするのです。他人以上、友達未満。いつもの集まりに姿が見えないと、「今日はどうしたのかな」と気にかけてくれる。そんな間柄です。</p><p>そんな人がいると、もの忘れが出てきたときに、「この人には打ち明けてもいい」と分かります。大勢でなくていいのです。知り合いがいることは、結構大事なことです。</p><p>近すぎないからこそ、「もう施設に入ったほうがいい」と決めつけずに、「家が好きな人だから、続けられるといいね」と言えることもあります。</p></div>
+<h2 id="long">10年つづく伴奏を、バトンのように</h2>
+<div class="c2"><p>伴奏は10年単位です。その間に、ご本人の暮らしは変わっていきます。暮らしが変わると、必要な支えが変わり、担当者も替わります。担当者の側の事情で替わることもあります。最初に伴奏していた人が、誰もいなくなることもあるのです。</p><p>そしてご本人は、自分の大切なことを、だんだん言葉にしにくくなっていきます。だから、その人の芯になるものを、バトンのように引き継いでいく。それが、その人を人として見るということだと思います。</p><img class="im" src="img/ba.webp" width="640" height="498" alt="" loading="lazy"><p>ご本人が望む暮らしに合った人が集まり、つながっていく。そうすると、その暮らしを続けやすくなり、必要な支援も受けやすくなります。</p></div>
+<div class="pro"><b class="h">暮らしが変わるときに、もう一度相談する</b>暮らしは、良いほうにも、そうでないほうにも変わります。周りは体調が心配で、毎日通える場所をすすめたい。でも、ご本人は、編み物やフラダンス、将棋、体操、おしゃべりがしたい。そんなときは急いで決めずに、それぞれの専門家を交えて相談することが重要です。<br>担当が替わるときは、<a href="#sheet">「続けたいこと」シート（7ページ）</a>も引き継いでください。</div>
+<div><h3>町のみんなの、三つのルール</h3><ol class="r num"><li><i>1</i><div>認知症を理由に、仲間から外さない</div></li><li><i>2</i><div>ご本人が<br>どうしたいかを確かめる</div></li><li><i>3</i><div>困ったら、地域包括支援センターに相談する</div></li></ol><p>草野球と同じで、細かい決まりは要りません。「ここだけは守ろうね」があれば、楽しく続けられます。</p></div>
+<div class="no">冊子の4ページ</div></section>
 
-  <section id="long">
-    <h2>長く続く伴奏</h2>
-    <p>認知症とともに生きる時間は長く、伴奏は10年単位になることもあります。その間に、支える人も入れ替わっていきます。</p>
-    <p>ご本人が自分の希望を伝えにくくなっても支えが途切れないよう、その方が大切にしていることを、バトンのように次の人へ引き継いでいくことを大切にしています。</p>
-  </section>
+<section class="p"><h2 id="machi">うまくいっている人は、もう町にいます</h2>
+<div class="c2"><p>困っている方の話は、窓口にたくさん集まります。けれど町には、認知症と診断されても、楽しそうに暮らしている方がいます。「今でもバイオリンをやっていますよ」と聞いたら、思いをはせてみてください。誰が練習に連れて行っているんだろう。周りの人は、どう接しているんだろう。</p><p>同じような条件の中で、うまくいっている人から学ぶ。これを「ポジティブ・デビアンス」といいます。畑作りがすごく上手で、野菜を配ってくださる方もいました。どんな得意技を持っているかは、聞いてみないと誰も知らないのです。</p></div>
+<div class="fig"><div class="t m">図2　うまくいっている人から学ぶ、五つのステップ</div>
+<svg class="pc" role="img" aria-label="図2　うまくいっている人から学ぶ、五つのステップ" viewBox="0 0 1000 830" width="171mm" style="margin:0 auto">
+<g fill="none" stroke="#9db8ae" stroke-width="7" stroke-linecap="round"><path d="M668 120 Q765 130 812 178"/><path d="M800 492 L800 518"/><path d="M528 700 L486 700"/><path d="M200 538 L200 512"/><path d="M188 190 Q235 130 318 120"/></g>
+<g fill="#9db8ae"><path d="M826 194 l-27 -9 l19 -19z"/><path d="M800 541 l-14 -24 h28z"/><path d="M468 700 l25 -14 v28z"/><path d="M200 488 l14 24 h-28z"/><path d="M340 118 l-24 15 l-2 -28z"/></g>
+<rect x="349" y="6" width="302" height="276" rx="16" fill="#fff" stroke="#b8560f" stroke-width="3"/><image x="395" y="14" width="220" height="158" href="img/map.webp"/>
+<circle cx="376" cy="33" r="19" fill="#b8560f"/><text x="376" y="41" font-size="22" text-anchor="middle" class="tb" style="fill:#fff">1</text>
+<text x="500" y="200" font-size="24" text-anchor="middle" class="tb" style="fill:#b8560f">決める</text>
+<text x="500" y="231" font-size="20.5" text-anchor="middle">どんな町で暮らしたいかを</text><text x="500" y="258" font-size="20.5" text-anchor="middle">みんなで話す</text><rect x="694" y="206" width="302" height="276" rx="16" fill="#fff" stroke="#2f6b5e" stroke-width="3"/><image x="740" y="214" width="220" height="158" href="img/farm.webp"/>
+<circle cx="721" cy="233" r="19" fill="#2f6b5e"/><text x="721" y="241" font-size="22" text-anchor="middle" class="tb" style="fill:#fff">2</text>
+<text x="845" y="400" font-size="24" text-anchor="middle" class="tb" style="fill:#2f6b5e">探す</text>
+<text x="845" y="431" font-size="20.5" text-anchor="middle">認知症があっても、楽しそうに</text><text x="845" y="458" font-size="20.5" text-anchor="middle">暮らしている人を探す</text><rect x="549" y="546" width="302" height="276" rx="16" fill="#fff" stroke="#3f6072" stroke-width="3"/><image x="595" y="554" width="220" height="158" href="img/eng.webp"/>
+<circle cx="576" cy="573" r="19" fill="#3f6072"/><text x="576" y="581" font-size="22" text-anchor="middle" class="tb" style="fill:#fff">3</text>
+<text x="700" y="740" font-size="24" text-anchor="middle" class="tb" style="fill:#3f6072">聴く</text>
+<text x="700" y="771" font-size="20.5" text-anchor="middle">誰と、どんな場と</text><text x="700" y="798" font-size="20.5" text-anchor="middle">つながっているのかを聴く</text><rect x="149" y="546" width="302" height="276" rx="16" fill="#fff" stroke="#7d6115" stroke-width="3"/><image x="195" y="554" width="220" height="158" href="img/tog.webp"/>
+<circle cx="176" cy="573" r="19" fill="#7d6115"/><text x="176" y="581" font-size="22" text-anchor="middle" class="tb" style="fill:#fff">4</text>
+<text x="300" y="740" font-size="24" text-anchor="middle" class="tb" style="fill:#7d6115">やってみる</text>
+<text x="300" y="771" font-size="20.5" text-anchor="middle">ほかの人も試せる</text><text x="300" y="798" font-size="20.5" text-anchor="middle">場をつくる</text><rect x="4" y="206" width="302" height="276" rx="16" fill="#fff" stroke="#6b4a94" stroke-width="3"/><image x="50" y="214" width="220" height="158" href="img/shr.webp"/>
+<circle cx="31" cy="233" r="19" fill="#6b4a94"/><text x="31" y="241" font-size="22" text-anchor="middle" class="tb" style="fill:#fff">5</text>
+<text x="155" y="400" font-size="24" text-anchor="middle" class="tb" style="fill:#6b4a94">確かめて、広げる</text>
+<text x="155" y="431" font-size="20.5" text-anchor="middle">続いているかを確かめ、</text><text x="155" y="458" font-size="20.5" text-anchor="middle">ほかの町にも伝える</text>
+<g text-anchor="middle"><text x="500" y="392" font-size="27" class="tb" style="fill:#2f6b5e">正解を配るのではなく、</text><text x="500" y="431" font-size="27" class="tb" style="fill:#2f6b5e">すでにある成功を</text><text x="500" y="470" font-size="27" class="tb" style="fill:#2f6b5e">見つけて広げる</text></g>
+</svg><div class="sp"><div class="card step" style="border-color:#b8560f"><img class="ci" src="img/map.webp" width="640" height="446" alt="" loading="lazy"><div><b class="cn" style="color:#b8560f">1　決める</b><p>どんな町で暮らしたいかをみんなで話す</p></div></div><div class="card step" style="border-color:#2f6b5e"><img class="ci" src="img/farm.webp" width="640" height="591" alt="" loading="lazy"><div><b class="cn" style="color:#2f6b5e">2　探す</b><p>認知症があっても、楽しそうに暮らしている人を探す</p></div></div><div class="card step" style="border-color:#3f6072"><img class="ci" src="img/eng.webp" width="640" height="587" alt="" loading="lazy"><div><b class="cn" style="color:#3f6072">3　聴く</b><p>誰と、どんな場とつながっているのかを聴く</p></div></div><div class="card step" style="border-color:#7d6115"><img class="ci" src="img/tog.webp" width="640" height="517" alt="" loading="lazy"><div><b class="cn" style="color:#7d6115">4　やってみる</b><p>ほかの人も試せる場をつくる</p></div></div><div class="card step" style="border-color:#6b4a94"><img class="ci" src="img/shr.webp" width="640" height="539" alt="" loading="lazy"><div><b class="cn" style="color:#6b4a94">5　確かめて、広げる</b><p>続いているかを確かめ、ほかの町にも伝える</p></div></div><p class="sum">正解を配るのではなく、すでにある成功を見つけて広げる</p></div>
+<div class="src">図：石原哲郎 作成。Positive Deviance Collaborative「PD Methodology（5 D’s）」をもとに作成。参考：Pascale R, Sternin J, Sternin M. The Power of Positive Deviance. Harvard Business Press; 2010.／石原哲郎『図解でわかる認知症の知識と制度・サービス』中央法規出版; 2023.</div></div>
+<div class="pro"><b class="h">押しつけない</b>よその町でうまくいった方法を、そのまま持ち込まない。「自分たちの町には何があるだろう」と、住む人と支える人が一緒に見つけていきます。</div>
+<div class="no">冊子の5ページ</div></section>
 
-  <section id="cite">
-    <h2 class="kire">冊子の一部を<wbr>使われるとき</h2>
-    <p>文章や図の一部を使われるときは、次のように出典をお書きください。</p>
-    <ul class="booklet-cite">
-      <li>文章：石原哲郎『認知症の診断後支援　診断は入口。その先を、伴奏する』脳と心の石原クリニック、第1.0版、2026年12月、○ページ</li>
-      <li>図・イラスト：石原哲郎 作成（『認知症の診断後支援』脳と心の石原クリニック、第1.0版、2026年12月、○ページより）</li>
-    </ul>
-  </section>
+<section class="p"><h2 id="houkatsu">地域包括支援センターは、町の保健室</h2>
+<div class="c2"><p>地域包括支援センターは、高齢の方の暮らしの相談窓口です。お住まいの地域ごとに担当が決まっています。「何か気になる」という段階で寄ってよい、学校の保健室のような場所だと思ってください。そこで全部を解決するのではなく、医療、制度、町の活動へと、つないでくれます。</p><p>認知症カフェが楽しみという方もいれば、「認知症」と名のつく場所に行きたくない方もいます。そんなときは、音楽、運動、畑、スマートフォンの教室など、好きなことの集まりで大丈夫です。いくつか教えてもらって、見学して、ご本人が選んでください。</p><p>一度つながったら終わり、でもありません。合わなくなったら、別の人や場所に、つなぎ直せばよいのです。</p></div>
+<div class="box"><div class="two"><div><h3>バイオリンを弾く人</h3><p>認知症カフェに、バイオリンを弾く方が来ていました。「ああ、この人はバイオリンをやる人なんだ。じゃあ、出てもらえばいいじゃない。僕が伴奏するから」。そうして演奏が始まりました。</p></div><img class="im" src="img/sc.webp" width="640" height="468" alt="" loading="lazy"></div>
+<p>そうして2年ほど。地域包括支援センターの方に勧められて、小学校の認知症サポーター養成講座でも弾くことになりました。聞いた子どもたちは思います。こんな素晴らしいことができる人なんだ。でも、ちょっと忘れちゃうんだね、と。</p><p>役割を与えるために、弾いてもらったのではありません。もともと大切にしてきたことを周りが知り、ご本人の気持ちを確かめながら、少しずつ町につないでいったのです。</p><p class="src">複数の方の経験をもとに、個人が特定されないよう再構成しています。</p></div>
+<div><h3>早めに専門職の力が必要なとき</h3><p>「物を盗られた」という疑いがとても強い、夜も眠れないほど落ち着かない、ご本人やご家族の身に危険を感じる。そんなときは、町のつながりだけで支えようとせず、主治医や地域包括支援センターに早めに相談してください。差し迫った危険があるときは、110番や119番へ。</p></div>
+<div class="key">診断の後も、その人の音楽は続いています。<br>一緒に耳を澄ませていきましょう。</div>
+<div class="no">冊子の6ページ</div></section>
 
-  <section id="clinic">
-    <h2>当院では</h2>
-    <p>当院は、もの忘れが気になり始めたときのご相談から、診断、診断のあとの暮らしの支え、そして人生の最期まで、外来と訪問診療で、ご本人とご家族の「伴奏」をしています。</p>
-    <ul>
-      <li><a href="../homecare/">認知症の方の訪問診療</a></li>
-      <li><a href="../note/">認知症の読みもの案内（院長のnote）</a>：「診断を受けたあと」の記事もご覧ください。</li>
-      <li><a href="../#first-visit">初めて受診される方へ</a></li>
-    </ul>
-    <p class="small">このページは、院長 石原哲郎へのインタビューをまとめたリーフレット「本人の声を聴く、『伴奏』としての診断後支援」（2026年10月作成）の内容をもとに、やさしく書き直したものです。もっとくわしく知りたい方は、石原哲郎 編著『図解でわかる 認知症の知識と制度・サービス』（中央法規出版）もご覧ください。</p>
-  </section>
+<section class="p"><h2 id="sheet">わたしの「続けたいこと」シート</h2><p class="note">書きこむときは、<a href="shindango-shien.pdf#page=7">PDFの7ページ</a>を印刷してお使いください。</p>
+<div class="two"><p>ご本人を真ん中に、ご家族やケアマネジャー、地域包括支援センターの方と、話しながら書いてください。全部埋めなくてかまいません。コピーして渡せば、次に支える人へのバトンになります。</p><img class="im" src="img/sh.webp" width="640" height="595" alt="" loading="lazy"></div>
+<div class="f"><b>これからも続けたいこと、大切にしている時間</b><span>例：花の水やり、毎朝の散歩、仕事、孫と話す、音楽</span></div>
+<div class="f"><b>続けるために、あると助かること</b><div class="ck"><span class="nb ckk">□ 行き帰りの手助け</span>　　<span class="nb ckk">□ 一緒にする仲間</span>　　<span class="nb ckk">□ 予定を知らせる工夫</span>　　<span class="nb ckk">□ 周りの理解</span><br><span class="nb ckk">□ そのほか</span></div></div>
+<div class="g2"><div class="f"><b>気にかけてくれる人</b><span>熱が出たら飲みものを届けてくれそうな人</span></div><div class="f"><b>打ち明けてもいい人</b><span>もの忘れのことを話せる人</span></div></div>
+<div class="g2"><div class="f"><b>いま行っている場所、気になる場所</b><span>カフェ、趣味の会、体操、お店など</span></div><div class="f"><b>してほしくないこと、苦手なこと</b><span>声のかけ方、場所、音など</span></div></div>
+<div class="g2"><div class="f"><b>困ったとき、最初に相談するところ</b><span>名前と電話番号</span></div><div class="f"><b>いまの時期</b><div class="ck"><span class="nb ckk">□ 空白①　診断を受ける前</span><br><span class="nb ckk">□ 空白②-1　介護保険はまだ使わない</span><br><span class="nb ckk">□ 空白②-2　使えるが、迷っている</span></div></div></div>
+<div class="dates"><span>書いた日　　　　年　　月　　日</span><span>一緒に書いた人</span><span>次に見直す日　　　　年　　月</span></div>
+<div class="no">冊子の7ページ</div></section>
+
+<section class="p"><h2 id="soudan">相談できるところ</h2>
+<div class="g2"><div class="f"><b>お住まいの地域包括支援センター</b>名前<i class="ln"></i>電話<i class="ln"></i><span>市役所や町村の役場に聞くと、担当のセンターが分かります。</span></div>
+<div class="f"><b>電話で話を聞いてほしいとき</b>認知症の人と家族の会 電話相談<br><a class="telno" href="tel:0120-294-456">0120-294-456</a><span>（平日 10〜15時）</span><br><span>携帯・スマートフォンは <a href="tel:050-5358-6578">050-5358-6578</a>（有料）</span><br>若年性認知症コールセンター<br><a class="telno" href="tel:0800-100-2707">0800-100-2707</a><span>（月〜土 10〜15時）</span><br><span>祝日・年末年始は休み</span></div></div>
+
+<h2>この冊子を書いた人</h2>
+<div class="ct"><div><img class="ph" src="img/photo.webp" width="320" height="320" alt="石原哲郎"></div><div><b class="n">石原 哲郎</b>（いしはら てつろう）<br>脳と心の石原クリニック 院長<br>日本認知症学会認定 認知症専門医<br>日本神経学会認定 神経内科専門医<br>認知症サポート医（養成研修修了）<br>〒981-0917 宮城県仙台市青葉区葉山町8-1<br><div>2001年 山口大学医学部卒業。2013年 名古屋大学大学院で博士（医学）。東北大学大学院 高次機能障害学 助教、英国エディンバラ大学 認知症の経験研究センター 客員研究員などを経て、2021年に脳と心の石原クリニックを開設。専門は認知症の診断と診断後支援、<span class="nb">パーソン・センタード・ケア。</span></div></div></div>
+<div><h3>もっと知りたい方へ　石原哲郎の著書<span>（いずれも中央法規出版）</span></h3><p>『図解でわかる認知症の知識と制度・サービス』（編著）<br>『なぜ、認知症のある人とうまくかかわれないのか？ 本人の声から学ぶ実践メソッド』（著）<br>『認知症とともにあたりまえに生きていく 支援する、されるという立場を超えた9人の実践』（共編著）</p></div>
+<p class="src">この冊子は、暮らしを考えるための一般的な情報です。治療や薬については主治医にご相談ください。制度や窓口の受付時間は変わることがあります。<br>内容は少しずつ見直しています。最新版は、<a href="#booklet">このページの上</a>からダウンロードできます。<br>第1.0版　2026年12月17日　発行：脳と心の石原クリニック　石原哲郎　© 2026 Tetsuro Ishihara</p>
+<div class="no">冊子の8ページ</div></section>
+
+<section class="p after" id="cite">
+  <h2>冊子の一部を使われるとき</h2>
+  <p>文章や図の一部を使われるときは、次のように出典をお書きください。ページの番号は、各欄の右下の「冊子の○ページ」をご覧ください。</p>
+  <ul>
+    <li>文章：石原哲郎『認知症の診断後支援　診断は入口。その先を、伴奏する』脳と心の石原クリニック、第1.0版、2026年12月、○ページ</li>
+    <li>図・イラスト：石原哲郎 作成（『認知症の診断後支援』脳と心の石原クリニック、第1.0版、2026年12月、○ページより）</li>
+  </ul>
+</section>
+
+<section class="p after" id="clinic">
+  <h2>当院では</h2>
+  <p>当院は、もの忘れが気になり始めたときのご相談から、診断、診断のあとの暮らしの支え、そして人生の最期まで、外来と訪問診療で、ご本人とご家族の「伴奏」をしています。</p>
+  <p>認知症の症状は、人によってちがいます。記憶のことが中心の方もいれば、言葉の理解、ものの見え方、段取りを立てて進める力などに困りごとが出る方もいます。「認知症の人にはこのサービス」と決めるのではなく、その方に合う工夫を一緒に考えます。</p>
+  <ul>
+    <li><a href="../note/">いまの時期から記事を探す（院長のnote）</a></li>
+    <li><a href="../homecare/">認知症の方の訪問診療</a></li>
+    <li><a href="../#first-visit">初めて受診される方へ</a></li>
+  </ul>
+</section>
 
 </main>
 
