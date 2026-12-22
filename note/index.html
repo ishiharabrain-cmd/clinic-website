@@ -141,12 +141,11 @@
   nav.ribbon .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem; }
   nav.ribbon a { text-decoration: none; font-weight: 700; font-size: 0.95rem; padding: 0.25rem 0.9rem; border: 2px solid var(--accent); border-radius: 999px; }
   @media (max-width: 560px) { nav.ribbon a { font-size: 0.85rem; padding: 0.2rem 0.7rem; } }
-  [id] { scroll-margin-top: 4rem; }
   nav.ribbon .filters { flex-basis: auto; margin: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 0.4rem; }
   nav.ribbon .filters::-webkit-scrollbar { display: none; }
   nav.ribbon .filters button { flex: none; font-size: 0.9rem; padding: 0.2rem 0.85rem; }
   @media (max-width: 560px) { nav.ribbon .filters { flex-basis: 100%; } nav.ribbon .filters button { font-size: 0.8rem; padding: 0.15rem 0.5rem; } nav.ribbon .filters { gap: 0.25rem; } nav.ribbon .filters button { padding: 0.15rem 0.45rem; } }
-  [id] { scroll-margin-top: 7rem; }
+  [id] { scroll-margin-top: calc(var(--nav-h, 6.5rem) + 0.7rem); }
 
   /* 一番上に置く「伴奏」の考え方 */
   .concept { background: var(--accent-soft); border-bottom: 1px solid var(--line); padding: 1.6rem 0 1.5rem; }
@@ -178,6 +177,16 @@
     </div>
   </div>
 </nav>
+<script>
+/* 上に固定したメニューの高さを測り、リンクで飛んだ先が隠れないようにする */
+(function () {
+  var nav = document.querySelector('nav.ribbon');
+  function fit() { document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(nav);
+})();
+</script>
 
 <div class="concept" id="bansou">
   <div class="wrap">
