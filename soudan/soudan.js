@@ -87,10 +87,11 @@
     go(back ? LAST : now + 1);
   });
   /* ---------- 送る ---------- */
-  var opened = Date.now(), id = newId(), token = '', again = false, widget = null, busy = false, done = false;
+  var opened = Date.now(), id = newId(), token = '', again = false, ask = false, widget = null, busy = false, done = false;
   function newId() { var a = new Uint8Array(16); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   var TEL = 'お手数ですが、お電話（050-3645-4567）でご相談ください。';
   var SAY = {
+    box: '「この内容で送る」の上にある、「私はロボットではありません」の四角を押してください。そのあと、もう一度「この内容で送る」を押してください。',
     robot: '人が送っているかどうかの確認ができませんでした。少し待ってから、もう一度「この内容で送る」を押してください。',
     retry: '今、混み合っています。少し待ってから、もう一度「この内容で送る」を押してください。',
     link: 'ホームページのアドレス（URL）が入っていると送れません。アドレスを消してから、もう一度お送りください。',
@@ -109,15 +110,15 @@
   }
   function put() {
     widget = window.turnstile.render('#hito', { sitekey: SITEKEY, action: 'soudan', language: 'ja', size: 'flexible', appearance: 'interaction-only',
-      callback: function (t) { token = t; }, 'expired-callback': function () { token = ''; again = true; human(); }, 'error-callback': function () { token = ''; again = true; return true; } });
+      callback: function (t) { token = t; ask = false; say(''); }, 'before-interactive-callback': function () { ask = true; }, 'expired-callback': function () { token = ''; again = true; human(); }, 'error-callback': function () { token = ''; again = true; return true; } });
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function state(on) { busy = on; next.disabled = on; D.querySelector('.modoru').disabled = on; next.textContent = on ? '送っています…' : 'この内容で送る'; }
   async function send() {
     if (busy || done) return;
     say(''); state(true);
-    for (var i = 0; i < 40 && !token; i++) { human(); await wait(500); }
-    if (!token) { state(false); say('robot'); return; }
+    for (var i = 0; i < 40 && !token && !ask; i++) { human(); await wait(500); }
+    if (!token) { state(false); say(ask ? 'box' : 'robot'); return; }
     var p = { id: id, token: token, sec: Math.round((Date.now() - opened) / 1000), website: one('website'), birth: birth().iso };
     ['who', 'memo', 'pname', 'kana', 'area', 'addr', 'tel', 'mail', 'past', 'other', 'drug', 'alle', 'kakari', 'intro', 'kaigo', 'cm', 'ok'].forEach(function (n) { p[n] = one(n); });
     ['hope', 'what', 'time'].forEach(function (n) { p[n] = val(n); });
