@@ -6,3 +6,4 @@ main .fm ul.sho.sho{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.9r
 .yomu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 main .fm ul.mado.mado{flex-basis:100%;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.8rem}main .fm ul.mado.mado:empty{display:none}.mado li{margin:0;width:8rem}.mado img{display:block;width:100%;height:6rem;object-fit:cover;border:1px solid #6b7671;border-radius:8px}.mado button{width:100%;min-height:44px;margin-top:.3rem;font:inherit;font-weight:700;border:2px solid #6b7671;border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
 #kazu:empty{display:none}#kazu{font-weight:700}
+#ima:empty{display:none}#ima{font-weight:700}form[aria-busy=true] .toru,form[aria-busy=true] .mado button{opacity:.5;pointer-events:none}
