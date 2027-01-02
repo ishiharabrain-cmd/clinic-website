@@ -1,7 +1,7 @@
 /* 書類の写真を送る。写真は縮めて JPEG に作り直す（撮った場所などの情報は、ここで落ちる） */
 (function () {
   'use strict';
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxF6I9M3bgJV2z4TucCpCloSEYOp5ZB5Ll-xHq_FQZAht9Gq5MmGXNgGehbZbETBzfl/exec';
   var D = document, $ = function (i) { return D.getElementById(i); }, MAX = 20, SIDE = 2200, all = [], busy = false, form = D.querySelector('form'), okuru = form.querySelector('[type=submit]');
   var t = (location.hash.match(/^#([0-9a-f]{64})$/) || [])[1], id = newId(), TEL = '書類は、受診の当日にお持ちいただくこともできます。お困りのときは、お電話（050-3645-4567）でご相談ください。';
   function newId() { var a = new Uint8Array(16); crypto.getRandomValues(a); return [].map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
