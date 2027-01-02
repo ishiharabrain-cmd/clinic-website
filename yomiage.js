@@ -2,10 +2,12 @@
 (function () {
   var S = window.speechSynthesis, D = document;
   if (!S || !window.SpeechSynthesisUtterance) return;
-  var list = [], at = 0, run = 0, now = null, from = null, lang = 'ja', bar = null, keep = null;
+  var list = [], at = 0, run = 0, now = null, from = null, lang = 'ja', bar = null, keep = null, cut = 0, dog = 0;
+  /* iPhone・iPad。声を指定すると鳴らないことがあるので、言葉の種類だけを伝える */
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
   var W = {
-    ja: { name: '読み上げ', stop: '止める', on: 'つづきを読む', end: '終わる', img: '画像。', ng: 'この端末では、読み上げの声が見つかりませんでした。' },
-    en: { name: 'Listen', stop: 'Stop', on: 'Continue', end: 'Close', img: 'Image. ', ng: 'No voice was found on this device.' }
+    ja: { name: '読み上げ', stop: '止める', on: 'つづきを読む', end: '終わる', img: '画像。', ng: 'この端末では、読み上げができませんでした。', hint: '音が出ないときは、マナーモード（消音）を切って、音量を上げてください。' },
+    en: { name: 'Listen', stop: 'Stop', on: 'Continue', end: 'Close', img: 'Image. ', ng: 'Reading aloud did not work on this device.', hint: 'No sound? Turn off silent mode and turn up the volume.' }
   };
   function shown(e) { return e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; }
   /* 見えている文を、段落ごとに集める。ふりがなと飾りは読まない */
@@ -43,6 +45,11 @@
     });
     return parts;
   }
+  /* 止める命令の直後に読む命令を出すと、iPhone では読み上げが捨てられる。読んでいるときだけ止め、止めた時刻を覚えておく */
+  function hush() {
+    clearTimeout(dog);
+    if (S.speaking || S.pending) { S.cancel(); cut = Date.now(); }
+  }
   function voice() {
     var v = S.getVoices().filter(function (x) { return x.lang.toLowerCase().replace('_', '-').indexOf(lang) === 0; });
     return v.filter(function (x) { return x.localService; })[0] || v[0] || null;
@@ -60,43 +67,54 @@
     b.type = 'button'; b.textContent = text; b.addEventListener('click', fn);
     return b;
   }
-  function show(items, text) {
+  function show(items, text, hint) {
     if (!bar) { bar = D.createElement('div'); bar.className = 'yomibar'; bar.setAttribute('role', 'region'); D.body.appendChild(bar); }
     bar.setAttribute('aria-label', W[lang].name);
     bar.textContent = '';
     if (text) { var p = D.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = text; bar.appendChild(p); }
     items.forEach(function (b) { bar.appendChild(b); });
+    if (hint) { var q = D.createElement('p'); q.className = 'yomihint'; q.textContent = hint; bar.appendChild(q); }
     D.documentElement.classList.add('yomi-on');
     items[0].focus({ preventScroll: true });
   }
   function close(back) {
-    run++; S.cancel(); mark(null);
+    run++; hush(); mark(null);
     if (bar) { bar.remove(); bar = null; }
     D.documentElement.classList.remove('yomi-on');
     if (back && from) from.focus();
   }
-  function fail() { run++; S.cancel(); mark(null); show([button(W[lang].end, function () { close(true); })], W[lang].ng); }
+  function fail() { run++; hush(); mark(null); show([button(W[lang].end, function () { close(true); })], W[lang].ng); }
   function stop() {
-    run++; S.cancel();
+    run++; hush();
     show([button(W[lang].on, play), button(W[lang].end, function () { close(true); })]);
   }
-  function next(id) {
+  function next(id, again) {
     if (id !== run) return;
     if (at >= list.length) { close(true); return; }
-    var u = keep = new SpeechSynthesisUtterance(list[at].text), v = voice();
+    var u = keep = new SpeechSynthesisUtterance(list[at].text), v = IOS || again ? null : voice(), begun = false;
     u.lang = lang === 'ja' ? 'ja-JP' : 'en-GB'; u.rate = 0.9;
     if (v) { u.voice = v; u.lang = v.lang; }
-    u.onend = function () { if (id === run) { at++; next(id); } };
-    u.onerror = function (e) { if (id === run && e.error !== 'canceled' && e.error !== 'interrupted') fail(); };
+    u.onstart = function () { begun = true; clearTimeout(dog); };
+    u.onend = function () { if (id === run && keep === u) { clearTimeout(dog); at++; next(id); } };
+    u.onerror = function (e) { if (id === run && keep === u && e.error !== 'canceled' && e.error !== 'interrupted') fail(); };
     mark(list[at].el);
+    if (S.paused) S.resume();
     S.speak(u);
+    /* 始まらないときは、一度だけやり直す。それでもだめなら知らせる */
+    clearTimeout(dog);
+    dog = setTimeout(function () {
+      if (id !== run || begun) return;
+      if (again) { fail(); return; }
+      keep = null; S.cancel();
+      setTimeout(function () { next(id, true); }, 350);
+    }, 3000);
   }
   function play() {
-    S.cancel();
-    var id = ++run;
-    if (S.getVoices().length && !voice()) { fail(); return; }
-    show([button(W[lang].stop, stop)]);
-    next(id);
+    hush();
+    var id = ++run, wait = cut + 350 - Date.now();
+    if (!IOS && S.getVoices().length && !voice()) { fail(); return; }
+    show([button(W[lang].stop, stop)], '', IOS ? W[lang].hint : '');
+    if (wait > 0) setTimeout(function () { next(id); }, wait); else next(id);
   }
   S.getVoices(); /* 先に声の一覧を用意させる */
   D.querySelectorAll('[data-yomi]').forEach(function (b) {

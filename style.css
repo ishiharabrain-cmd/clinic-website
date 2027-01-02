@@ -97,3 +97,4 @@ main a::after{content:"\00a0›";content:"\00a0›" / ""}main .button::after,mai
 @media(max-width:700px){.bar .wrap{gap:8px;padding-left:16px;padding-right:16px}.bar .name{white-space:normal;line-height:1.35;font-size:min(.95rem,16px)}.sodan,.bar .menu summary{font-size:min(.9rem,15.5px);padding:0 12px}}
 @media(max-width:360px){.bar .wrap{gap:6px;padding-left:10px;padding-right:10px}.bar .name{font-size:min(.82rem,14px)}.sodan,.bar .menu summary{font-size:min(.85rem,14px);padding:0 9px}}
 @media(max-width:700px){.bar .name{padding:.75rem 0}}
+.yomibar .yomihint{font-size:.9rem;line-height:1.5}
