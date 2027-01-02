@@ -1,0 +1,113 @@
+/* ページの読み上げ。お使いの端末や閲覧ソフトの読み上げの声を使う。声がない端末ではボタンを出さない */
+(function () {
+  var S = window.speechSynthesis, D = document;
+  if (!S || !window.SpeechSynthesisUtterance) return;
+  var list = [], at = 0, run = 0, now = null, from = null, lang = 'ja', bar = null, keep = null;
+  var W = {
+    ja: { name: '読み上げ', stop: '止める', on: 'つづきを読む', end: '終わる', img: '画像。', ng: 'この端末では、読み上げの声が見つかりませんでした。' },
+    en: { name: 'Listen', stop: 'Stop', on: 'Continue', end: 'Close', img: 'Image. ', ng: 'No voice was found on this device.' }
+  };
+  function shown(e) { return e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; }
+  /* 見えている文を、段落ごとに集める。ふりがなと飾りは読まない */
+  function collect(main) {
+    var out = [], last = null;
+    function add(block, text) {
+      if (last && last.el === block) last.text += text;
+      else { last = { el: block, text: text }; out.push(last); }
+    }
+    (function walk(node, block) {
+      for (var n = node.firstChild; n; n = n.nextSibling) {
+        if (n.nodeType === 3) { if (n.nodeValue.trim()) add(block, n.nodeValue); continue; }
+        if (n.nodeType !== 1) continue;
+        var tag = n.tagName.toLowerCase();
+        if (/^(script|style|noscript|rt|rp|nav)$/.test(tag) || n.getAttribute('aria-hidden') === 'true') continue;
+        if (tag === 'br') { if (last) last.text += ' '; continue; }
+        if (!shown(n)) continue;
+        if (tag === 'img' || tag === 'svg') {
+          var a = n.getAttribute(tag === 'img' ? 'alt' : 'aria-label');
+          if (a) { last = null; add(n, W[lang].img + a); last = null; }
+          continue;
+        }
+        var inline = /^(inline|ruby)/.test(getComputedStyle(n).display) && getComputedStyle(n).display !== 'inline-block';
+        if (!inline) last = null;
+        walk(n, inline ? block : n);
+        if (!inline) last = null;
+      }
+    })(main, main);
+    var parts = [];
+    out.forEach(function (o) {
+      var t = o.text.replace(/\s+/g, ' ').trim();
+      (t.match(lang === 'ja' ? /[^。！？]+[。！？]*/g : /[^.!?]+[.!?]*/g) || []).forEach(function (s) {
+        if (/[^\s、。・｜|›‹→]/.test(s)) parts.push({ el: o.el, text: s });
+      });
+    });
+    return parts;
+  }
+  function voice() {
+    var v = S.getVoices().filter(function (x) { return x.lang.toLowerCase().replace('_', '-').indexOf(lang) === 0; });
+    return v.filter(function (x) { return x.localService; })[0] || v[0] || null;
+  }
+  function mark(el) {
+    if (now) now.classList.remove('yomi');
+    now = el;
+    if (!el) return;
+    el.classList.add('yomi');
+    var r = el.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight - 110) el.scrollIntoView({ block: r.height > innerHeight * 0.6 ? 'start' : 'center' });
+  }
+  function button(text, fn) {
+    var b = D.createElement('button');
+    b.type = 'button'; b.textContent = text; b.addEventListener('click', fn);
+    return b;
+  }
+  function show(items, text) {
+    if (!bar) { bar = D.createElement('div'); bar.className = 'yomibar'; bar.setAttribute('role', 'region'); D.body.appendChild(bar); }
+    bar.setAttribute('aria-label', W[lang].name);
+    bar.textContent = '';
+    if (text) { var p = D.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = text; bar.appendChild(p); }
+    items.forEach(function (b) { bar.appendChild(b); });
+    D.documentElement.classList.add('yomi-on');
+    items[0].focus({ preventScroll: true });
+  }
+  function close(back) {
+    run++; S.cancel(); mark(null);
+    if (bar) { bar.remove(); bar = null; }
+    D.documentElement.classList.remove('yomi-on');
+    if (back && from) from.focus();
+  }
+  function fail() { run++; S.cancel(); mark(null); show([button(W[lang].end, function () { close(true); })], W[lang].ng); }
+  function stop() {
+    run++; S.cancel();
+    show([button(W[lang].on, play), button(W[lang].end, function () { close(true); })]);
+  }
+  function next(id) {
+    if (id !== run) return;
+    if (at >= list.length) { close(true); return; }
+    var u = keep = new SpeechSynthesisUtterance(list[at].text), v = voice();
+    u.lang = lang === 'ja' ? 'ja-JP' : 'en-GB'; u.rate = 0.9;
+    if (v) { u.voice = v; u.lang = v.lang; }
+    u.onend = function () { if (id === run) { at++; next(id); } };
+    u.onerror = function (e) { if (id === run && e.error !== 'canceled' && e.error !== 'interrupted') fail(); };
+    mark(list[at].el);
+    S.speak(u);
+  }
+  function play() {
+    S.cancel();
+    var id = ++run;
+    if (S.getVoices().length && !voice()) { fail(); return; }
+    show([button(W[lang].stop, stop)]);
+    next(id);
+  }
+  S.getVoices(); /* 先に声の一覧を用意させる */
+  D.querySelectorAll('[data-yomi]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      from = b; lang = b.getAttribute('data-yomi');
+      list = collect((b.closest('[data-page]') || D).querySelector('main')); at = 0;
+      play();
+    });
+  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar) close(true); });
+  addEventListener('pagehide', function () { close(false); });
+  addEventListener('hashchange', function () { if (bar && D.querySelector('[data-page]')) close(false); });
+})();

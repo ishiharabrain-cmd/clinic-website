@@ -140,467 +140,113 @@
   ]
 }
 </script>
-<style>
-  :root {
-    --ink: #2b2b2b;
-    --sub: #5a5a5a;
-    --bg: #fbf8f3;
-    --card: #ffffff;
-    --accent: #3d6b5a;
-    --accent-soft: #e6efe9;
-    --warn: #8a5a12;
-    --warn-soft: #fbf1df;
-    --line: #e4ddd2;
-  }
-  * { box-sizing: border-box; }
-  html { font-size: 112.5%; }
-  body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--bg);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.9;
-    letter-spacing: 0.02em;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
-  header { background: var(--accent); color: #fff; padding: 2.5rem 0 2.25rem; }
-  header .kana { font-size: 0.8rem; opacity: 0.85; margin: 0; }
-  header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
-  header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
-  header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
-  nav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-  [id] { scroll-margin-top: calc(var(--nav-h, 7.2rem) + 0.7rem); }
-  nav ul { list-style: none; margin: 0; padding: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.9rem; }
-  nav a { text-decoration: none; }
-  main { padding: 2rem 0 3rem; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
-  h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
-  h3 { font-size: 1.05rem; margin: 1.3rem 0 0.3rem; }
-  p { margin: 0 0 0.9rem; }
-  p:last-child { margin-bottom: 0; }
-  .lead { font-size: 1.1rem; }
-  .tel {
-    display: inline-block; margin: 0.4rem 0 0.8rem;
-    font-size: 1.6rem; font-weight: 700; text-decoration: none;
-    background: var(--accent-soft); padding: 0.5rem 1.1rem; border-radius: 10px;
-  }
-  dl { margin: 0; }
-  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
-  dl div:first-child { border-top: none; }
-  dt { font-weight: 700; color: var(--sub); }
-  dd { margin: 0; }
-  section ul:not(.news-list) { margin: 0 0 0.9rem; padding-left: 1.3em; }
-  section ul:not(.news-list) li { margin-bottom: 0.3rem; }
-  .news-list { list-style: none; margin: 0; padding: 0; }
-  .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-  .news-list li:first-child { border-top: none; }
-  .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
-  .note-box {
-    max-height: 19rem; overflow-y: auto; -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--line); border-radius: 10px; padding: 0.2rem 1rem; margin: 0 0 0.9rem;
-    background: var(--bg);
-  }
-  .note-box:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .note-box .news-list a { text-decoration: none; }
-  .note-box .news-list a:hover { text-decoration: underline; }
-  .small-link { margin-top: 0.8rem; font-size: 0.9rem; }
-  .button {
-    display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
-    border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
-  }
-  .guide-banner { display: block; margin: 1.1rem 0 1.4rem; padding: 1.2rem 1.3rem; background: var(--accent-soft); border: 3px solid var(--accent); border-radius: 12px; color: var(--ink); text-decoration: none; }
-  .guide-banner:hover, .guide-banner:focus-visible { background: #d6e5dc; }
-  .guide-banner span { display: block; }
-  .guide-title { font-size: 1.35rem; font-weight: 700; color: var(--accent); line-height: 1.5; }
-  .guide-text { margin: 0.4rem 0 0.8rem; }
-  .guide-banner .guide-go { display: inline-block; padding: 0.45rem 1.2rem; background: var(--accent); color: #fff; border-radius: 999px; font-weight: 700; }
-  .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
-  .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  footer { text-align: center; font-size: 0.85rem; color: var(--sub); padding: 0 0 2.5rem; }
-  @media (max-width: 760px) {
-    nav ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 1.2rem; }
-    nav ul::-webkit-scrollbar { display: none; }
-    [id] { scroll-margin-top: calc(var(--nav-h, 3rem) + 0.7rem); }
-  }
-  @media (max-width: 560px) {
-    header h1 { font-size: 1.55rem; }
-    dl div { grid-template-columns: 1fr; gap: 0.1rem; }
-    section { padding: 1.3rem 1.1rem; }
-  }
-  table.hours { border-collapse: collapse; width: 100%; margin: 0.5rem 0 0.8rem; font-size: 0.95rem; }
-  table.hours th, table.hours td { border: 1px solid #ccc; padding: 0.4rem 0.3rem; text-align: center; }
-  table.hours th { background: #f3f3f3; font-weight: normal; }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <p class="kana">のうとこころのいしはらクリニック</p>
-    <h1>脳と心の石原クリニック</h1>
-    <p class="tag">院長 石原哲郎による、<br>認知症の診療を中心とするクリニックです。<br>診断前のご相談から、診断、診断後の支えまで。<br>外来と訪問診療で、ご自宅での暮らしを支えます。</p>
-    <p class="place">仙台市青葉区葉山町</p>
-  </div>
-</header>
-
-<nav>
-  <div class="wrap">
-    <ul>
-      <li><a href="#news">お知らせ</a></li>
-      <li><a href="#shindango">診断後支援</a></li>
-      <li><a href="#column">院長のコラム</a></li>
-      <li><a href="#reserve">ご予約</a></li>
-      <li><a href="#first-visit">初めての方へ</a></li>
-      <li><a href="#about">当院について</a></li>
-      <li><a href="#kakaritsuke">かかりつけ医機能</a></li>
-      <li><a href="#homecare">在宅医療</a></li>
-      <li><a href="#online">オンライン診療</a></li>
-      <li><a href="#professionals">専門職の方へ</a></li>
-      <li><a href="#doctor">院長紹介</a></li>
-      <li><a href="#access">アクセス</a></li>
-      <li><a href="en/" lang="en">English</a></li>
-    </ul>
-  </div>
-</nav>
+<a class="skip" href="#main">本文へ進む</a>
+<header class="bar"><div class="wrap">
+  <a class="name" href="./">脳と心の石原クリニック</a>
+  <nav aria-label="おもなメニュー"><ul><li><a href="hajimete/">受診・ご予約</a></li><li><a href="#gairai">外来診療</a></li><li><a href="homecare/">訪問診療</a></li><li><a href="note/">学ぶ</a></li><li><a href="doctor/">院長紹介</a></li><li><a href="#access">アクセス</a></li></ul></nav>
+  <details class="menu"><summary>メニュー</summary><ul><li><a href="hajimete/">受診・ご予約</a></li><li><a href="#gairai">外来診療</a></li><li><a href="homecare/">訪問診療</a></li><li><a href="note/">学ぶ</a></li><li><a href="doctor/">院長紹介</a></li><li><a href="#access">アクセス</a></li><li><a href="annai/">診療のご案内</a></li><li><a href="bansou/">診断後支援</a></li><li><a href="senmon/">専門職の方へ</a></li><li><a href="workshop/">ワークショップ</a></li><li><a href="oshirase/">お知らせ</a></li><li><a href="keiji/">院内掲示事項</a></li><li><a href="site/#barrierfree">バリアフリー方針</a></li><li><a href="site/">このサイトについて</a></li><li><a href="en/" lang=en>English</a></li></ul></details>
+</div></header>
+<div class="dogu"><button type="button" class="yomib" data-yomi="ja" hidden>読み上げ</button><div class="moji" role="group" aria-label="文字の大きさ" hidden><span aria-hidden="true">文字</span><button type="button" data-moji="m" aria-pressed="false">標準</button><button type="button" data-moji="l" aria-pressed="false">大</button><button type="button" data-moji="x" aria-pressed="false">特大</button></div>
+<script>/* スマホで文字の大きさを選ぶ。選んだ大きさは、その端末の中だけに残す */
+(function(){var d=document.documentElement,k='moji',v='m';function q(){return document.querySelectorAll('.moji button')}
+function set(x){d.setAttribute('data-moji',x);q().forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-moji')===x?'true':'false')})}
+try{v=localStorage.getItem(k)||'m'}catch(e){}
+if(!/^[mlx]$/.test(v))v='m';var g=document.currentScript.previousElementSibling;g.hidden=false;set(v);
+g.addEventListener('click',function(e){var x=e.target.getAttribute('data-moji');if(!x)return;set(x);try{localStorage.setItem(k,x)}catch(e){}})})();</script></div>
+<script src="yomiage.js" defer></script>
+<main id="main">
 <script>
-/* 上に固定したメニューの高さを測り、リンクで飛んだ先が隠れないようにする */
-(function () {
-  var nav = document.querySelector('nav');
-  function fit() { document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
-  fit();
-  window.addEventListener('resize', fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(nav);
-})();
+/* 以前のトップページの目印つきリンクを、新しいページへ案内する */
+(function(){var m={"news":"oshirase/","shindango":"bansou/","column":"note/","reserve":"hajimete/#reserve","first-visit":"hajimete/#first-visit","about":"annai/#about","cafe":"annai/#cafe","kakaritsuke":"annai/#kakaritsuke","homecare":"annai/#homecare","online":"annai/#online","professionals":"senmon/","partners":"annai/#partners","doctor":"doctor/"},u=m[location.hash.slice(1)];if(u)location.replace(u);})();
 </script>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1><span class="clinic">脳と心の石原クリニック</span>これからも続けたい<br>暮らしを、支えます。</h1>
+    <p>院長 石原哲郎による、認知症の診療を中心とするクリニックです。<br>もの忘れが気になり始めたときから、診断のあとまで。</p>
+    <ul class="tags" aria-label="診療の種類"><li><a class="go" href="#gairai">外来診療</a></li><li><a class="go" href="homecare/">訪問診療</a></li></ul>
+    <a class="button big" href="hajimete/">初めての方へ・ご予約</a>
+  </div>
+  <img src="bansou/img/so.webp" width="1100" height="871" alt="バイオリンを弾く女性と、ピアノで伴奏する医師の絵" fetchpriority="high">
+</div></div>
 
-<main class="wrap">
+<div class="newsline"><div class="wrap"><b>お知らせ</b><div><time datetime="2026-12-22">2026年12月22日</time>
+        年末年始の診療と、事務のお休み（12月29日〜1月3日）についてのお知らせです。<a href="nenmatsu-2026/">年末年始のお知らせを読む</a></div><a href="oshirase/">お知らせの一覧</a></div></div>
 
-  <section id="news">
-    <h2>お知らせ</h2>
-    <!-- NEWS:START -->
-    <ul class="news-list">
-      <li>
-        <time datetime="2026-12-22">2026年12月22日</time>
-        年末年始の診療と、事務のお休み（12月29日〜1月3日）についてのお知らせです。<a href="nenmatsu-2026/">くわしくはこちら</a>
-      </li>
-      <li>
-        <time datetime="2026-12-17">2026年12月17日</time>
-        冊子「認知症の診断後支援」ができました。ホームページでそのまま読めます。印刷用も、どなたでも無料でダウンロードできます。<a href="bansou/">冊子のページへ</a>
-      </li>
-      <li>
-        <time datetime="2026-11-19">2026年11月19日</time>
-        公式ホームページを開設しました。
-      </li>
-    </ul>
-    <!-- NEWS:END -->
-  </section>
+<section class="doors" aria-labelledby="d1"><div class="wrap">
+  <h2 id="d1">どんなことで、お困りですか</h2>
+  <ul>
+    <li><a class="go" href="annai/#about"><img src="bansou/img/cal.webp" width="640" height="632" alt=""><b>もの忘れが気になる</b><span>診断の前から、ご相談ください</span></a></li>
+    <li><a class="go" href="homecare/"><img src="bansou/img/eng.webp" width="640" height="588" alt=""><b>家に来てほしい</b><span>認知症の方の訪問診療</span></a></li>
+    <li><a class="go" href="bansou/"><img src="bansou/img/tea.webp" width="640" height="484" alt=""><b>診断のあとが心配</b><span>これからの暮らしを一緒に考えます</span></a></li>
+  </ul>
+</div></section>
 
-  <section id="shindango">
-    <h2>認知症の診断後支援</h2>
-    <p>診断は入口です。診断を受けたあとも、ご本人がこれからも続けたい暮らしを続けられるように支えることを「診断後支援」といいます。当院では、この支援を音楽の「伴奏」にたとえています。</p>
-    <p>考え方や相談先を、絵と図を入れてまとめました。同じ内容の冊子（A4サイズ・8ページ）も、無料でダウンロードできます。</p>
-    <a class="button" href="bansou/">「診断後支援」について詳しく見る</a>
-  </section>
+<section id="gairai"><div class="wrap two wide">
+  <div><h2>外来診療</h2>
+  <p>認知症やパーキンソン病など、脳や神経の病気を診る外来です。もの忘れが気になり始めた段階から、ご相談いただけます。</p>
+  <dl class="facts"><div><dt>診療日</dt><dd>火・水・木曜日の午前（9時〜12時）</dd></div><div><dt>予約</dt><dd>すべて予約制です</dd></div><div><dt>時間の目安</dt><dd>初診は30〜40分、再診は10分前後</dd></div></dl>
+  <p class="after">診察は院長が行います。ご不安な方は、付き添いの方と一緒にお越しください。</p>
+  <a class="button" href="hajimete/">受診の方法とご予約</a></div>
+  <img src="bansou/img/doc.webp" width="640" height="582" alt="診察室で、医師が女性の話を聴いている絵" loading="lazy">
+</div></section>
 
-  <section id="column">
-    <h2>院長のコラム（note）</h2>
-    <p>ご本人とご家族が「どうしたらいい？」と迷ったときのヒントを、note「テツ先生の読む認知症ラジオ」に書いています。</p>
-    <a class="guide-banner" href="note/">
-      <span class="guide-title">認知症の診断後支援に関する記事</span>
-      <span class="guide-text">もの忘れが気になり始めたときから、診断のあとの暮らしまでを支える記事です。いまの時期に合わせて、ご本人向け・ご家族向けに探せます。</span>
-      <span class="guide-go">記事を探す　→</span>
-    </a>
-    <h3>新しい記事</h3>
-    <div class="note-box" tabindex="0" role="region" aria-label="院長のコラムの新着記事">
-    <!-- NOTE:START -->
-    <ul class="news-list">
-      <li>
+<section id="incho"><div class="wrap two wide rev">
+  <img class="por" src="bansou/img/photo.webp" width="320" height="320" alt="石原哲郎 院長" loading="lazy">
+  <div><h2>院長 石原哲郎</h2>
+  <p>日本神経学会認定 神経内科専門医として診療しながら、精神科のトレーニングを受け、内科の診療も続けてきました。救急や集中治療の経験もあります。</p>
+  <p>認知症の初期の方だけでなく、暮らしに困難が増えてからのご自宅での療養や、看取りにも、積極的に関わってきました。</p>
+  <p class="after">日本認知症学会認定 認知症専門医、日本神経学会認定 神経内科専門医</p>
+  <a class="button" href="doctor/">院長紹介を見る</a></div>
+</div></section>
+
+<section class="soft" aria-labelledby="s1"><div class="wrap two wide">
+  <img src="img/sheep.jpg" width="540" height="359" alt="スコットランドの丘の斜面で草を食べる羊たち" loading="lazy">
+  <div><h2 id="s1">スコットランドで<br>学んだこと</h2>
+  <p>診断のあとの暮らしを、どう支えるか。院長が留学先で学んだことが、当院の診断後支援につながっています。</p>
+  <a class="button" href="doctor/#manabi">学んできたこと</a></div>
+</div></section>
+
+<section class="visit"><div class="wrap two">
+  <div><h2>診療時間</h2><table class="hours">
+      <tr><td></td><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th></tr>
+      <tr><th scope="row">午前<br>9時〜12時</th><td class="hou">訪問<wbr>診療</td><td class="gai">外来</td><td class="gai">外来</td><td class="gai">外来</td><td class="hou">訪問<wbr>診療</td></tr>
+      <tr><th scope="row">午後<br>〜17時</th><td class="hou">訪問<wbr>診療</td><td class="hou">訪問<wbr>診療</td><td class="hou">訪問<wbr>診療</td><td class="hou">訪問<wbr>診療</td><td class="hou">訪問<wbr>診療</td></tr>
+    </table><p>すべて予約制です。土曜日・日曜日・祝日は休診です。火・水・木曜日でも、定期の訪問診療が入っている日は外来を行っていません。</p></div>
+  <div id="access"><h2>アクセス</h2>
+    <p class="addr">仙台市青葉区葉山町8-1</p>
+    <ul><li>「北仙台駅」から徒歩10分（地下鉄南北線・JR仙山線）</li><li>仙台市営バス「長生園前」下車 徒歩2分</li><li>駐車場あり（無料）</li></ul>
+    <a class="button" href="hajimete/#map">地図と道順</a>
+    <h3>新患のご予約・ご相談の電話</h3><p class="tel"><a class="go" href="tel:05036454567">050-3645-4567</a></p><p>火・水・木曜日の10時〜16時（祝日を除く）</p>
+    <p class="small">泉区の「仙台脳とこころのクリニック」とは別の医療機関です。</p></div>
+</div></section>
+
+<section class="soft"><div class="wrap two">
+  <div><h2>院長のコラム</h2><!-- NOTE:START -->
+    <ul class="news-list"><li>
         <time datetime="2027-01-01">2027年1月1日</time>
         <a href="https://note.com/t_tetty/n/nb1e876235a99" target="_blank" rel="noopener">ひつじ年なので、認知症のことを、ふわふわっと考えてみる｜新年のごあいさつ</a>
-      </li>
-      <li>
+      </li><li>
         <time datetime="2026-12-31">2026年12月31日</time>
         <a href="https://note.com/t_tetty/n/n9d7d08412def" target="_blank" rel="noopener">認知症の通院のお金を軽くする「自立支援医療」｜原則1割と、ひと月の上限、申し込みに持っていくもの</a>
-      </li>
-      <li>
+      </li><li>
         <time datetime="2026-12-30">2026年12月30日</time>
         <a href="https://note.com/t_tetty/n/n07034a3252e7" target="_blank" rel="noopener">認知症の困りごと別・記事86本の要点まとめ</a>
-      </li>
-      <li>
-        <time datetime="2026-12-29">2026年12月29日</time>
-        <a href="https://note.com/t_tetty/n/nf0c4561bc9a3" target="_blank" rel="noopener">一人暮らしの親の便秘、年末年始の前に決めること｜認知症と便もれ、下剤の使い方</a>
-      </li>
-      <li>
-        <time datetime="2026-12-24">2026年12月24日</time>
-        <a href="https://note.com/t_tetty/n/n674dfe071cac" target="_blank" rel="noopener">「泥棒扱いするのか」親の通帳を預かろうとして怒られたら｜認知症とお金の管理</a>
-      </li>
-      <li>
-        <time datetime="2026-12-22">2026年12月22日</time>
-        <a href="https://note.com/t_tetty/n/n04e7869b7113" target="_blank" rel="noopener">一人暮らしの親、家で最期まで暮らせる？｜孤独死が心配なときの、毎日のつながり</a>
-      </li>
-      <li>
-        <time datetime="2026-12-17">2026年12月17日</time>
-        <a href="https://note.com/t_tetty/n/n171112a0192c" target="_blank" rel="noopener">親の運転と免許返納｜「まだ運転できる」と言う親と、けんかにならない話し方</a>
-      </li>
-      <li>
-        <time datetime="2026-12-15">2026年12月15日</time>
-        <a href="https://note.com/t_tetty/n/neaa78b1b3de1" target="_blank" rel="noopener">「介護保険はまだ早い」と思ったら｜申請のタイミングと、認定調査で伝えること</a>
-      </li>
-      <li>
-        <time datetime="2026-12-12">2026年12月12日</time>
-        <a href="https://note.com/t_tetty/n/ne147633de7d5" target="_blank" rel="noopener">親に「あなた、だれ？」と言われたら｜認知症で家族が分からないとき、言い張らずに名乗る</a>
-      </li>
-      <li>
-        <time datetime="2026-12-10">2026年12月10日</time>
-        <a href="https://note.com/t_tetty/n/n13eae494dcba" target="_blank" rel="noopener">認知症の相談、毎回一から話し直し？｜スコットランドの診断後支援、8年後の答え合わせ</a>
-      </li>
-    </ul>
-    <!-- NOTE:END -->
-    </div>
-    <p class="small-link"><a href="https://note.com/t_tetty" target="_blank" rel="noopener">noteのページで、すべての記事を見る</a></p>
-  </section>
-
-  <section id="reserve">
-    <h2>ご予約・お問い合わせ</h2>
-    <p class="lead">外来・訪問診療はすべて予約制です。</p>
-    <h3>診療時間</h3>
-    <table class="hours">
-      <tr><th></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th></tr>
-      <tr><th>午前<br>9時〜12時</th><td>訪問診療</td><td>外来</td><td>外来</td><td>外来</td><td>訪問診療</td></tr>
-      <tr><th>午後<br>〜17時</th><td>訪問診療</td><td>訪問診療</td><td>訪問診療</td><td>訪問診療</td><td>訪問診療</td></tr>
-    </table>
-    <ul>
-      <li>外来は、火・水・木曜日の午前です。火・水・木曜日でも、あらかじめ定期の訪問診療が入っている日は、外来を行っていません。</li>
-      <li>土曜日・日曜日・祝日は休診です。</li>
-      <li>月曜日の午後は、診療を優先しながら、地域の認知症カフェ「<a href="#cafe">葉山オレンジカフェ</a>」（毎月第3月曜日）への参加や、研修会の講師、執筆などの地域の活動も行っています。</li>
-    </ul>
-    <h3>初めて受診される方</h3>
-    <p>いま受け付けている診療の内容と、受診の前にお読みいただきたいことは、このページの「<a href="#first-visit">初めて受診される方へ</a>」に載せています。お読みになってから、新患申し込みフォームでお申し込みください。</p>
-    <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdmz9QwO_31q-cjtAJj_XPYg8YM929Tw8uFXZ7jiwegNCY-TA/viewform" target="_blank" rel="noopener">新患申し込みフォーム</a>
-    <h3>LINEでのご連絡</h3>
-    <p>当院からのご連絡は、主にLINEで行っています。友だち登録をしたら、チャット欄に診察を受ける方のお名前と、登録した方のお名前を送ってください。広告などはお送りしません。</p>
-    <a class="button" href="https://lin.ee/3VgS5kj" target="_blank" rel="noopener">LINEで友だち登録</a>
-    <h3>お電話の場合</h3>
-    <p>新患のご予約・ご相談は、火・水・木曜日の10時〜16時に受け付けています（祝日を除く。電話 <a href="tel:05036454567">050-3645-4567</a>）。診察中はお電話に出られません。ほかの日や時間も、留守番電話に診察を受ける方のお名前と症状を残してください。受付時間内に、医師から折り返しお電話します。</p>
-    <p>ほかの医療機関にかかっている方は、紹介状（診療情報提供書）をお持ちください。年末年始やお盆などの休診日は、このページのお知らせでご案内します。</p>
-  </section>
-
-  <section id="first-visit">
-    <h2>初めて受診される方へ</h2>
-    <p class="lead">お申し込みの前にお読みください。新患申し込みフォームでは、この欄を読んで同意いただいたことを確認しています。</p>
-    <h3>いま受け付けている診療</h3>
-    <ul>
-      <li>脳や神経の病気（認知症、パーキンソン病など）の外来：受け付けています。</li>
-      <li>認知症の方、認知症が心配な方への訪問診療：受け付けています。診察の前に、ご相談のお時間をいただきます。急ぎの初診のご相談にはお応えできません。</li>
-      <li>認知症に関連した気持ちの落ち込みや不安などは、認知症の診療の中でご相談をお受けします。</li>
-      <li>心の病気（うつ病など）が中心の方で、ほかの医療機関に通院できる方は、精神科や心療内科の医療機関のご利用をお願いしています。当院は常勤の医師が1人の診療所で、認知症など脳や神経の病気の診療を中心に行っています。うつ病などの心の病気は、十分な診療体制がとれないため、現在、外来・訪問ともに新しい受付を控えています。ご高齢の方の症状で、認知症との関わりが心配な場合はご相談ください。対象とならない場合は、ほかの医療機関への相談をご案内します。</li>
-    </ul>
-    <p>診察は、院長（日本認知症学会認定 認知症専門医、日本神経学会認定 神経内科専門医）が行います。</p>
-    <h3>初めての受診について</h3>
-    <ul>
-      <li>訪問診療は、ご自宅で暮らし続けたいと考えている方を対象にお受けしています。月1回の訪問からお受けします。</li>
-      <li>施設に入所している方への訪問診療は、お伺いできる人数に限りがあるため、要相談とさせていただいています。当院に通院中の方が施設に入所されたときなど、まずはご相談ください。</li>
-      <li>すでにほかに主治医がいる方への訪問診療は、原則として行っていません。</li>
-      <li>外来では、施設に入所している方のご相談をお受けすることもあります。</li>
-      <li>訪問診療には、伺える地域が決まっています。フォームには、お住まいの住所をお書きください。</li>
-      <li>精神科や脳神経内科などにかかったことがある方は、紹介状（診療情報提供書）が必要です。そちらの医療機関で書いてもらってください。</li>
-      <li>同じ病気で、ほかの精神科・神経内科などと並行して通院することは、原則としてお受けしていません。</li>
-      <li>ご紹介者がいる方は、フォームにご紹介者のお名前とご所属をお書きください。当院からご紹介者に連絡をとります。往診の場合は、ご紹介者にも同行していただけるよう日程を調整します。</li>
-      <li>受診の前に、病状についてお電話でうかがうことがあります。平日のご都合のよい時間をいくつか教えてください。</li>
-      <li>初めての受診の日には、マイナ保険証か資格確認書を必ずお持ちください。</li>
-      <li>ご不安な方は、付き添いの方と一緒にお越しください。</li>
-    </ul>
-    <h3>診察の時間と費用</h3>
-    <ul>
-      <li>原則として保険診療です。受診のたびに、マイナ保険証（健康保険証として使う登録をしたマイナンバーカード）をお持ちください。お持ちでない方は、加入している保険者から届いた「資格確認書」をお持ちください。以前の紙やカードの健康保険証は、もう使えません。</li>
-      <li>1回の診察の自己負担額は、保険の資格を確認したうえでお知らせします。</li>
-      <li>診察時間の目安は、初診で30〜40分、再診で10分前後です。医師の判断で、長くなったり短くなったりします。</li>
-      <li>診断書などの自費の料金は、<a href="https://docs.google.com/document/d/1pR4azYc4RyIBFw1qyrvzJ1GhFAyDzam_eseGgRXaEEw/edit?usp=sharing" target="_blank" rel="noopener">自費料金のご案内</a>でご確認ください。</li>
-      <li>遠くにお住まいの方のご相談は、オンライン相談（自費、30分で15,000円）でお受けします。オンライン相談は、診察ではありません。診断やお薬の処方は行いません。ご相談の結果、外来や訪問診療での受診、またはお近くの医療機関をご案内することがあります。</li>
-    </ul>
-    <h3>診断書・意見書について</h3>
-    <ul>
-      <li>初診の日から3か月以内は、施設に入所するための診断書、成年後見制度（判断する力が弱くなった方の財産や契約を守る制度）の診断書、運転免許に関する診断書は作成していません。</li>
-      <li>当院を主治医として通院を続ける方は、初診の日から、介護保険の主治医意見書、介護サービスを使うための診断書、自立支援医療（通院の医療費の自己負担を軽くする制度）の診断書などの作成をお受けします。これまでのくわしい経過が必要になるため、予約のときにお知らせください。作成に1〜2週間ほどかかることがあります。</li>
-    </ul>
-    <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdmz9QwO_31q-cjtAJj_XPYg8YM929Tw8uFXZ7jiwegNCY-TA/viewform" target="_blank" rel="noopener">新患申し込みフォーム</a>
-  </section>
-
-  <section id="about">
-    <h2>当院について</h2>
-    <p>当院は、院長 石原哲郎（日本認知症学会認定 認知症専門医）による、認知症の診療を中心とするクリニックです。もの忘れが気になり始めたときのご相談から、認知症の診断、診断を受けたあとの暮らしの支えまで、一貫して行っています。</p>
-    <h3>こんなときに、ご相談ください</h3>
-    <ul>
-      <li>認知症かもしれないと不安に思っている。診断を受けたほうがよいのか迷っている</li>
-      <li>「今は特にできることはない」と言われたけれど、これからのことが心配</li>
-      <li>自宅で暮らし続けたいけれど、何をどう準備すればよいかわからない。まず情報がほしい</li>
-      <li>施設に入るのは、費用の面でむずかしい。介護の費用をできるだけ抑えながら、自宅で暮らす方法を相談したい</li>
-      <li>生活習慣病などの体のことも、認知症とあわせて、かかりつけとして診てほしい</li>
-      <li>85歳以上のご家族に、実際にはないことを本当だと信じ込む様子（妄想）があって心配している</li>
-    </ul>
-    <p>はっきりした診断がついていなくても大丈夫です。ご本人がどう暮らしていきたいかをうかがいながら、一緒に考えます。</p>
-    <h3>診断の前から支えます</h3>
-    <p>「最近もの忘れが増えた気がする」「家族の様子が前と違う」。そんな段階からご相談ください。受診をためらう気持ちや、ご家族の心配も含めてうかがい、検査を受けるかどうか、いつ受けるかも一緒に考えます。軽度認知障害（MCI：認知症の手前の段階）の方のご相談もお受けしています。</p>
-    <p>認知症の診断だけでなく、診断を受けたあとの暮らしの支え（診断後支援）を大切にしています。ご本人がこれまでどおり、住み慣れた場所で自分らしく暮らし続けられるように、ご家族やケアマネジャー、介護の事業所と一緒に考えます。</p>
-    <h3>診断のあとの「空白の期間」を支えます</h3>
-    <p>認知症と診断されても、早い段階では介護保険のサービスを使うほどではなく、相談できる場所や地域とのつながりがないまま過ごす時期があります。これを「空白の期間」といいます。</p>
-    <p>当院では、この時期のご本人とご家族を大切に支えています。「これからも続けたいこと」や「大切にしている時間」をうかがい、仕事や趣味、地域の活動など、これまでの暮らしを続けるための工夫を一緒に考えます。必要に応じて、地域包括支援センター（高齢者の暮らしの総合相談窓口）や地域の集まりなどにおつなぎします。</p>
-    <h3 id="cafe">地域の認知症カフェ「葉山オレンジカフェ」</h3>
-    <p>当院のすぐ近くの特別養護老人ホーム「仙台楽生園」で、毎月第3月曜日の午後に、認知症カフェ「葉山オレンジカフェ」が開かれています。認知症のご本人やご家族だけでなく、地域の方や、医療・介護の仕事をしている方など、関心のある方はどなたでも参加できます。葉山地域包括支援センターの担当地域の外にお住まいの方も参加できます。予約はいりません。</p>
-    <p>院長もボランティアとして毎回参加しています。カフェでは、診察とは別に、ご相談もお受けしています。</p>
-    <p>日程が変わることがありますので、お出かけの前に、葉山地域包括支援センター（電話 <a href="tel:0222734910">022-273-4910</a>、平日）に開催の予定をお問い合わせください。</p>
-    <h3>パーソン・センタード・ケア</h3>
-    <p>その人の脳の状態、身体の状況、これまでの生活の歩み（生活歴）、性格、まわりの人との関係、暮らしの環境にも目を向けて、これまで通りの生活をできるだけ送るための支援をしています。</p>
-    <p>パーソン・センタード・ケアの考え方は、院長のnote「<a href="https://note.com/t_tetty/n/nbcc40d0cadcd" target="_blank" rel="noopener">認知症のパーソン・センタード・ケアについてあらためて説明してみる</a>」で説明しています。</p>
-    <h3>診療科</h3>
-    <p>精神科・神経内科・心療内科（認知症の診療が中心です）</p>
-  </section>
-
-  <section id="kakaritsuke">
-    <h2>かかりつけ医機能について</h2>
-    <p>当院は「かかりつけ医」として、次のことを行っています。</p>
-    <ul>
-      <li>健康のご相談、医療に関するご相談</li>
-      <li>予防接種に関するご相談</li>
-      <li>介護保険の主治医意見書（介護認定に必要な医師の書類）の作成</li>
-      <li>認知症に関するご相談と、認知症の種類を見分ける診断（鑑別診断）</li>
-      <li>必要に応じた、専門の医療機関へのご紹介</li>
-      <li>ほかの医療機関へのかかり方や、お薬の内容を確認したうえでの、お薬の管理</li>
-      <li>健康診断の結果についてなど、健康管理のご相談</li>
-      <li>介護・保健・福祉のサービスについてのご相談</li>
-    </ul>
-    <h3>通院中の方が、夜間・休日に具合が悪くなったとき</h3>
-    <p>訪問看護を利用している方は、担当の訪問看護ステーションにご相談ください。訪問看護の契約がない方は、当院のLINEに病状を書き込んでください。命にかかわるときは、まず救急車を呼び、当院にもご連絡ください。</p>
-    <h3>意思決定の支援と情報の共有</h3>
-    <p>当院は、<a href="https://docs.google.com/document/d/1yFWJjm5X26X_aDS1vS2_siWF7hzaHkUSQxugrmniQk8/edit?usp=sharing" target="_blank" rel="noopener">意思決定支援のための指針</a>にもとづいて医療を行っています。ICT（パソコンやスマートフォンなどの情報通信機器）を使って、医療や介護の関係者と情報を共有できる体制を、少しずつ整えています。</p>
-  </section>
-
-  <section id="homecare">
-    <h2>在宅医療（訪問診療・往診）</h2>
-    <p>通院が難しくなった方のご自宅に、医師が伺って診療します。住み慣れた場所で過ごしたいというご本人の思いを大切にし、ご希望があればご自宅での看取りまでお支えします。</p>
-    <ul>
-      <li>定期的に伺う訪問診療と、急な体調の変化のときに伺う往診に対応しています。</li>
-      <li>内科の病気、皮膚のトラブル、床ずれ（褥瘡）の処置、点滴による治療なども、ご自宅で行います。</li>
-      <li>おひとり暮らしの方のご自宅にも伺い、日中のご自宅での暮らしを支えています。</li>
-      <li>24時間連絡がとれる体制を整えています。</li>
-      <li>緊急のときは、連携している病院への入院を手配できます。</li>
-    </ul>
-    <p>認知症の方の訪問診療で、どんなことができるか、始めるまでの流れ、よくあるご質問は、<a href="homecare/">「認知症の方の訪問診療」のページ</a>にまとめています。</p>
-    <h3>在宅医療のご相談</h3>
-    <p>ご本人・ご家族からも、担当のケアマネジャーさんからも、直接ご相談いただけます。お電話、または<a href="https://lin.ee/3VgS5kj" target="_blank" rel="noopener">LINE</a>でご連絡ください。<a href="https://docs.google.com/forms/d/e/1FAIpQLSdmz9QwO_31q-cjtAJj_XPYg8YM929Tw8uFXZ7jiwegNCY-TA/viewform" target="_blank" rel="noopener">新患申し込みフォーム</a>からも申し込めます。</p>
-    <p>お電話は、火・水・木曜日の10時〜16時にお願いします（電話 <a href="tel:05036454567">050-3645-4567</a>）。この時間内でも、診察中は電話に出られないことがあります。つながらないときや、時間外のときは、<strong>留守番電話に必ず</strong>、診察を受ける方のお名前とご用件を残してください。こちらから折り返しお電話します。</p>
-    <p class="small">※土曜日・日曜日に院長が不在のときは、当院で面談を済ませた大学の応援医師に、往診を依頼する場合があります。その際も、お電話への対応は院長またはスタッフが行います。訪問診療を受けている方には、あらかじめお伝えしています。</p>
-  </section>
-
-  <section id="online">
-    <h2>オンライン診療</h2>
-    <p>当院のオンライン診療は、ビデオ通話で行う診療です。外来に通院している方や、訪問診療を受けている方の急な体調の変化などに、外来・訪問での診察を補う形で使っています。</p>
-    <h3>対象となる方</h3>
-    <ul>
-      <li>当院に通院中、または訪問診療を受けている方で、医師がオンライン診療でもよいと判断した方です。</li>
-      <li>初診（初めての受診）は、オンラインでは行っていません。初めての方で、オンラインでの診察をご希望の方は、オンライン相談（自費、30分で15,000円）をご利用ください。オンライン相談は、診察ではありません。診断やお薬の処方は行いません。ご相談の結果、外来や訪問診療での受診、またはお近くの医療機関をご案内することがあります。</li>
-    </ul>
-    <h3>外来や訪問診療を補う形で使っています</h3>
-    <ul>
-      <li>画面ごしの診察では、体にさわったり、聴診器を当てたり、検査をしたりすることはできません。ふだんの診察は、外来または訪問で直接お会いして行い、オンライン診療はそれを補う形で組み合わせます。</li>
-      <li>オンライン診療を行うたびに、医師がオンラインで診てよいかを判断します。画面ごしでは十分に診察できないとき、具合が急に悪くなっているとき、映像や音声がうまくつながらないとき、ご本人であることが確かめられないときは、オンライン診療をやめて、外来や訪問での診察に切り替えます。ほかの医療機関をご紹介することもあります。</li>
-    </ul>
-    <h3>方法</h3>
-    <ul>
-      <li>予約制です。オンライン診療の方法（使うアプリなど）は、ご本人・ご家族と当院で相談して決めます。</li>
-      <li>最初に、お名前と生年月日を言っていただきます（ご本人の確認のため）。</li>
-      <li>静かで、ほかの人に話を聞かれにくい場所で受けてください。ご家族、訪問看護師、ケアマネジャーなどに同席をお願いすることがあります。同席する方がいるときは、最初に教えてください。</li>
-      <li>患者さんの側では、診察の録画や録音はしないでください。当院も録画・録音はしません。ただし、カルテを書くために、会話を文字にする（文字起こし）ことがあります。</li>
-      <li>当院の機器と通信は、当院が管理します。患者さんがお使いのスマートフォンやパソコン、インターネットの環境は、患者さんの側で管理してください。</li>
-    </ul>
-    <h3>急に具合が悪くなったとき</h3>
-    <p>命にかかわるときは、まず救急車（119番）を呼び、当院にもご連絡ください。当院で対応できないときは、対応できる医療機関をご案内します。夜間・休日の連絡のしかたは、「<a href="#kakaritsuke">かかりつけ医機能について</a>」の欄をご覧ください。</p>
-    <h3>費用</h3>
-    <ul>
-      <li>保険診療の自己負担分のほかに、システム利用料 1,500円をいただきます。</li>
-      <li>お薬が出る場合は、処方箋の郵送代 500円が加わります。</li>
-    </ul>
-    <p>オンライン診療は、院長 石原哲郎が行います。オンライン診療を受ける前に、<a href="https://docs.google.com/document/d/1pHE3MoQoV0aB6HH9KffgDErc2CyIH0XKyONHLxM4ahE/edit?usp=sharing" target="_blank" rel="noopener">オンライン診療の同意書</a>をご確認ください。</p>
-    <p>当院は、厚生労働省の「オンライン診療の適切な実施に関する指針」を守ってオンライン診療を行っています。対応の状況は、<a href="keiji/online-checklist.pdf">チェックリスト（PDF）</a>で公開しています。</p>
-  </section>
-
-  <section id="professionals">
-    <h2>ケアマネジャー・専門職の方へ</h2>
-    <p>ケアマネジャー、地域包括支援センター、介護の事業所、訪問看護の方などからのご相談をお受けしています。認知症と診断された方の暮らしの支え方について、一緒に考えさせてください。</p>
-    <p>院長は、自治体や医師会、介護の専門職の研修会などで、認知症の診断後支援や、ご本人の声を聴くかかわり方についての講演・研修を行っています。施設の職員の方に向けた、認知症の研修のご依頼もお受けしています。</p>
-    <ul>
-      <li>日本認知症ケア学会の大会での教育講演・シンポジウム</li>
-      <li>医師会・歯科医師会の学術講演会、かかりつけ医向けの認知症の研修</li>
-      <li>認知症疾患医療センター（地域の認知症医療の拠点となる病院）の相談員向けの研修</li>
-      <li>ケアマネジャー（介護支援専門員）の研修会、介護職の団体の講演会</li>
-      <li>自治体や地域包括支援センターが開く、市民向けの認知症の講演会</li>
-      <li>製薬会社が開く、医師向けの講演会や社員向けの勉強会（認知症の診断後支援について）</li>
-    </ul>
-    <p>くわしくは<a href="doctor/#talks">院長紹介のページ</a>をご覧ください。ご相談やご依頼は、<a href="#reserve">ご予約・お問い合わせ</a>の欄にある方法でご連絡ください。</p>
-  </section>
-
-  <section id="partners">
-    <h2>連携している医療機関</h2>
-    <h3>病院</h3>
-    <p>東北公済病院、仙台オープン病院、仙台厚生病院など</p>
-    <h3>訪問看護ステーション</h3>
-    <p>エムツー訪問看護ステーションなど</p>
-  </section>
-
-  <section id="doctor">
-    <h2>院長紹介</h2>
-    <p><strong>院長　石原 哲郎（いしはら てつろう）</strong></p>
-    <p>日本認知症学会認定 認知症専門医。日本神経学会認定 神経内科専門医。認知症サポート医（養成研修修了）。英国ブラッドフォード大学認定 認知症ケアマッピング（DCM）上級ユーザー。博士（医学）。専門は、認知症の診断と診断後支援、パーソン・センタード・ケアです。</p>
-    <h3>経歴</h3>
-    <p>2001年に山口大学医学部を卒業し、愛知県・三重県の病院で神経内科の医師として診療しました。名古屋大学大学院で博士（医学）を取得し、東北大学大学院の助教、仙台市内の診療所の院長を経て、2021年4月に当院を開業しました。2017年には、英国エディンバラ大学の客員研究員を務めました。</p>
-    <p>2010年ごろからパーソン・センタード・ケア（その人らしさを大切にするケア）を学び、介護施設でのケアの質を高める取り組みを支えてきました。開業してからは、外来診療に加えて、認知症の方が住み慣れたご自宅で暮らし続けられるよう、訪問診療を行っています。</p>
-    <p>現在は、これまでの経験を活かして、地域で暮らす認知症の人やご家族に、寄り添いながら継続して支える支援を行っています。院長は、この支援を音楽の「伴奏」にたとえています。ご本人の声を聴き、これからも続けたい暮らしを支えることです。自治体や医師会などの依頼で、認知症の診断後支援についての講演や研修も行っています。</p>
-    <a class="button" href="bansou/">「伴奏」としての診断後支援とは</a>
-    <a class="button" href="doctor/#career">くわしい経歴はこちら</a>
-    <p class="small"><a href="doctor/">院長の紹介ページ</a>では、著書、連載・論文、講演・研修、掲載情報もご覧いただけます。</p>
-    <h3>著書（いずれも中央法規出版）</h3>
-    <p>書名を押すと、中央法規出版の本の紹介ページが開きます。</p>
-    <ul>
-      <li><a href="https://www.chuohoki.co.jp/site/g/g80588173/" target="_blank" rel="noopener">『なぜ、認知症のある人とうまくかかわれないのか？ 本人の声から学ぶ実践メソッド』</a>（著、2020年）</li>
-      <li><a href="https://www.chuohoki.co.jp/site/g/g80588333/" target="_blank" rel="noopener">『認知症とともにあたりまえに生きていく 支援する、されるという立場を超えた9人の実践』</a>（矢吹知之・丹野智文と共編著、2021年）</li>
-      <li><a href="https://www.chuohoki.co.jp/site/g/g80588954/" target="_blank" rel="noopener">『図解でわかる 認知症の知識と制度・サービス』</a>（編著、2023年、第2版 2026年）</li>
-    </ul>
-    <h3>翻訳（無料でダウンロードできる冊子）</h3>
-    <ul>
-      <li><a href="dai/ninchisho-jinken.pdf">『認知症とともに生きる人の人権：お題目から現実のものに』日本語版（PDF、A4・20ページ、約2MB）</a><br>認知症の人たち自身がつくる国際的な団体「<a href="https://www.dementiaallianceinternational.org/" target="_blank" rel="noopener">国際認知症同盟（DAI）</a>」の冊子です（2016年、石原哲郎・石原育美 訳）。DAIの許可を得て掲載しています。</li>
-    </ul>
-    <h3>分担執筆（英語の本）</h3>
-    <ul>
-      <li><a href="https://montagshappen-verlag.de/produkt/liberating-structures" target="_blank" rel="noopener"><span lang="en">Liberating Structures: Stories From The Field – Collaboration Unleashed</span></a>（Anja Ebers・Birgit Nieschalk 編、ドイツ Montagshappen社、2026年5月）<br>「<span lang="en">Starting Tomorrow by Learning from Each Other</span>」の章を執筆。参加する人みんなが話し合い、知恵を出し合うための対話の方法（リベレイティング・ストラクチャー）を、世界各地の実践から紹介する本です。「認知症パートナー講座指導者養成研修」での話し合いの進め方を例に、仙台や近くの地域での、認知症があってもなくても暮らしやすい地域づくりの取り組みについて書きました。<a href="https://www.liberatingstructures.com/additional-publications" target="_blank" rel="noopener">リベレイティング・ストラクチャーの公式サイト（英語）</a>でも紹介されています。</li>
-    </ul>
-  </section>
-
-  <section id="access">
-    <h2>アクセス</h2>
-    <dl>
-      <div><dt>住所</dt><dd>〒981-0917<br>宮城県仙台市青葉区葉山町8-1</dd></div>
-      <div><dt>バス</dt><dd>仙台市営バス「長生園前」下車　徒歩2分</dd></div>
-      <div><dt>電車</dt><dd>地下鉄南北線・JR仙山線「北仙台駅」から徒歩10分</dd></div>
-      <div><dt>駐車場</dt><dd>あり（無料）</dd></div>
-    </dl>
-    <p class="small">泉区の「仙台脳とこころのクリニック」とは別の医療機関です。</p>
-    <h3>北仙台駅からの道順（徒歩約10分）</h3>
-    <div class="map">
-      <iframe title="北仙台駅から脳と心の石原クリニックまでの徒歩ルート" src="https://www.google.com/maps?saddr=%E5%8C%97%E4%BB%99%E5%8F%B0%E9%A7%85&amp;daddr=%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E8%91%89%E5%B1%B1%E7%94%BA8-1&amp;dirflg=w&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    </div>
-    <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%8C%97%E4%BB%99%E5%8F%B0%E9%A7%85&amp;destination=%E5%AE%AE%E5%9F%8E%E7%9C%8C%E4%BB%99%E5%8F%B0%E5%B8%82%E9%9D%92%E8%91%89%E5%8C%BA%E8%91%89%E5%B1%B1%E7%94%BA8-1&amp;travelmode=walking" target="_blank" rel="noopener">Googleマップで道順を開く</a>
-  </section>
+      </li></ul>
+    <!-- NOTE:END --><p><a class="go" href="note/">時期に合わせて記事を探す</a></p></div>
+  <div><h2>専門職の方へ</h2><p>講義、セミナー、ファシリテーションを行っています。</p><a class="button" href="senmon/">くわしく見る</a><h2 class="manabu">学ぶ</h2><p>院長のコラムを、いまの時期から探せます。</p><ul class="tags"><li><a class="go" href="note/#before">気になり始めたとき</a></li><li><a class="go" href="note/#diagnosis">受診と診断のころ</a></li><li><a class="go" href="note/#after">診断を受けたあと</a></li><li><a class="go" href="note/#daily">暮らしの中で困ったとき</a></li><li><a class="go" href="note/#body">体と健康の気がかり</a></li><li><a class="go" href="note/#family">介護を続けるために</a></li><li><a class="go" href="note/#end">病気が進んだとき・人生の最期</a></li><li><a class="go" href="bansou/">診断後支援</a></li></ul></div>
+</div></section>
 
 </main>
-
-<footer>
-  <p>脳と心の石原クリニック　〒981-0917 宮城県仙台市青葉区葉山町8-1</p>
-  <p><a href="keiji/">院内掲示事項</a></p>
-  <p>このホームページでは、見やすくするために、ページが見られた回数などをCloudflare Web Analyticsで数えています。お一人おひとりを追いかけたり、お名前などの個人情報を集めたりすることはありません。</p>
-</footer>
-
+<footer><div class="wrap">
+  <ul><li><a href="hajimete/">初めての方へ・ご予約</a></li><li><a href="annai/">診療のご案内</a></li><li><a href="homecare/">認知症の方の訪問診療</a></li><li><a href="note/">院長のコラム</a></li><li><a href="bansou/">診断後支援</a></li><li><a href="doctor/">院長紹介</a></li><li><a href="senmon/">専門職の方へ</a></li><li><a href="workshop/">ワークショップ</a></li><li><a href="oshirase/">お知らせ</a></li><li><a href="keiji/">院内掲示事項</a></li><li><a href="site/#barrierfree">バリアフリー方針</a></li><li><a href="site/">このサイトについて</a></li><li><a href="en/" lang=en>English</a></li></ul>
+  <p>脳と心の石原クリニック<br>〒981-0917 宮城県仙台市青葉区葉山町8-1</p>
+</div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5dd5bbaaadd24ad589e04d448c2af4e2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

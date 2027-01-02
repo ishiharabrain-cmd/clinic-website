@@ -359,124 +359,30 @@
   ]
 }
 </script>
-<style>
-  :root {
-    --ink: #2b2b2b;
-    --sub: #5a5a5a;
-    --bg: #fbf8f3;
-    --card: #ffffff;
-    --accent: #3d6b5a;
-    --accent-soft: #e6efe9;
-    --warn: #8a5a12;
-    --warn-soft: #fbf1df;
-    --line: #e4ddd2;
-  }
-  * { box-sizing: border-box; }
-  html { font-size: 112.5%; }
-  body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--bg);
-    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
-    line-height: 1.9;
-    letter-spacing: 0.02em;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.25rem; }
-  header { background: var(--accent); color: #fff; padding: 2.5rem 0 2.25rem; }
-  header .kana { font-size: 0.8rem; opacity: 0.85; margin: 0; }
-  header h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; font-weight: 700; letter-spacing: 0.06em; }
-  header .tag { margin: 0; font-size: 1.15rem; line-height: 1.7; }
-  header .place { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.85; }
-  nav { background: var(--card); border-bottom: 1px solid var(--line); }
-  nav ul { list-style: none; margin: 0; padding: 0.6rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.9rem; }
-  nav a { text-decoration: none; }
-  main { padding: 2rem 0 3rem; }
-  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem 1.5rem; margin-bottom: 1.4rem; }
-  h2 { font-size: 1.3rem; margin: 0 0 0.9rem; color: var(--accent); }
-  h3 { font-size: 1.05rem; margin: 1.3rem 0 0.3rem; }
-  p { margin: 0 0 0.9rem; }
-  p:last-child { margin-bottom: 0; }
-  .lead { font-size: 1.1rem; }
-  .tel {
-    display: inline-block; margin: 0.4rem 0 0.8rem;
-    font-size: 1.6rem; font-weight: 700; text-decoration: none;
-    background: var(--accent-soft); padding: 0.5rem 1.1rem; border-radius: 10px;
-  }
-  dl { margin: 0; }
-  dl div { display: grid; grid-template-columns: 8.5em 1fr; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
-  dl div:first-child { border-top: none; }
-  dt { font-weight: 700; color: var(--sub); }
-  dd { margin: 0; }
-  section ul:not(.news-list), section ol { margin: 0 0 0.9rem; padding-left: 1.3em; }
-  section ol { padding-left: 1.8em; }
-  section ul:not(.news-list) li, section ol li { margin-bottom: 0.3rem; }
-  .news-list { list-style: none; margin: 0; padding: 0; }
-  .news-list li { padding: 0.6rem 0; border-top: 1px solid var(--line); }
-  .news-list li:first-child { border-top: none; }
-  .news-list time { display: block; font-size: 0.85rem; color: var(--sub); }
-  .button {
-    display: inline-block; margin-top: 0.4rem; padding: 0.55rem 1.1rem;
-    border: 2px solid var(--accent); border-radius: 999px; text-decoration: none; font-weight: 700;
-  }
-  .small { font-size: 0.85rem; color: var(--sub); margin-top: 0.8rem; }
-  .map { position: relative; width: 100%; padding-top: 75%; margin: 0.4rem 0 0.9rem; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  footer { text-align: center; font-size: 0.85rem; color: var(--sub); padding: 0 0 2.5rem; }
-  @media (max-width: 560px) {
-    header h1 { font-size: 1.55rem; }
-    dl div { grid-template-columns: 1fr; gap: 0.1rem; }
-    section { padding: 1.3rem 1.1rem; }
-  }
-
-  /* 上のリボン（メニュー）を、どこまで下に読んでも画面の上に残す */
-  nav { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-  [id] { scroll-margin-top: calc(var(--nav-h, 5.1rem) + 0.7rem); }
-  @media (max-width: 760px) {
-    nav ul { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 1.2rem; }
-    nav ul::-webkit-scrollbar { display: none; }
-    [id] { scroll-margin-top: calc(var(--nav-h, 3rem) + 0.7rem); }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <p class="kana">いしはら てつろう</p>
-    <h1>石原 哲郎</h1>
-    <p class="tag">脳と心の石原クリニック 院長<br>認知症の診断と診断後支援</p>
-    <p class="place">仙台市青葉区葉山町</p>
-  </div>
-</header>
-
-<nav>
-  <div class="wrap">
-    <ul>
-      <li><a href="../">クリニックのトップへ</a></li>
-      <li><a href="#profile">専門と資格</a></li>
-      <li><a href="#career">経歴</a></li>
-      <li><a href="#books">著書</a></li>
-      <li><a href="#articles">連載・論文</a></li>
-      <li><a href="#translation">翻訳</a></li>
-      <li><a href="#talks">講演・研修</a></li>
-      <li><a href="#media">発信</a></li>
-      <li><a href="#links">掲載情報</a></li>
-    </ul>
-  </div>
-</nav>
-<script>
-/* 上に固定したメニューの高さを測り、リンクで飛んだ先が隠れないようにする */
-(function () {
-  var nav = document.querySelector('nav');
-  function fit() { document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
-  fit();
-  window.addEventListener('resize', fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(nav);
-})();
-</script>
-
-<main class="wrap">
+<a class="skip" href="#main">本文へ進む</a>
+<header class="bar"><div class="wrap">
+  <a class="name" href="../">脳と心の石原クリニック</a>
+  <nav aria-label="おもなメニュー"><ul><li><a href="../hajimete/">受診・ご予約</a></li><li><a href="../#gairai">外来診療</a></li><li><a href="../homecare/">訪問診療</a></li><li><a href="../note/">学ぶ</a></li><li><a href="../doctor/">院長紹介</a></li><li><a href="../#access">アクセス</a></li></ul></nav>
+  <details class="menu"><summary>メニュー</summary><ul><li><a href="../hajimete/">受診・ご予約</a></li><li><a href="../#gairai">外来診療</a></li><li><a href="../homecare/">訪問診療</a></li><li><a href="../note/">学ぶ</a></li><li><a href="../doctor/">院長紹介</a></li><li><a href="../#access">アクセス</a></li><li><a href="../annai/">診療のご案内</a></li><li><a href="../bansou/">診断後支援</a></li><li><a href="../senmon/">専門職の方へ</a></li><li><a href="../workshop/">ワークショップ</a></li><li><a href="../oshirase/">お知らせ</a></li><li><a href="../keiji/">院内掲示事項</a></li><li><a href="../site/#barrierfree">バリアフリー方針</a></li><li><a href="../site/">このサイトについて</a></li><li><a href="../en/" lang=en>English</a></li></ul></details>
+</div></header>
+<div class="dogu"><button type="button" class="yomib" data-yomi="ja" hidden>読み上げ</button><div class="moji" role="group" aria-label="文字の大きさ" hidden><span aria-hidden="true">文字</span><button type="button" data-moji="m" aria-pressed="false">標準</button><button type="button" data-moji="l" aria-pressed="false">大</button><button type="button" data-moji="x" aria-pressed="false">特大</button></div>
+<script>/* スマホで文字の大きさを選ぶ。選んだ大きさは、その端末の中だけに残す */
+(function(){var d=document.documentElement,k='moji',v='m';function q(){return document.querySelectorAll('.moji button')}
+function set(x){d.setAttribute('data-moji',x);q().forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-moji')===x?'true':'false')})}
+try{v=localStorage.getItem(k)||'m'}catch(e){}
+if(!/^[mlx]$/.test(v))v='m';var g=document.currentScript.previousElementSibling;g.hidden=false;set(v);
+g.addEventListener('click',function(e){var x=e.target.getAttribute('data-moji');if(!x)return;set(x);try{localStorage.setItem(k,x)}catch(e){}})})();</script></div>
+<script src="../yomiage.js" defer></script>
+<main id="main">
+<div class="ttl"><div class="wrap"><h1>石原 哲郎<span class="en">いしはら てつろう</span></h1><p>脳と心の石原クリニック 院長<br>認知症の診断と診断後支援</p></div></div>
+<div class="wrap narrow"><img class="face" src="../bansou/img/photo.webp" width="320" height="320" alt="石原哲郎 院長"></div><div class="wrap narrow"><ul class="toc" aria-label="このページの内容"><li><a class="go" href="#profile">専門と資格</a></li><li><a class="go" href="#career">経歴</a></li><li><a class="go" href="#books">著書</a></li><li><a class="go" href="#articles">連載・論文</a></li><li><a class="go" href="#translation">翻訳</a></li><li><a class="go" href="#talks">講演・研修</a></li><li><a class="go" href="#media">発信</a></li><li><a class="go" href="#manabi">学んできたこと</a></li><li><a class="go" href="#links">掲載情報</a></li></ul></div>
+<div class="old">
 
   <section id="profile">
     <h2>専門と資格</h2>
@@ -488,6 +394,9 @@
       <li>英国ブラッドフォード大学認定 認知症ケアマッピング（DCM）上級ユーザー</li>
       <li>博士（医学）</li>
     </ul>
+    <h3>これまでの診療</h3>
+    <p>日本神経学会認定 神経内科専門医として診療しながら、精神科のトレーニングを受け、内科の診療も続けてきました。救急や集中治療の経験もあります。</p>
+    <p>認知症の初期の方だけでなく、その後、暮らしに困難が増えてからのご自宅での療養や、看取りにも、積極的に関わってきました。</p>
     <h3>大切にしていること</h3>
     <p>認知症と診断されても、早い段階では介護保険のサービスを使うほどではなく、相談できる場所や地域とのつながりがないまま過ごす時期があります。これを「空白の期間」といいます。この時期のご本人とご家族を支え、「これからも続けたいこと」をうかがいながら、これまでの暮らしを続けるための工夫を一緒に考えています。</p>
     <p>認知症は、少しずつ進んでいく病気です。病気が進んでも住み慣れた自宅で暮らし続けられるよう、支えや環境を整えることは、障害のある人への「合理的配慮」（その人が社会の中で暮らしていくために必要な調整）の一つだと考えています。施設でよいケアを受けることも、大切な選択肢の一つです。そのうえで当院は、ご本人が望む限り、ご自宅で過ごせる期間が少しでも長くなることを目標にしています。「自宅か施設か」を選ぶ話し合いではなく、ご自宅で暮らし続けるための方法を、ご本人・ご家族・地域の支援者と一緒に考えていきたいと思っています。</p>
@@ -521,8 +430,8 @@
 
   <section id="books">
     <h2>著書</h2>
-    <h3>日本語の本（いずれも中央法規出版）</h3>
-    <p>書名を押すと、中央法規出版の本の紹介ページが開きます。</p>
+    <h3>日本語の本</h3>
+    <p>書名を押すと、本の紹介ページが開きます。</p>
     <ul>
       <li><a href="https://www.chuohoki.co.jp/site/g/g80588173/" target="_blank" rel="noopener">『なぜ、認知症のある人とうまくかかわれないのか？ 本人の声から学ぶ実践メソッド』</a>（著、2020年）</li>
       <li><a href="https://www.chuohoki.co.jp/site/g/g80588333/" target="_blank" rel="noopener">『認知症とともにあたりまえに生きていく 支援する、されるという立場を超えた9人の実践』</a>（矢吹知之・丹野智文と共編著、2021年）</li>
@@ -616,40 +525,50 @@
       <li>2016年　英国の認知症の人の参加を進めるネットワーク DEEP（Dementia Engagement and Empowerment Project）のガイドの日本語訳（<a href="../deep/">DEEPガイド 日本語版</a>）</li>
       <li>2017年　<a href="https://www.dementiaallianceinternational.org/" target="_blank" rel="noopener">国際認知症同盟（DAI）</a>の冊子『認知症とともに生きる人の人権：お題目から現実のものに』の日本語訳（石原哲郎・石原育美 訳。DAIの許可を得て掲載しています。<a href="../dai/ninchisho-jinken.pdf">冊子をダウンロードする（PDF、A4・20ページ、約2MB）</a>）</li>
     </ul>
-    <p>ご相談やご依頼は、クリニックのページの<a href="../#reserve">ご予約・お問い合わせ</a>の欄にある方法でご連絡ください。</p>
+    <p>ご相談やご依頼は、クリニックのページの<a href="../hajimete/#reserve">ご予約・お問い合わせ</a>の欄にある方法でご連絡ください。</p>
   </section>
 
   <section id="media">
     <h2>発信（テツ先生の認知症ラジオ）</h2>
     <p>「テツ先生」として、認知症について、ご本人やご家族、支援する方に向けてやさしく発信しています。</p>
     <ul>
-      <li><a href="https://www.youtube.com/@ti4204" target="_blank" rel="noopener">YouTube「テツ先生の認知症ラジオ」</a></li>
+      <li><a class="go" href="https://www.youtube.com/@ti4204" target="_blank" rel="noopener">YouTube「テツ先生の認知症ラジオ」</a></li>
       <li><a href="https://note.com/t_tetty" target="_blank" rel="noopener">note「テツ先生の読む認知症ラジオ」</a>（知識の記事はマガジン「認知症について教えてシリーズ」にまとめています）</li>
-      <li><a href="https://www.instagram.com/sheepclinic/" target="_blank" rel="noopener">Instagram（@sheepclinic）</a></li>
-      <li><a href="https://www.threads.com/@sheepclinic" target="_blank" rel="noopener">Threads（@sheepclinic）</a></li>
+      <li><a class="go" href="https://www.instagram.com/sheepclinic/" target="_blank" rel="noopener">Instagram（@sheepclinic）</a></li>
+      <li><a class="go" href="https://www.threads.com/@sheepclinic" target="_blank" rel="noopener">Threads（@sheepclinic）</a></li>
     </ul>
+  </section>
+
+  <section id="manabi">
+    <h2>学んできたこと</h2>
+    <div class="two wide learn"><img src="../img/sheep.jpg" width="540" height="359" alt="スコットランドの丘の斜面で草を食べる羊たち" loading="lazy">
+    <div><h3>診断のあと、1年間の支え</h3><p>スコットランドには、診断のあとの1年を支える「リンクワーカー」がいます。日本で、医師として同じ気持ちで何ができるだろう。そう考えて、2021年に当院を開きました。</p></div></div>
+    <div class="two wide learn"><img src="../img/piano.jpg" width="688" height="879" alt="グランドピアノを弾く石原院長" loading="lazy">
+    <div><h3>伴奏するように、支える</h3><p>相手の音に合わせて弾く伴奏のように、ご本人の続けたい暮らしに合わせて支える。当院の「診断後支援」は、この考え方がもとになっています。</p><p><a class="go" href="../bansou/">診断後支援について</a></p></div></div>
+    <div class="two wide learn"><img src="../img/glasgow.jpg" width="1900" height="1308" alt="グラスゴーの広場に並んで立つ、ジェームズ・マキロップさん（左）と石原院長（右）たち" loading="lazy">
+    <div><h3>町を案内してくれた人</h3><p>ジェームズ・マキロップさんは、59歳のときに血管性認知症と診断された、スコットランドの当事者活動の発起人の一人です。院長が留学したとき、78歳のマキロップさんは、バスと徒歩でグラスゴー中を案内してくれました。</p></div></div>
   </section>
 
   <section id="links">
     <h2>掲載情報</h2>
     <ul>
-      <li><a href="https://researchmap.jp/7000017772" target="_blank" rel="noopener">researchmap（研究者のプロフィール）</a></li>
-      <li><a href="https://www.city.sendai.jp/kaigo-suishin/kurashi/kenkotofukushi/korenokata/ninchisho/iryo/doctor.html" target="_blank" rel="noopener noreferrer">仙台市 認知症サポート医の名簿（脳と心の石原クリニック）</a></li>
-      <li><a href="https://nrid.nii.ac.jp/ja/nrid/1000060731437" target="_blank" rel="noopener">科学研究費助成事業データベース（KAKEN）研究者番号 60731437</a></li>
-      <li><a href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201601017651246036" target="_blank" rel="noopener">J-GLOBAL（研究者情報）</a></li>
-      <li><a href="https://dementia-japan.org/map/?prefecture=4&amp;tab=0" target="_blank" rel="noopener">日本認知症学会 認知症専門医の一覧（宮城県）</a></li>
-      <li><a href="https://www.global-nikkei.com/ifsa/22/speakers/TetsuroIshihara.html" target="_blank" rel="noopener">日経「超高齢社会の課題を解決する国際会議」登壇者紹介</a></li>
-      <li><a href="https://medjapan.org/med/ishiharatetsuro/" target="_blank" rel="noopener">MED Japan（登壇者紹介）</a></li>
-      <li><a href="https://www.ehonnavi.net/author.asp?n=124120" target="_blank" rel="noopener">絵本ナビ（著者紹介）</a></li>
+      <li><a class="go" href="https://researchmap.jp/7000017772" target="_blank" rel="noopener">researchmap（研究者のプロフィール）</a></li>
+      <li><a class="go" href="https://www.city.sendai.jp/kaigo-suishin/kurashi/kenkotofukushi/korenokata/ninchisho/iryo/doctor.html" target="_blank" rel="noopener noreferrer">仙台市 認知症サポート医の名簿（脳と心の石原クリニック）</a></li>
+      <li><a class="go" href="https://nrid.nii.ac.jp/ja/nrid/1000060731437" target="_blank" rel="noopener">科学研究費助成事業データベース（KAKEN）研究者番号 60731437</a></li>
+      <li><a class="go" href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201601017651246036" target="_blank" rel="noopener">J-GLOBAL（研究者情報）</a></li>
+      <li><a class="go" href="https://dementia-japan.org/map/?prefecture=4&amp;tab=0" target="_blank" rel="noopener">日本認知症学会 認知症専門医の一覧（宮城県）</a></li>
+      <li><a class="go" href="https://www.global-nikkei.com/ifsa/22/speakers/TetsuroIshihara.html" target="_blank" rel="noopener">日経「超高齢社会の課題を解決する国際会議」登壇者紹介</a></li>
+      <li><a class="go" href="https://medjapan.org/med/ishiharatetsuro/" target="_blank" rel="noopener">MED Japan（登壇者紹介）</a></li>
+      <li><a class="go" href="https://www.ehonnavi.net/author.asp?n=124120" target="_blank" rel="noopener">絵本ナビ（著者紹介）</a></li>
     </ul>
   </section>
 
+</div>
 </main>
-
-<footer>
-  <p><a href="../">脳と心の石原クリニック</a>　〒981-0917 宮城県仙台市青葉区葉山町8-1</p>
-</footer>
-
+<footer><div class="wrap">
+  <ul><li><a href="../hajimete/">初めての方へ・ご予約</a></li><li><a href="../annai/">診療のご案内</a></li><li><a href="../homecare/">認知症の方の訪問診療</a></li><li><a href="../note/">院長のコラム</a></li><li><a href="../bansou/">診断後支援</a></li><li><a href="../doctor/">院長紹介</a></li><li><a href="../senmon/">専門職の方へ</a></li><li><a href="../workshop/">ワークショップ</a></li><li><a href="../oshirase/">お知らせ</a></li><li><a href="../keiji/">院内掲示事項</a></li><li><a href="../site/#barrierfree">バリアフリー方針</a></li><li><a href="../site/">このサイトについて</a></li><li><a href="../en/" lang=en>English</a></li></ul>
+  <p>脳と心の石原クリニック<br>〒981-0917 宮城県仙台市青葉区葉山町8-1</p>
+</div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5dd5bbaaadd24ad589e04d448c2af4e2"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

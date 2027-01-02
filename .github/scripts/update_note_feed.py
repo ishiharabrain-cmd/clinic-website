@@ -18,7 +18,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 FEED_URL = "https://note.com/t_tetty/rss"
-MAX_ITEMS = 10
+MAX_ITEMS = 3
 # 題名の末尾にある番組名は、一覧では省く（欄の見出しで分かるため）
 TITLE_SUFFIXES = ("｜テツ先生の認知症ラジオ", "|テツ先生の認知症ラジオ", "｜読むラジオ", "|読むラジオ")
 JST = timezone(timedelta(hours=9))
