@@ -34,7 +34,7 @@
     3: function () { return [mae() ? ['kizuki', denwa() ? '今は、このご相談をお受けできません。' : val('kizuki').length ? '' : ANY + 'ないときは「どれもない」を選んでください。'] : ['kizuki', '']]; },
     4: function () { return [t('pname', 'お名前を入れてください。'), t('kana', 'ふりがなを入れてください。'), ['birth', birth().e || '', 'by']]; },
     5: function () { return [pick('area', ONE), one('area') === '仙台市の外' ? t('city', '市町村の名前を入れてください。') : ['city', ''], t('addr', '町名と番地を入れてください。')]; },
-    6: function () { var n = num(one('tel')); return [self() ? ['cname', ''] : t('cname', 'お電話に出る方のお名前を入れてください。'), ['tel', !n ? '電話番号を入れてください。' : /^0\d{9,10}$/.test(n) ? '' : '電話番号の数字が足りないか、多いようです。もう一度お確かめください。'], pick('time', ANY), ['mail', !one('mail') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(one('mail').normalize('NFKC')) ? '' : 'メールアドレスを、もう一度お確かめください。']]; },
+    6: function () { var n = num(one('tel')); return [self() ? ['cname', ''] : t('cname', 'お電話に出る方のお名前を入れてください。'), ['tel', !n ? '電話番号を入れてください。' : /^0\d{9,10}$/.test(n) ? '' : '電話番号の数字が足りないか、多いようです。もう一度お確かめください。'], pick('time', ANY), pick('reply', ANY), ['mail', !has('reply', 'メール') ? '' : !one('mail') ? 'メールアドレスを入れてください。' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(one('mail').normalize('NFKC')) ? '' : 'メールアドレスを、もう一度お確かめください。']]; },
     7: function () { return [pick('past', ONE + '迷うときは「わからない」で大丈夫です。')]; },
     8: function () { return [pick('intro', ONE), one('intro') === 'いる' ? t('iname', 'ご紹介者のお名前を入れてください。') : ['iname', '']]; },
     9: function () { return [pick('ok', '上の説明を読んで、「読みました。同意します」を押してください。')]; }
@@ -56,7 +56,7 @@
      [3, 'くわしいこと', (mae() ? [['当てはまる症状', J('kizuki')]] : []).concat([['症状や、心配なこと', one('memo')]])],
      [4, '診察を受ける方', [['お名前', one('pname') + '（' + one('kana') + '）'], ['生年月日', birth().s]]],
      [5, 'ご住所', [['', (one('area') === '仙台市の外' ? one('city') : '仙台市' + one('area')) + ' ' + one('addr')]]],
-     [6, 'ご連絡先', [['お電話に出る方', self() ? 'ご本人' : one('cname') + (one('rel') ? '（' + one('rel') + '）' : '')], ['電話番号', one('tel')], ['お電話しやすい時間', J('time')], ['ご希望の曜日', J('day')], ['メールアドレス', one('mail')]]],
+     [6, 'ご連絡先', [['お電話に出る方', self() ? 'ご本人' : one('cname') + (one('rel') ? '（' + one('rel') + '）' : '')], ['電話番号', one('tel')], ['お電話しやすい時間', J('time')], ['返信の方法', J('reply')], ...(has('reply', 'メール') ? [['メールアドレス', one('mail')]] : [])].concat(has('hope', '外来を受診したい') ? [['外来のご希望の曜日', J('day')]] : [], has('hope', '家に来てほしい') ? [['訪問がむずかしい曜日', J('ngday')]] : [])],
      [7, 'これまでの病院とお薬', [['今回の症状での受診・診断', one('past') + (one('past') === 'ある' && one('hosp') ? '（' + one('hosp') + '）' : '')], ...(one('past') === 'ある' ? [['診断された病名', one('dx')]] : []), ['ほかに通っている病院', one('other')], ['飲んでいるお薬', one('drug')], ['アレルギー', one('alle')], ['かかりつけ医', one('kakari')]]],
      [8, 'ご紹介者と介護保険', [['ご紹介者', one('intro') === 'いる' ? one('iname') : 'いない'], ['介護保険の認定', one('kaigo')], ['ケアマネジャー', one('cm')], ['地域包括支援センター', one('hokatsu')]]]
     ].forEach(function (g) {
@@ -128,10 +128,10 @@
     for (var i = 0; i < 40 && !token && !ask; i++) { human(); await wait(500); }
     if (!token) { state(false); say(ask ? 'box' : 'robot'); return; }
     var p = { id: id, token: token, sec: Math.round((Date.now() - opened) / 1000), website: one('website'), birth: birth().iso };
-    ['who', 'memo', 'pname', 'kana', 'area', 'addr', 'tel', 'mail', 'past', 'other', 'drug', 'alle', 'kakari', 'intro', 'kaigo', 'cm', 'hokatsu', 'ok'].forEach(function (n) { p[n] = one(n); });
-    ['hope', 'time', 'day'].forEach(function (n) { p[n] = val(n); }); p.what = koto(); p.kizuki = mae() ? val('kizuki') : [];
+    ['who', 'memo', 'pname', 'kana', 'area', 'addr', 'tel', 'past', 'other', 'drug', 'alle', 'kakari', 'intro', 'kaigo', 'cm', 'hokatsu', 'ok'].forEach(function (n) { p[n] = one(n); });
+    ['hope', 'time', 'reply'].forEach(function (n) { p[n] = val(n); }); p.what = koto(); p.kizuki = mae() ? val('kizuki') : [];
     /* 画面に出ていない欄は送らない */
-    p.cname = self() ? '' : one('cname'); p.rel = self() ? '' : one('rel'); p.city = one('area') === '仙台市の外' ? one('city') : ''; p.hosp = one('past') === 'ある' ? one('hosp') : ''; p.dx = one('past') === 'ある' ? one('dx') : ''; p.iname = one('intro') === 'いる' ? one('iname') : '';
+    p.day = has('hope', '外来を受診したい') ? val('day') : []; p.ngday = has('hope', '家に来てほしい') ? val('ngday') : []; p.mail = has('reply', 'メール') ? one('mail') : ''; p.cname = self() ? '' : one('cname'); p.rel = self() ? '' : one('rel'); p.city = one('area') === '仙台市の外' ? one('city') : ''; p.hosp = one('past') === 'ある' ? one('hosp') : ''; p.dx = one('past') === 'ある' ? one('dx') : ''; p.iname = one('intro') === 'いる' ? one('iname') : '';
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000), r = null;
     try { r = await (await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(p), signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })).json(); } catch (e) { r = null; }
     clearTimeout(timer); token = ''; again = true; state(false); /* 確認のしるしは1回きり */
@@ -145,14 +145,14 @@
     var me = self(), nz = $('nozo'), home = has('hope', '家に来てほしい'), out = one('area') === '仙台市の外';
     nz.hidden = me; if (me) nz.querySelector('input').checked = false; /* ご自分の相談のときは出さない */
     $('k-cname').hidden = me; $('k-rel').hidden = me; $('k-city').hidden = !out; $('k-hosp').hidden = $('k-dx').hidden = one('past') !== 'ある'; $('k-kizuki').hidden = !mae(); $('k-kuwa').hidden = denwa();
-    note('s-kizuki', [(has('kizuki', '手足に力が入りにくい、まひがある') || has('kizuki', '飲み込みにくい、むせる、ろれつが回らない')) && '急に始まったときは、このフォームで待たずに、すぐに救急車（119番）を呼んでください。']); $('k-iname').hidden = one('intro') !== 'いる';
+    note('s-kizuki', [(has('kizuki', '手足に力が入りにくい、まひがある') || has('kizuki', '飲み込みにくい、むせる、ろれつが回らない')) && '急に始まったときは、このフォームで待たずに、すぐに救急車（119番）を呼んでください。']); $('g-day').hidden = !has('hope', '外来を受診したい'); $('g-ngday').hidden = !home; $('k-mail').hidden = !has('reply', 'メール'); $('k-iname').hidden = one('intro') !== 'いる';
     note('s-hope', [home && '訪問診療は、ご自宅で暮らし続けたい方が対象です。すでに主治医がいる方と、施設に入所している方は、原則としてお受けしていません。迷うときは、そのままお進みください。']);
     note('s-what', [has('what', '本人が受診を望んでいない') && 'ご本人が望んでいないときも、まずはご家族や支援している方からご相談ください。']);
     note('s-area', [out && home && '訪問診療は、仙台市の外では、仙塩地区の一部に、ご紹介のある方に限って伺っています。']);
     note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、受診のときに紹介状が必要です。今、手元になくても大丈夫です。']);
   }
   f.addEventListener('change', function (e) {
-    var no = { nou: 'なし', kizuki: 'どれもない', day: 'どの曜日でもよい' }[e.target.name];
+    var no = { nou: 'なし', kizuki: 'どれもない', day: 'どの曜日でもよい', ngday: '特にない' }[e.target.name];
     if (no && e.target.checked) els(e.target.name).forEach(function (x) { if (x !== e.target && (e.target.value === no || x.value === no)) x.checked = false; }); /* 「ない」は、ほかと同時に選べない */
     hints(); check(now, false, true); if (denwa()) $('e-kizuki').textContent = ''; }); /* 案内が出ているときは、赤い注意を出さない */
   addEventListener('beforeunload', function (e) { if (now > 0 && now <= LAST && (one('who') || one('pname'))) e.preventDefault(); });
