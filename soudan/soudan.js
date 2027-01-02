@@ -22,7 +22,7 @@
   }
   /* 「特にない」の方には、次のページで症状の一覧を見てもらう */
   function mae() { return has('nou', 'なし'); }
-  /* それでもどれもなく、気持ちのご相談だけの方は、お受けしていないことと、ほかの相談先をご案内する */
+  /* それでもどれもなく、気持ちのご相談だけの方は、今はお受けできないことと、ほかの相談先をご案内する */
   function denwa() { return mae() && has('kizuki', 'どれもない') && has('what', '気持ちの落ち込みや不安'); }
   function koto() { return (mae() ? [has('kizuki', 'どれもない') ? '脳の症状は特にない' : '脳の症状に心当たりがある'] : val('nou')).concat(val('what')); }
   function t(n, m) { return [n, one(n) ? '' : m]; }
