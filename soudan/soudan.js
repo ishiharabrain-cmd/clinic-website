@@ -18,10 +18,10 @@
     if (!y || !m || !d) return { e: '年・月・日を、数字で入れてください。' };
     var Y = base[g] + y, t = new Date(Y, m - 1, d), n = new Date(), a = n.getFullYear() - Y - (n < new Date(n.getFullYear(), m - 1, d) ? 1 : 0);
     if (y > max[g] || t.getFullYear() !== Y || t.getMonth() !== m - 1 || t.getDate() !== d || a < 0 || a > 120) return { e: '生年月日を、もう一度お確かめください。' };
-    return { age: a, iso: Y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2), s: (g === '西暦' ? '' : g) + y + '年' + m + '月' + d + '日（' + a + '歳）' };
+    return { iso: Y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2), s: (g === '西暦' ? '' : g) + y + '年' + m + '月' + d + '日（' + a + '歳）' };
   }
-  /* 75歳未満で、気持ちの落ち込みや不安のご相談。受け口（Code.gs の kokoro_）と同じ決め方にする */
-  function kokoro() { return has('what', '気持ちの落ち込みや不安') && birth().age < 75; }
+  /* 気持ちの落ち込みや不安のご相談には、紹介状のことも聞く */
+  function kokoro() { return has('what', '気持ちの落ち込みや不安'); }
   function t(n, m) { return [n, one(n) ? '' : m]; }
   function pick(n, m) { return [n, val(n).length ? '' : m]; }
   var ONE = 'どれか1つを選んでください。', ANY = '1つ以上選んでください。';
@@ -31,7 +31,7 @@
     4: function () { return [t('pname', 'お名前を入れてください。'), t('kana', 'ふりがなを入れてください。'), ['birth', birth().e || '', 'by']]; },
     5: function () { return [pick('area', ONE), one('area') === '仙台市の外' ? t('city', '市町村の名前を入れてください。') : ['city', ''], t('addr', '町名と番地を入れてください。')]; },
     6: function () { var n = num(one('tel')); return [self() ? ['cname', ''] : t('cname', 'お電話に出る方のお名前を入れてください。'), ['tel', !n ? '電話番号を入れてください。' : /^0\d{9,10}$/.test(n) ? '' : '電話番号の数字が足りないか、多いようです。もう一度お確かめください。'], pick('time', ANY), ['mail', !one('mail') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(one('mail').normalize('NFKC')) ? '' : 'メールアドレスを、もう一度お確かめください。']]; },
-    7: function () { var k = kokoro(); return [pick('past', ONE + '迷うときは「わからない」で大丈夫です。'), k ? pick('kokoro', '上の説明を読んで、「わかりました。同意します」を押してください。') : ['kokoro', ''], k ? pick('letter', ONE + '迷うときは「わからない」で大丈夫です。') : ['letter', '']]; },
+    7: function () { var k = kokoro(); return [pick('past', ONE + '迷うときは「わからない」で大丈夫です。'), k ? pick('letter', ONE + '迷うときは「わからない」で大丈夫です。') : ['letter', '']]; },
     8: function () { return [pick('intro', ONE), one('intro') === 'いる' ? t('iname', 'ご紹介者のお名前を入れてください。') : ['iname', '']]; },
     9: function () { return [pick('ok', '上の説明を読んで、「読みました。同意します」を押してください。')]; }
   };
@@ -53,7 +53,7 @@
      [4, '診察を受ける方', [['お名前', one('pname') + '（' + one('kana') + '）'], ['生年月日', birth().s]]],
      [5, 'ご住所', [['', (one('area') === '仙台市の外' ? one('city') : '仙台市' + one('area')) + ' ' + one('addr')]]],
      [6, 'ご連絡先', [['お電話に出る方', self() ? 'ご本人' : one('cname') + (one('rel') ? '（' + one('rel') + '）' : '')], ['電話番号', one('tel')], ['お電話しやすい時間', J('time')], ['メールアドレス', one('mail')]]],
-     [7, 'これまでの病院とお薬', [['今回の症状での受診', one('past') + (one('past') === 'ある' && one('hosp') ? '（' + one('hosp') + '）' : '')], ['ほかに通っている病院', one('other')], ['飲んでいるお薬', one('drug')], ['アレルギー', one('alle')], ['かかりつけ医', one('kakari')]].concat(kokoro() ? [['お受けできるか分からないことの確認', one('kokoro')], ['診療情報提供書（紹介状）', one('letter')]] : [])],
+     [7, 'これまでの病院とお薬', [['今回の症状での受診', one('past') + (one('past') === 'ある' && one('hosp') ? '（' + one('hosp') + '）' : '')], ['ほかに通っている病院', one('other')], ['飲んでいるお薬', one('drug')], ['アレルギー', one('alle')], ['かかりつけ医', one('kakari')]].concat(kokoro() ? [['診療情報提供書（紹介状）', one('letter')]] : [])],
      [8, 'ご紹介者と介護保険', [['ご紹介者', one('intro') === 'いる' ? one('iname') : 'いない'], ['介護保険の認定', one('kaigo')], ['ケアマネジャーなど', one('cm')]]]
     ].forEach(function (g) {
       var d = D.createElement('div'), h = D.createElement('h2'), b = D.createElement('button'), l = D.createElement('dl'), w = D.createElement('div');
@@ -125,7 +125,7 @@
     ['who', 'memo', 'pname', 'kana', 'area', 'addr', 'tel', 'mail', 'past', 'other', 'drug', 'alle', 'kakari', 'intro', 'kaigo', 'cm', 'ok'].forEach(function (n) { p[n] = one(n); });
     ['hope', 'what', 'time'].forEach(function (n) { p[n] = val(n); });
     /* 画面に出ていない欄は送らない */
-    p.cname = self() ? '' : one('cname'); p.rel = self() ? '' : one('rel'); p.city = one('area') === '仙台市の外' ? one('city') : ''; p.hosp = one('past') === 'ある' ? one('hosp') : ''; p.iname = one('intro') === 'いる' ? one('iname') : ''; p.kokoro = kokoro() ? one('kokoro') : ''; p.letter = kokoro() ? one('letter') : '';
+    p.cname = self() ? '' : one('cname'); p.rel = self() ? '' : one('rel'); p.city = one('area') === '仙台市の外' ? one('city') : ''; p.hosp = one('past') === 'ある' ? one('hosp') : ''; p.iname = one('intro') === 'いる' ? one('iname') : ''; p.letter = kokoro() ? one('letter') : '';
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000), r = null;
     try { r = await (await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(p), signal: stop.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })).json(); } catch (e) { r = null; }
     clearTimeout(timer); token = ''; again = true; state(false); /* 確認のしるしは1回きり */
@@ -140,7 +140,7 @@
     nz.hidden = me; if (me) nz.querySelector('input').checked = false; /* ご自分の相談のときは出さない */
     $('k-cname').hidden = me; $('k-rel').hidden = me; $('k-city').hidden = !out; $('k-hosp').hidden = one('past') !== 'ある'; $('k-kokoro').hidden = !kokoro(); $('k-iname').hidden = one('intro') !== 'いる';
     note('s-hope', [home && '訪問診療は、ご自宅で暮らし続けたい方が対象です。すでに主治医がいる方と、施設に入所している方は、原則としてお受けしていません。迷うときは、そのままお進みください。']);
-    note('s-what', [has('what', '本人が受診を望んでいない') && 'ご本人が望んでいないときも、まずはご家族や支援している方からご相談ください。', has('what', '気持ちの落ち込みや不安') && '認知症に関わる落ち込みや不安は、ご相談をお受けします。75歳未満の方は、現在お受けできるかどうか分かりません。あとの質問で、くわしくご説明します。']);
+    note('s-what', [has('what', '本人が受診を望んでいない') && 'ご本人が望んでいないときも、まずはご家族や支援している方からご相談ください。', kokoro() && '認知症に関わる落ち込みや不安は、ご相談をお受けします。', kokoro() && '認知症の症状がなく、心の病気だけのご相談の方には、精神科や心療内科など、ほかの医療機関の受診をお勧めしています。お受けする場合も、診療情報提供書（紹介状）が必要になることがあります。それでもよろしければ、このままお進みください。']);
     note('s-area', [out && home && '訪問診療は、仙台市の外では、仙塩地区の一部に、ご紹介のある方に限って伺っています。']);
     note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、受診のときに紹介状が必要です。今、手元になくても大丈夫です。']);
   }
