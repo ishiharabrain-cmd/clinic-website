@@ -65,6 +65,11 @@ g.addEventListener('click',function(e){var x=e.target.getAttribute('data-moji');
 <section data-s="7" hidden><h1 tabindex="-1">これまでの病院とお薬</h1><fieldset id="g-past" aria-describedby="e-past"><legend class="ran"><b class="hi">必須</b><span>今回の症状で、病院にかかったことはありますか</span></legend><p class="err" id="e-past" role="alert"></p><div class="era"><label><input type="radio" name="past" value="ある"><span>ある</span></label><label><input type="radio" name="past" value="ない"><span>ない</span></label><label><input type="radio" name="past" value="わからない"><span>わからない</span></label></div></fieldset>
 <p class="shirase" id="s-past" role="status"></p>
 <div class="ko" id="k-hosp" hidden><label class="ran" for="hosp"><b class="nin">書かなくても大丈夫</b><span>いつごろ、どこの病院ですか</span><small>例：2年前から、○○病院の脳神経内科</small></label><p class="err" id="e-hosp" role="alert"></p><input id="hosp" name="hosp" type="text" maxlength="200" aria-describedby="e-hosp" autocomplete="off"></div>
+<div id="k-kokoro" hidden>
+<div class="waku"><p><strong>75歳未満の方の、気持ちの落ち込みや不安などのご相談について</strong><br>現在、お受けできるかどうかは、お送りいただいた時点では分かりません。お話をうかがったうえで、お受けできないこともあります。お受けする場合は、診療情報提供書（紹介状）をお願いしています。</p></div>
+<fieldset id="g-kokoro" aria-describedby="e-kokoro"><legend class="ran"><b class="hi">必須</b><span>お受けできるか分からないことの確認</span></legend><p class="err" id="e-kokoro" role="alert"></p><div class="era"><label><input type="checkbox" name="kokoro" value="わかりました。同意します"><span>わかりました。同意します</span></label></div></fieldset>
+<fieldset id="g-letter" aria-describedby="e-letter"><legend class="ran"><b class="hi">必須</b><span>診療情報提供書（紹介状）をもらえますか</span><small>今かかっている病院や、前にかかった病院に書いてもらう手紙です。</small></legend><p class="err" id="e-letter" role="alert"></p><div class="era"><label><input type="radio" name="letter" value="もらえる"><span>もらえる</span></label><label><input type="radio" name="letter" value="もらえない"><span>もらえない</span></label><label><input type="radio" name="letter" value="わからない"><span>わからない</span></label><label><input type="radio" name="letter" value="かかったことのある病院がない"><span>かかったことのある病院がない</span></label></div></fieldset>
+</div>
 <div class="ko" id="k-other"><label class="ran" for="other"><b class="nin">書かなくても大丈夫</b><span>ほかに通っている病院</span><small>例：○○内科（高血圧）</small></label><p class="err" id="e-other" role="alert"></p><input id="other" name="other" type="text" maxlength="200" aria-describedby="e-other" autocomplete="off"></div>
 <div class="ko" id="k-drug"><label class="ran" for="drug"><b class="nin">書かなくても大丈夫</b><span>飲んでいるお薬</span><small>お薬手帳を見て、分かる範囲でお書きください。</small></label><p class="err" id="e-drug" role="alert"></p><input id="drug" name="drug" type="text" maxlength="200" aria-describedby="e-drug" autocomplete="off"></div>
 <div class="ko" id="k-alle"><label class="ran" for="alle"><b class="nin">書かなくても大丈夫</b><span>お薬や食べ物のアレルギー</span></label><p class="err" id="e-alle" role="alert"></p><input id="alle" name="alle" type="text" maxlength="200" aria-describedby="e-alle" autocomplete="off"></div>
@@ -85,6 +90,6 @@ g.addEventListener('click',function(e){var x=e.target.getAttribute('data-moji');
   <ul><li><a href="../hajimete/">初めての方へ・ご予約</a></li><li><a href="../annai/">診療のご案内</a></li><li><a href="../homecare/">認知症の方の訪問診療</a></li><li><a href="../note/">院長のコラム</a></li><li><a href="../bansou/">診断後支援</a></li><li><a href="../doctor/">院長紹介</a></li><li><a href="../senmon/">専門職の方へ</a></li><li><a href="../workshop/">ワークショップ</a></li><li><a href="../oshirase/">お知らせ</a></li><li><a href="../keiji/">院内掲示事項</a></li><li><a href="../site/#barrierfree">バリアフリー方針</a></li><li><a href="../site/">このサイトについて</a></li><li><a href="../en/" lang=en>English</a></li></ul>
   <p>脳と心の石原クリニック<br>〒981-0917 宮城県仙台市青葉区葉山町8-1</p>
 </div></footer>
-<script src="soudan.js?v=3" defer></script>
+<script src="soudan.js?v=4" defer></script>
 </body>
 </html>
