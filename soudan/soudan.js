@@ -2,7 +2,7 @@
    受け口は Apps Script（コードは非公開の ishihara-workspace/apps/soudan-form）。選択肢の言葉を変えるときは、受け口もそろえる */
 (function () {
   /* 受け口のURLと、Turnstile のサイトキー（どちらも公開してよいもの。秘密鍵はここに書かない） */
-  var ENDPOINT = '', SITEKEY = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby-JpKfFx0LD0RinMoon86RGotNX1QxHa0n4lKAWxd6c9oAhPVh_7l6vabdAvJ_M_dckw/exec', SITEKEY = '0x4AAAAAAHNucjaG-mI-m7KA';
   var D = document, f = D.querySelector('form'), secs = [].slice.call(D.querySelectorAll('[data-s]')), now = 0, back = false, LAST = 9;
   var foot = D.querySelector('.ashi'), next = foot.querySelector('.tsugi'), prog = D.querySelector('.susumi');
   function $(i) { return D.getElementById(i); }
