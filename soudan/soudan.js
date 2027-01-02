@@ -20,15 +20,18 @@
     if (y > max[g] || t.getFullYear() !== Y || t.getMonth() !== m - 1 || t.getDate() !== d || a < 0 || a > 120) return { e: '生年月日を、もう一度お確かめください。' };
     return { iso: Y + '-' + ('0' + m).slice(-2) + '-' + ('0' + d).slice(-2), s: (g === '西暦' ? '' : g) + y + '年' + m + '月' + d + '日（' + a + '歳）' };
   }
-  /* 脳の症状がなく、気持ちのご相談だけの方は、フォームでは進まず、お電話をご案内する */
-  function denwa() { return has('nou', 'なし') && has('what', '気持ちの落ち込みや不安'); }
-  function koto() { return val('nou').filter(function (v) { return v !== 'なし'; }).concat(val('what')); }
+  /* 「特にない」の方には、次のページで症状の一覧を見てもらう */
+  function mae() { return has('nou', 'なし'); }
+  /* それでもどれもなく、気持ちのご相談だけの方は、お受けしていないことと、ほかの相談先をご案内する */
+  function denwa() { return mae() && has('kizuki', 'どれもない') && has('what', '気持ちの落ち込みや不安'); }
+  function koto() { return (mae() ? [has('kizuki', 'どれもない') ? '脳の症状は特にない' : '脳の症状に心当たりがある'] : val('nou')).concat(val('what')); }
   function t(n, m) { return [n, one(n) ? '' : m]; }
   function pick(n, m) { return [n, val(n).length ? '' : m]; }
   var ONE = 'どれか1つを選んでください。', ANY = '1つ以上選んでください。';
   var rule = {
     1: function () { return [pick('who', ONE)]; },
-    2: function () { return [pick('hope', ANY + '迷うときは「まず相談したい」で大丈夫です。'), pick('nou', ANY + '迷うときは「あるかどうか分からない」で大丈夫です。'), ['what', denwa() ? '心の病気だけのご相談は、下のご案内をお読みください。' : koto().length || !val('nou').length ? '' : '「特にない」のときは、お困りのことを1つ以上選んでください。迷うときは「その他」で大丈夫です。']]; },
+    2: function () { return [pick('hope', ANY + '迷うときは「まず相談したい」で大丈夫です。'), pick('nou', ANY + '迷うときは「あるかどうか分からない」で大丈夫です。')]; },
+    3: function () { return [mae() ? ['kizuki', denwa() ? '心の病気だけのご相談は、下のご案内をお読みください。' : val('kizuki').length ? '' : ANY + 'ないときは「どれもない」を選んでください。'] : ['kizuki', '']]; },
     4: function () { return [t('pname', 'お名前を入れてください。'), t('kana', 'ふりがなを入れてください。'), ['birth', birth().e || '', 'by']]; },
     5: function () { return [pick('area', ONE), one('area') === '仙台市の外' ? t('city', '市町村の名前を入れてください。') : ['city', ''], t('addr', '町名と番地を入れてください。')]; },
     6: function () { var n = num(one('tel')); return [self() ? ['cname', ''] : t('cname', 'お電話に出る方のお名前を入れてください。'), ['tel', !n ? '電話番号を入れてください。' : /^0\d{9,10}$/.test(n) ? '' : '電話番号の数字が足りないか、多いようです。もう一度お確かめください。'], pick('time', ANY), ['mail', !one('mail') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(one('mail').normalize('NFKC')) ? '' : 'メールアドレスを、もう一度お確かめください。']]; },
@@ -50,7 +53,7 @@
     var J = function (n) { return val(n).join('、'); }, box = $('matome'); box.textContent = '';
     [[1, 'どなたのご相談', [['', J('who')]]],
      [2, 'ご希望と、お困りのこと', [['ご希望', J('hope')], ['お困りのこと', koto().join('、')]]],
-     [3, 'くわしいこと', [['', one('memo')]]],
+     [3, 'くわしいこと', (mae() ? [['当てはまる症状', J('kizuki')]] : []).concat([['症状や、心配なこと', one('memo')]])],
      [4, '診察を受ける方', [['お名前', one('pname') + '（' + one('kana') + '）'], ['生年月日', birth().s]]],
      [5, 'ご住所', [['', (one('area') === '仙台市の外' ? one('city') : '仙台市' + one('area')) + ' ' + one('addr')]]],
      [6, 'ご連絡先', [['お電話に出る方', self() ? 'ご本人' : one('cname') + (one('rel') ? '（' + one('rel') + '）' : '')], ['電話番号', one('tel')], ['お電話しやすい時間', J('time')], ['メールアドレス', one('mail')]]],
@@ -124,7 +127,7 @@
     if (!token) { state(false); say(ask ? 'box' : 'robot'); return; }
     var p = { id: id, token: token, sec: Math.round((Date.now() - opened) / 1000), website: one('website'), birth: birth().iso };
     ['who', 'memo', 'pname', 'kana', 'area', 'addr', 'tel', 'mail', 'past', 'other', 'drug', 'alle', 'kakari', 'intro', 'kaigo', 'cm', 'ok'].forEach(function (n) { p[n] = one(n); });
-    ['hope', 'time'].forEach(function (n) { p[n] = val(n); }); p.what = koto();
+    ['hope', 'time'].forEach(function (n) { p[n] = val(n); }); p.what = koto(); p.kizuki = mae() ? val('kizuki') : [];
     /* 画面に出ていない欄は送らない */
     p.cname = self() ? '' : one('cname'); p.rel = self() ? '' : one('rel'); p.city = one('area') === '仙台市の外' ? one('city') : ''; p.hosp = one('past') === 'ある' ? one('hosp') : ''; p.iname = one('intro') === 'いる' ? one('iname') : '';
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000), r = null;
@@ -139,15 +142,17 @@
   function hints() {
     var me = self(), nz = $('nozo'), home = has('hope', '家に来てほしい'), out = one('area') === '仙台市の外';
     nz.hidden = me; if (me) nz.querySelector('input').checked = false; /* ご自分の相談のときは出さない */
-    $('k-cname').hidden = me; $('k-rel').hidden = me; $('k-city').hidden = !out; $('k-hosp').hidden = one('past') !== 'ある'; $('k-tel').hidden = !denwa(); next.hidden = now === 2 && denwa(); $('k-iname').hidden = one('intro') !== 'いる';
+    $('k-cname').hidden = me; $('k-rel').hidden = me; $('k-city').hidden = !out; $('k-hosp').hidden = one('past') !== 'ある'; $('k-kizuki').hidden = !mae(); $('k-tel').hidden = !denwa(); $('k-kuwa').hidden = denwa(); next.hidden = now === 3 && denwa();
+    note('s-kizuki', [(has('kizuki', '手足に力が入りにくい、まひがある') || has('kizuki', '飲み込みにくい、むせる、ろれつが回らない')) && '急に始まったときは、このフォームで待たずに、すぐに救急車（119番）を呼んでください。']); $('k-iname').hidden = one('intro') !== 'いる';
     note('s-hope', [home && '訪問診療は、ご自宅で暮らし続けたい方が対象です。すでに主治医がいる方と、施設に入所している方は、原則としてお受けしていません。迷うときは、そのままお進みください。']);
     note('s-what', [has('what', '本人が受診を望んでいない') && 'ご本人が望んでいないときも、まずはご家族や支援している方からご相談ください。']);
     note('s-area', [out && home && '訪問診療は、仙台市の外では、仙塩地区の一部に、ご紹介のある方に限って伺っています。']);
     note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、受診のときに紹介状が必要です。今、手元になくても大丈夫です。']);
   }
   f.addEventListener('change', function (e) {
-    if (e.target.name === 'nou' && e.target.checked) els('nou').forEach(function (x) { if (x !== e.target && (e.target.value === 'なし' || x.value === 'なし')) x.checked = false; }); /* 「特にない」は、ほかと同時に選べない */
-    hints(); check(now, false, true); if (denwa()) $('e-what').textContent = ''; }); /* 案内が出ているときは、赤い注意を出さない */
+    var no = { nou: 'なし', kizuki: 'どれもない' }[e.target.name];
+    if (no && e.target.checked) els(e.target.name).forEach(function (x) { if (x !== e.target && (e.target.value === no || x.value === no)) x.checked = false; }); /* 「ない」は、ほかと同時に選べない */
+    hints(); check(now, false, true); if (denwa()) $('e-kizuki').textContent = ''; }); /* 案内が出ているときは、赤い注意を出さない */
   addEventListener('beforeunload', function (e) { if (now > 0 && now <= LAST && (one('who') || one('pname'))) e.preventDefault(); });
   if (location.hash && location.hash !== '#s0') history.replaceState(null, '', '#s0');
   draw(0, true);

@@ -20,3 +20,4 @@
 .deki{border:2px solid var(--green);color:var(--green);font-weight:700}
 .nozoki{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#hito{margin:0 0 1rem;min-height:0}.tsugi:disabled{background:#fff;color:var(--green);cursor:progress}
 .waku a[href^="tel:"]{white-space:nowrap}
+.wake{font-weight:700;margin:1.2rem 0 .6rem}
