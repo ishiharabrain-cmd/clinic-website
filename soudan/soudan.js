@@ -30,12 +30,12 @@
   var ONE = 'どれか1つを選んでください。', ANY = '1つ以上選んでください。';
   var rule = {
     1: function () { return [pick('who', ONE)]; },
-    2: function () { return [pick('hope', ANY + '迷うときは「まず相談したい」で大丈夫です。'), pick('nou', ANY + '迷うときは「あるかどうか分からない」で大丈夫です。')]; },
+    2: function () { return [pick('hope', ANY + '迷うときは「まず相談したい」を選んでください。'), pick('nou', ANY + '迷うときは「あるかどうか分からない」を選んでください。')]; },
     3: function () { return [mae() ? ['kizuki', denwa() ? '今は、このご相談をお受けできません。' : val('kizuki').length ? '' : ANY + 'ないときは「どれもない」を選んでください。'] : ['kizuki', '']]; },
     4: function () { return [t('pname', 'お名前を入れてください。'), t('kana', 'ふりがなを入れてください。'), ['birth', birth().e || '', 'by']]; },
     5: function () { return [pick('area', ONE), one('area') === '仙台市の外' ? t('city', '市町村の名前を入れてください。') : ['city', ''], t('addr', '町名と番地を入れてください。')]; },
     6: function () { var n = num(one('tel')); return [self() ? ['cname', ''] : t('cname', 'お電話に出る方のお名前を入れてください。'), ['tel', !n ? '電話番号を入れてください。' : /^0\d{9,10}$/.test(n) ? '' : '電話番号の数字が足りないか、多いようです。もう一度お確かめください。'], pick('time', ANY), pick('reply', ANY), ['mail', !has('reply', 'メール') ? '' : !one('mail') ? 'メールアドレスを入れてください。' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(one('mail').normalize('NFKC')) ? '' : 'メールアドレスを、もう一度お確かめください。']]; },
-    7: function () { return [pick('past', ONE + '迷うときは「わからない」で大丈夫です。')]; },
+    7: function () { return [pick('past', ONE + '迷うときは「わからない」を選んでください。')]; },
     8: function () { return [pick('intro', ONE), one('intro') === 'いる' ? t('iname', 'ご紹介者のお名前を入れてください。') : ['iname', '']]; },
     9: function () { return [pick('ok', '上の説明を読んで、「読みました。同意します」を押してください。')]; }
   };
@@ -149,7 +149,7 @@
     note('s-hope', [home && '訪問診療は、ご自宅で暮らし続けたい方が対象です。すでに主治医がいる方と、施設に入所している方は、原則としてお受けしていません。迷うときは、そのままお進みください。']);
     note('s-what', [has('what', '本人が受診を望んでいない') && 'ご本人が望んでいないときも、まずはご家族や支援している方からご相談ください。']);
     note('s-area', [out && home && '訪問診療は、仙台市の外では、仙塩地区の一部に、ご紹介のある方に限って伺っています。']);
-    note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、受診のときに紹介状が必要です。今、手元になくても大丈夫です。']);
+    note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、受診のときに紹介状が必要です。今、手元になくても、お申し込みいただけます。']);
   }
   f.addEventListener('change', function (e) {
     var no = { nou: 'なし', kizuki: 'どれもない', day: 'どの曜日でもよい', ngday: '特にない' }[e.target.name];
