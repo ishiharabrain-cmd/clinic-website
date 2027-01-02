@@ -147,7 +147,7 @@
     note('s-hope', [home && '訪問診療は、ご自宅で暮らし続けたい方が対象です。すでに主治医がいる方と、施設に入所している方は、原則としてお受けしていません。迷うときは、そのままお進みください。']);
     note('s-what', [has('what', '本人が受診を望んでいない') && 'ご本人が望んでいないときも、まずはご家族や支援している方からご相談ください。']);
     note('s-area', [out && home && '訪問診療は、仙台市の外では、仙塩地区の一部に、ご紹介のある方に限って伺っています。']);
-    note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、受診のときに紹介状が必要です。今、手元になくても、お申し込みいただけます。']);
+    note('s-past', [one('past') === 'ある' && '精神科や脳神経内科などにかかった方は、原則として紹介状が必要です。ご事情がある場合には、ご相談ください。']);
   }
   f.addEventListener('change', function (e) {
     var nashi = { kizuki: 'どれもない', nou: 'どれもない', day: 'どの曜日でもよい', ngday: '特にない' }[e.target.name], g = e.target.name === 'nou' || e.target.name === 'kizuki' ? els('kizuki').concat(els('nou')) : els(e.target.name);
